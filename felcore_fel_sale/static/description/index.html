@@ -1,0 +1,64 @@
+<section class="container pt-4">
+    <h1 class="h2" style="color: #0a2e8f">Guatemala FEL Sales</h1>
+    <p class="lead">Use sales orders to create FEL invoices in Guatemala.</p>
+</section>
+
+<section class="container bg-light border-left p-3" style="border-left-color: #0a8cff">
+    <h2 class="h5" style="color: #0a2e8f">External service required</h2>
+    <p>The module is free (LGPL-3). Live invoicing requires a free or paid FELCORE plan at apifelcore.com.
+        FELCORE certifies documents with SAT, Guatemala’s tax authority.</p>
+    <p class="mb-0">Use a free test token to simulate invoices.</p>
+</section>
+
+<section class="container py-4">
+    <h2 class="h4" style="color: #0a2e8f">Features</h2>
+    <ul class="mb-0">
+        <li>Record the customer’s NIT or CUI on the sales order.</li>
+        <li>Choose whether to create invoices automatically when you confirm an order or complete a delivery.</li>
+        <li>Select <strong>No FEL invoice</strong> to skip FEL invoicing for an order.</li>
+    </ul>
+</section>
+
+<section class="container py-4 border-top">
+    <h2 class="h4" style="color: #0a2e8f">Screenshots</h2>
+    <p>All screenshots use demo data.</p>
+    <figure class="mb-4">
+        <img class="img-fluid border rounded" src="order.png" alt="Sales order with the NIT or CUI field and No FEL invoice checkbox">
+        <figcaption class="figure-caption mt-2">The sales order shows the customer’s ID and the option to skip FEL invoicing.</figcaption>
+    </figure>
+    <figure class="mb-4">
+        <img class="img-fluid border rounded" src="configuration.png" alt="Create the order invoice setting in FEL configuration">
+        <figcaption class="figure-caption mt-2">Choose when to create the invoice for a sales order.</figcaption>
+    </figure>
+</section>
+
+<section class="container py-4 border-top">
+    <h2 class="h4" style="color: #0a2e8f">Setup</h2>
+    <ol class="mb-0">
+        <li>Install Guatemala FEL Sales. It requires Guatemala FEL Invoicing (felcore_fel).</li>
+        <li>Open <strong>FEL Guatemala &gt; Configuration &gt; Connect to FELCORE</strong>.</li>
+        <li>Accept the data notice, then sign in or use a free test token.</li>
+        <li>Choose the issuer and turn on <strong>FEL invoicing active</strong>.</li>
+        <li>In FEL configuration, use <strong>Create the order invoice</strong> to choose order confirmation or delivery.</li>
+    </ol>
+</section>
+
+<section class="container py-4 border-top">
+    <h2 class="h4" style="color: #0a2e8f">Data and privacy</h2>
+    <p>The module sends nothing before you connect. When connecting, you must tick the consent box.</p>
+    <p>Once connected, the module sends FELCORE the issuer’s NIT, invoice lines and amounts,
+        and the customer’s NIT or CUI, name and address. NIT lookups also go to FELCORE.</p>
+    <p>If you register an issuer from Odoo, the module sends its email and phone to FELCORE,
+        and your SAT and FEL passwords once.
+        Odoo does not store them.</p>
+    <p class="mb-0">Read the privacy policy at apifelcore.com/privacidad.</p>
+</section>
+
+<section class="container py-4 border-top">
+    <h2 class="h4" style="color: #0a2e8f">Compatibility and support</h2>
+    <p>Tested on Odoo Community 16, 17, 18, 19 and 20.
+        The interface is available in English and Spanish.
+        FEL documents, receipts and customer emails are in Spanish, as used in Guatemala.</p>
+    <p>FELCORE is a private service independent of SAT and Odoo.</p>
+    <p class="mb-0">For support, email <a href="mailto:info@apifelcore.com">info@apifelcore.com</a>.</p>
+</section>

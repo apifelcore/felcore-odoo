@@ -1,0 +1,60 @@
+<odoo>
+    <record id="view_company_fel" model="ir.ui.view">
+        <field name="name">res.company.form.felcore</field>
+        <field name="model">res.company</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0" string="FEL configuration">
+                <header>
+                    <button name="action_fel_conectar" type="object" string="Connect to FELCORE" class="oe_highlight" attrs="{'invisible': [('fel_conexion', '!=', False)]}"/>
+                    <button name="action_fel_actualizar" type="object" string="Refresh data" attrs="{'invisible': [('fel_conexion', '!=', 'cuenta')]}"/>
+                    <button name="action_fel_planes" type="object" string="Change plan" attrs="{'invisible': [('fel_url_planes', '=', False)]}"/>
+                    <button name="action_fel_desconectar" type="object" string="Disconnect" confirm="The company will stop issuing FEL invoices. Disconnect?" attrs="{'invisible': [('fel_conexion', '=', False)]}"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-info" role="status" attrs="{'invisible': [('fel_sandbox', '=', False)]}">Test mode: invoices are simulated and do not reach SAT.</div>
+                    <h1><field name="name" readonly="1"/></h1>
+                    <group>
+                        <group string="Issuer">
+                            <field name="fel_conexion"/>
+                            <field name="fel_nit"/>
+                            <field name="fel_emisor"/>
+                            <field name="fel_regimen"/>
+                            <field name="fel_plan" attrs="{'invisible': [('fel_plan', '=', False)]}"/>
+                            <field name="fel_disponibles" attrs="{'invisible': [('fel_conexion', '!=', 'cuenta')]}"/>
+                            <field name="fel_no_incluye" attrs="{'invisible': [('fel_no_incluye', '=', False)]}"/>
+                            <field name="fel_establecimientos"/>
+                            <field name="fel_establecimiento"/>
+                            <field name="fel_sandbox" invisible="1"/>
+                            <field name="fel_url_planes" invisible="1"/>
+                        </group>
+                        <group string="Issuing">
+                            <field name="fel_activo" widget="boolean_toggle"/>
+                            <field name="fel_momento"/>
+                            <field name="fel_correo"/>
+                            <field name="fel_cambiaria"/>
+                            <field name="fel_exportacion"/>
+                            <field name="fel_lugar_expedicion" attrs="{'invisible': [('fel_exportacion', '=', False)]}"/>
+                            <field name="fel_incoterm" attrs="{'invisible': [('fel_exportacion', '=', False)]}"/>
+                            <field name="fel_nombre_exportador" attrs="{'invisible': [('fel_exportacion', '=', False)]}"/>
+                            <field name="fel_codigo_exportador" attrs="{'invisible': [('fel_exportacion', '=', False)]}"/>
+                        </group>
+                        <group string="Printing">
+                            <field name="fel_mensaje_ticket"/>
+                            <field name="fel_firma" widget="image" options="{'size': [200, 80]}"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_configuracion" model="ir.actions.server">
+        <field name="name">FEL configuration</field>
+        <field name="model_id" ref="base.model_res_company"/>
+        <field name="state">code</field>
+        <field name="code">action = {
+    "type": "ir.actions.act_window", "res_model": "res.company", "res_id": env.company.id, "name": "FEL configuration",
+    "view_mode": "form", "views": [(env.ref("felcore_fel.view_company_fel").id, "form")],
+}</field>
+    </record>
+</odoo>

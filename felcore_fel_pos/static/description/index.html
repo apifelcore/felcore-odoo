@@ -1,0 +1,68 @@
+<section class="container pt-4">
+    <h1 class="h2" style="color: #0a2e8f">Guatemala FEL POS</h1>
+    <p class="lead">Turn on FEL invoicing at the register to issue an invoice for every sale in Guatemala.</p>
+</section>
+
+<section class="container bg-light border-left p-3" style="border-left-color: #0a8cff">
+    <h2 class="h5" style="color: #0a2e8f">External service required</h2>
+    <p>The module is free (LGPL-3). Live invoicing requires a free or paid FELCORE plan at apifelcore.com.
+        FELCORE certifies documents with SAT, Guatemala’s tax authority.</p>
+    <p class="mb-0">Use a free test token to simulate invoices.</p>
+</section>
+
+<section class="container py-4">
+    <h2 class="h4" style="color: #0a2e8f">Features</h2>
+    <ul class="mb-0">
+        <li>Use the <strong>NIT / CUI</strong> or <strong>Final consumer</strong> button on the payment screen.</li>
+        <li>The register blocks final consumer (CF) sales of Q2,500.00 or more.</li>
+        <li>Check the FEL status after payment and see the authorization details on the receipt.</li>
+    </ul>
+</section>
+
+<section class="container py-4 border-top">
+    <h2 class="h4" style="color: #0a2e8f">Screenshots</h2>
+    <p>All screenshots use demo data.</p>
+    <figure class="mb-4">
+        <img class="img-fluid border rounded" src="pos-payment.png" alt="Payment screen with NIT / CUI and Final consumer buttons">
+        <figcaption class="figure-caption mt-2">Choose how to identify the customer before taking payment.</figcaption>
+    </figure>
+    <figure class="mb-4">
+        <img class="img-fluid border rounded" src="pos-nit.png" alt="NIT or CUI entry field at the register">
+        <figcaption class="figure-caption mt-2">Enter the customer’s NIT or CUI and select Apply.</figcaption>
+    </figure>
+    <figure class="mb-4">
+        <img class="img-fluid border rounded" src="pos-issued.png" alt="Payment confirmation with FEL status marked Issued">
+        <figcaption class="figure-caption mt-2">The payment confirmation shows whether the FEL invoice was issued.</figcaption>
+    </figure>
+</section>
+
+<section class="container py-4 border-top">
+    <h2 class="h4" style="color: #0a2e8f">Setup</h2>
+    <ol class="mb-0">
+        <li>Install Guatemala FEL POS. It requires Guatemala FEL Invoicing (felcore_fel).</li>
+        <li>Open <strong>FEL Guatemala &gt; Configuration &gt; Connect to FELCORE</strong>.</li>
+        <li>Accept the data notice, then sign in or use a free test token.</li>
+        <li>Choose the issuer and turn on <strong>FEL invoicing active</strong>.</li>
+        <li>In the register settings, turn on <strong>Issue FEL for every sale</strong>.</li>
+    </ol>
+</section>
+
+<section class="container py-4 border-top">
+    <h2 class="h4" style="color: #0a2e8f">Data and privacy</h2>
+    <p>The module sends nothing before you connect. When connecting, you must tick the consent box.</p>
+    <p>Once connected, the module sends FELCORE the issuer’s NIT, invoice lines and amounts,
+        and the customer’s NIT or CUI, name and address. NIT lookups also go to FELCORE.</p>
+    <p>If you register an issuer from Odoo, the module sends its email and phone to FELCORE,
+        and your SAT and FEL passwords once.
+        Odoo does not store them.</p>
+    <p class="mb-0">Read the privacy policy at apifelcore.com/privacidad.</p>
+</section>
+
+<section class="container py-4 border-top">
+    <h2 class="h4" style="color: #0a2e8f">Compatibility and support</h2>
+    <p>Tested on Odoo Community 16, 17, 18, 19 and 20.
+        The interface is available in English and Spanish.
+        FEL documents, receipts and customer emails are in Spanish, as used in Guatemala.</p>
+    <p>FELCORE is a private service independent of SAT and Odoo.</p>
+    <p class="mb-0">For support, email <a href="mailto:info@apifelcore.com">info@apifelcore.com</a>.</p>
+</section>

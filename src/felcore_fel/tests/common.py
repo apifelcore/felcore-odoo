@@ -28,7 +28,9 @@ class FelComun(TransactionCase):
         cls.diario = cls.env["account.journal"].create({
             "name": "Ventas", "code": "VFEL", "type": "sale", "company_id": cls.company.id, "default_account_id": cls.ingreso.id,
         })
-        grupo = cls.env["account.tax.group"].create({"name": "IVA", "company_id": cls.company.id, "country_id": cls.env.ref("base.gt").id})
+        Grupo = cls.env["account.tax.group"]
+        datos = {"name": "IVA", "company_id": cls.company.id, "country_id": cls.env.ref("base.gt").id}
+        grupo = Grupo.create({k: v for k, v in datos.items() if k in Grupo._fields})
         impuesto = {
             "name": "IVA 12%", "amount": 12, "amount_type": "percent", "type_tax_use": "sale", "company_id": cls.company.id,
             "tax_group_id": grupo.id, "country_id": cls.env.ref("base.gt").id,

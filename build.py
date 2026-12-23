@@ -26,8 +26,8 @@ def convertir(texto, v, sufijo):
     texto = "".join(salida)
     if sufijo == ".xml":
         if v == 16:
-            texto = re.sub(r'invisible="[^"]*"\s+x16="([^"]*)"', r"""attrs="{'invisible': \1}\"""", texto)
-            texto = re.sub(r'readonly="[^"]*"\s+x16r="([^"]*)"', r"""attrs="{'readonly': \1}\"""", texto)
+            texto = re.sub(r'invisible="[^"]*"\s+x16="([^"]*)"', "attrs=\"{'invisible': \\1}\"", texto)
+            texto = re.sub(r'readonly="[^"]*"\s+x16r="([^"]*)"', "attrs=\"{'readonly': \\1}\"", texto)
         texto = re.sub(r'\s+x16r?="[^"]*"', "", texto)
         if v < 18:
             texto = re.sub(r"<(/?)list\b", r"<\1tree", texto).replace("list,form", "tree,form")

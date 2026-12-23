@@ -8,11 +8,11 @@ const { onMounted, onWillUnmount, useState } = owl;
 // [[>=17]]
 /** @odoo-module **/
 
+// [[end]]
+// [[==17]]
 import { onMounted, onWillUnmount, useState } from "@odoo/owl";
 import { patch } from "@web/core/utils/patch";
 import { ReceiptScreen } from "@point_of_sale/app/screens/receipt_screen/receipt_screen";
-// [[end]]
-// [[==17]]
 import { Order } from "@point_of_sale/app/store/models";
 
 patch(Order.prototype, {
@@ -24,6 +24,9 @@ patch(Order.prototype, {
 });
 // [[end]]
 // [[==18]]
+import { onMounted, onWillUnmount, useState } from "@odoo/owl";
+import { patch } from "@web/core/utils/patch";
+import { ReceiptScreen } from "@point_of_sale/app/screens/receipt_screen/receipt_screen";
 import { PosOrder } from "@point_of_sale/app/models/pos_order";
 
 patch(PosOrder.prototype, {
@@ -31,6 +34,25 @@ patch(PosOrder.prototype, {
         const datos = super.export_for_printing(...arguments);
         if (this.config.fel_facturar) datos.fel = this.uiState.fel;
         return datos;
+    },
+});
+// [[end]]
+// [[==19]]
+import { onMounted, onWillUnmount, useState } from "@odoo/owl";
+import { patch } from "@web/core/utils/patch";
+import { ReceiptScreen } from "@point_of_sale/app/screens/receipt_screen/receipt_screen";
+// [[end]]
+// [[>=20]]
+import { proxy, untrack, useEffect } from "@odoo/owl";
+import { patch } from "@web/core/utils/patch";
+import { FeedbackScreen } from "@point_of_sale/app/screens/feedback_screen/feedback_screen";
+import { GeneratePrinterData } from "@point_of_sale/app/utils/printer/generate_printer_data";
+
+patch(GeneratePrinterData.prototype, {
+    generateReceiptData() {
+        const data = super.generateReceiptData(...arguments);
+        data.extra_data.fel = this.config.fel_facturar && this.order.uiState.fel;
+        return data;
     },
 });
 // [[end]]
@@ -50,21 +72,42 @@ Registries.Component.extend(ReceiptScreen, (Base) => class extends Base {
         super.setup(...arguments);
         if (!this.env.pos.config.fel_facturar) return;
 // [[end]]
-// [[>=17]]
+// [[==17]]
 patch(ReceiptScreen.prototype, {
+// [[end]]
+// [[==18]]
+patch(ReceiptScreen.prototype, {
+// [[end]]
+// [[==19]]
+patch(ReceiptScreen.prototype, {
+// [[end]]
+// [[>=20]]
+patch(FeedbackScreen.prototype, {
+// [[end]]
+// [[>=17]]
     setup() {
         super.setup(...arguments);
         if (!this.pos.config.fel_facturar) return;
 // [[end]]
 
+        // [[<20]]
         const pedido = this.currentOrder;
+        // [[end]]
         // [[<18]]
         const referencia = pedido.name;
         // [[end]]
-        // [[>=18]]
+        // [[==18]]
         const referencia = pedido.pos_reference;
         // [[end]]
+        // [[==19]]
+        const referencia = pedido.pos_reference;
+        // [[end]]
+        // [[<20]]
         this.fel = useState({ texto: "", actualizar: false });
+        // [[end]]
+        // [[>=20]]
+        this.fel = proxy({ texto: "", actualizar: false });
+        // [[end]]
         let intervalo, limite, consulta, fin;
 
         const detener = () => {
@@ -75,6 +118,10 @@ patch(ReceiptScreen.prototype, {
         };
         this.actualizarFel = async () => {
             if (consulta) return;
+            // [[>=20]]
+            const pedido = this.currentOrder;
+            const referencia = pedido.pos_reference;
+            // [[end]]
             // Un reintento manual conserva el plazo original de la pantalla.
             const restante = fin - Date.now();
             if (!intervalo && restante > 0) {
@@ -116,11 +163,22 @@ patch(ReceiptScreen.prototype, {
                 pedido.uiState.fel = datos;
             }
         };
+        // [[<20]]
         onMounted(() => {
             fin = Date.now() + 60000;
             this.actualizarFel();
         });
         onWillUnmount(detener);
+        // [[end]]
+        // [[>=20]]
+        useEffect(() => {
+            // FeedbackScreen desactiva loading al terminar props.waitFor.
+            if (this.loading()) return;
+            fin = Date.now() + 60000;
+            untrack(this.actualizarFel);
+            return detener;
+        });
+        // [[end]]
     }
 });
 // [[==16]]

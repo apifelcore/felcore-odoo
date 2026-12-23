@@ -17,7 +17,10 @@ class TestCaja(FelComun):
 
     def test_venta_sin_cliente_va_a_cf(self):
         config = self.env["pos.config"].create({
-            "name": "Caja", "company_id": self.company.id, "journal_id": self.diario.id, "invoice_journal_id": self.diario.id,
+            "name": "Caja", "company_id": self.company.id, "journal_id": self.diario.id,
+            # [[<20]]
+            "invoice_journal_id": self.diario.id,
+            # [[end]]
             "fel_facturar": True, "payment_method_ids": [(5,)],
         })
         session = self.env["pos.session"].create({"config_id": config.id, "user_id": self.env.uid})

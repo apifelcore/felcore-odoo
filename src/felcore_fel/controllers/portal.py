@@ -28,7 +28,7 @@ class FelcorePortal(CustomerPortal):
         doc = move.sudo().fel_document_id
         if not doc.pdf or doc.estado not in ("issued", "annulling", "annulled"):
             return request.not_found()
-        return request.make_response(base64.b64decode(doc.pdf), [
+        return request.make_response(doc._pdf_contenido(), [
             ("Content-Type", "application/pdf"), ("Cache-Control", "private, no-store"),
             ("Content-Disposition", 'inline; filename="%s.pdf"' % doc.autorizacion),
         ])
@@ -73,6 +73,6 @@ class FelcorePortal(CustomerPortal):
             nombre = doc.company_id._fel_nombre_receptor(dpi)
         except UserError as e:
             return {"error": e.args[0]}
-        if not doc._aceptar(nombre, dpi, base64.b64encode(imagen), request.httprequest.remote_addr):
+        if not doc._aceptar(nombre, dpi, base64.b64encode(imagen).decode(), request.httprequest.remote_addr):
             return {"error": _("La factura ya fue aceptada.")}
         return {"ok": True, "nombre": nombre}

@@ -23,7 +23,7 @@ import { AlertDialog } from "@web/core/confirmation_dialog/confirmation_dialog";
 import { TextInputPopup } from "@point_of_sale/app/utils/input_popups/text_input_popup";
 import { makeAwaitable } from "@point_of_sale/app/store/make_awaitable_dialog";
 // [[end]]
-// [[==19]]
+// [[>=19]]
 import { TextInputPopup } from "@point_of_sale/app/components/popups/text_input_popup/text_input_popup";
 import { makeAwaitable } from "@point_of_sale/app/utils/make_awaitable_dialog";
 import OrderPaymentValidation from "@point_of_sale/app/utils/order_payment_validation";
@@ -114,7 +114,7 @@ patch(PaymentScreen.prototype, {
         // [[==16]]
         pedido.updatePricelist(contacto);
         // [[end]]
-        // [[==19]]
+        // [[>=19]]
         pedido.setPartner(contacto);
         pedido.setToInvoice(Boolean(contacto));
         // [[end]]
@@ -164,7 +164,7 @@ patch(PaymentScreen.prototype, {
         return super._isOrderValid(isForceValidate);
     },
     // [[end]]
-// [[==19]]
+// [[>=19]]
 });
 
 patch(OrderPaymentValidation.prototype, {

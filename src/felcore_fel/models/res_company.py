@@ -46,13 +46,22 @@ class ResCompany(models.Model):
 
     @api.model
     def _fel_url(self):
-        return self.env["ir.config_parameter"].sudo().get_param("felcore_fel.api_url") or URL
+        return self._fel_parametro("felcore_fel.api_url") or URL
+
+    @api.model
+    def _fel_parametro(self, clave):
+        parametros = self.env["ir.config_parameter"].sudo()
+        # [[<20]]
+        return parametros.get_param(clave)
+        # [[end]]
+        # [[>=20]]
+        return parametros.get_str(clave)
+        # [[end]]
 
     @api.model
     def _fel_instancia(self):
         """Identifica esta base ante FELCORE. Una base duplicada recibe su propio identificador."""
-        parametros = self.env["ir.config_parameter"].sudo()
-        base = parametros.get_param("database.uuid")
+        base = self._fel_parametro("database.uuid")
         try:
             return str(uuid.UUID(base))
         except (ValueError, TypeError, AttributeError):

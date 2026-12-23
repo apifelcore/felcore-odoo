@@ -16,6 +16,7 @@ class FelcoreWebsiteSale(WebsiteSale):
         return request.cart
         # [[end]]
 
+    # [[<20]]
     def _get_shop_payment_errors(self, order):
         errores = super()._get_shop_payment_errors(order)
         if order.sudo()._fel_requiere_nit():
@@ -24,6 +25,16 @@ class FelcoreWebsiteSale(WebsiteSale):
                 _("La SAT no permite facturar a consumidor final desde Q2,500.00. Ingrese su NIT o CUI para continuar."),
             ))
         return errores
+    # [[end]]
+
+    # [[>=20]]
+    def _get_shop_payment_values(self, order, **kwargs):
+        if order.sudo()._fel_requiere_nit():
+            order.sudo()._add_blocking_alert(
+                _("La SAT no permite facturar a consumidor final desde Q2,500.00. Ingrese su NIT o CUI para continuar.")
+            )
+        return super()._get_shop_payment_values(order, **kwargs)
+    # [[end]]
 
     @http.route("/shop/fel", type=JSON, auth="public", website=True)
     def fel_guardar(self, factura=True, receptor="", **kw):

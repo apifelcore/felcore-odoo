@@ -23,6 +23,7 @@ if ! docker inspect "$db" >/dev/null 2>&1; then
         -e POSTGRES_USER=odoo -e POSTGRES_PASSWORD=odoo -e POSTGRES_DB=postgres postgres:16 -c fsync=off -c max_connections=200 >/dev/null
 fi
 until docker exec "$db" pg_isready -q -h 127.0.0.1 -U odoo; do sleep 0.5; done
+en_datos() { docker run --rm -u root --entrypoint bash -v "$red-data:/d" "odoo:$v" -c "cd /d/filestore && $1"; }
 sql() { docker exec "$db" psql -qtA -U odoo -d postgres -c "$1"; }
 if [ -z "$(sql "SELECT 1 FROM pg_database WHERE datname='plantilla'")" ]; then
     odoo -d instalando -i "$deps" --without-demo=True
@@ -36,7 +37,6 @@ sql "CREATE DATABASE $prueba TEMPLATE plantilla"
 odoo -d "$prueba" -i "$modulos" --without-demo=True 2>&1 | tee "dist/$v.log"
 # Cada módulo se prueba en su propia copia de la base, en paralelo.
 for i in "${!partes[@]}"; do sql "CREATE DATABASE ${prueba}_$i TEMPLATE $prueba"; done
-en_datos() { docker run --rm -u root --entrypoint bash -v "$red-data:/d" "odoo:$v" -c "cd /d/filestore && $1"; }
 en_datos "for b in $(seq -s' ' -f "${prueba}_%g" 0 $((${#partes[@]} - 1))); do cp -r instalando \$b; cp -r $prueba/. \$b/ 2>/dev/null; chown -R odoo: \$b; done"
 for i in "${!partes[@]}"; do
     NIVEL=info odoo -d "${prueba}_$i" --test-tags "${partes[$i]}" >"dist/$v-$i.log" 2>&1 &

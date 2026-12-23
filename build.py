@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Genera los módulos para una versión de Odoo: build.py <16|17|18|19> <destino>."""
+"""Genera los módulos para una versión de Odoo: build.py <16|17|18|19|20> <destino>."""
 import re
 import shutil
 import sys
@@ -50,7 +50,10 @@ def main():
             d.parent.mkdir(parents=True, exist_ok=True)
             if f.suffix in (".py", ".xml", ".js", ".csv", ".sql", ".scss"):
                 try:
-                    d.write_text(convertir(f.read_text(), v, f.suffix))
+                    original = f.read_text()
+                    texto = convertir(original, v, f.suffix)
+                    if texto.strip() or not original.strip():  # los archivos de otra versión no se copian
+                        d.write_text(texto)
                 except ValueError as e:
                     sys.exit(f"{f}: {e}")
             else:

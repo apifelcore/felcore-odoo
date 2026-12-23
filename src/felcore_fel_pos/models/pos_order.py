@@ -48,6 +48,13 @@ class PosOrder(models.Model):
             "factura_id": self.sudo().account_move.id,
         }
 
+    # [[>=20]]
+    def order_receipt_generate_data(self, basic_receipt=False):
+        datos = super().order_receipt_generate_data(basic_receipt)
+        datos["extra_data"]["fel"] = self.config_id.fel_facturar and self.sudo().fel_pos_estado()
+        return datos
+    # [[end]]
+
     @api.model
     def fel_pos_estado_por_referencia(self, referencia):
         pedido = self.search([("pos_reference", "=", referencia)], limit=1)

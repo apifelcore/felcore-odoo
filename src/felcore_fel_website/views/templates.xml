@@ -1,6 +1,11 @@
 <odoo>
     <template id="payment_fel" inherit_id="website_sale.payment">
+        <!-- [[<20]] -->
         <xpath expr="//div[@t-if='errors']" position="before">
+        <!-- [[end]] -->
+        <!-- [[>=20]] -->
+        <xpath expr="//div[@name='website_sale_non_free_cart']" position="before">
+        <!-- [[end]] -->
             <div t-if="website_sale_order and website_sale_order.sudo().company_id._fel_lista()"
                  class="o_felcore_checkout col-12 mb-3"
                  t-att-data-requiere-nit="'1' if website_sale_order.sudo()._fel_requiere_nit() else '0'">

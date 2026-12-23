@@ -1,3 +1,4 @@
+<!-- [[<20]] -->
 <odoo noupdate="1">
     <record id="rule_document_company" model="ir.rule">
         <field name="name">Documento FEL: multicompañía</field>
@@ -5,3 +6,4 @@
         <field name="domain_force">[('company_id', 'in', company_ids)]</field>
     </record>
 </odoo>
+<!-- [[end]] -->

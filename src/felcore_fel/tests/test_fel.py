@@ -187,8 +187,8 @@ class TestFel(FelComun):
         self.assertEqual((doc.tipo, doc.estado), ("FCAM", "issued"))
         self.assertEqual(self._emisiones()[-1][2]["periodos"], 1)
         self.assertIn("/fel/aceptar/%s/" % doc.id, doc._enlace_aceptacion())
-        self.assertTrue(doc._aceptar("ANA", "1" * 13, b"aGk=", "1.1.1.1"))
-        self.assertFalse(doc._aceptar("OTRA", "2" * 13, b"aGk=", "1.1.1.1"))
+        self.assertTrue(doc._aceptar("ANA", "1" * 13, "aGk=", "1.1.1.1"))
+        self.assertFalse(doc._aceptar("OTRA", "2" * 13, "aGk=", "1.1.1.1"))
 
     def test_conexion_por_token_no_reemite_a_ciegas(self):
         self.company.sudo().write({"fel_conexion": "token", "fel_sandbox": True})

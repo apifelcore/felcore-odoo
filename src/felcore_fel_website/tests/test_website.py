@@ -42,3 +42,14 @@ class TestTienda(FelComun):
         self._guardar(order, factura=False)
         self.assertTrue(order.fel_omitir)
         self.assertIn("vacío", self._guardar(self.env["sale.order"], factura=True)["error"])
+
+    # [[>=20]]
+    def test_alerta_bloquea_el_pago(self):
+        order = self._pedido(2500.0)
+        order.fel_receptor = "CF"
+        with MockRequest(self.env, website=self.sitio):
+            self.assertTrue(FelcoreWebsiteSale()._get_shop_payment_values(order)["cart_has_blocking_alerts"])
+            order._clear_alerts()
+            order.fel_receptor = "7654321"
+            self.assertFalse(FelcoreWebsiteSale()._get_shop_payment_values(order)["cart_has_blocking_alerts"])
+    # [[end]]

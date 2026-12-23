@@ -31,7 +31,12 @@
     </template>
     <template id="report_invoice_fel" inherit_id="account.report_invoice_document">
         <xpath expr="//div[hasclass('page')]" position="inside">
+            <!-- [[<20]] -->
             <t t-call="felcore_fel.bloque_fel"><t t-set="doc" t-value="o.sudo().fel_document_id"/></t>
+            <!-- [[end]] -->
+            <!-- [[>=20]] -->
+            <t t-call="felcore_fel.bloque_fel" doc="o.sudo().fel_document_id"/>
+            <!-- [[end]] -->
         </xpath>
     </template>
     <record id="paperformat_ticket" model="report.paperformat">
@@ -70,7 +75,12 @@
                         </tr>
                         <tr><td><strong>Total</strong></td><td style="text-align: right;"><strong>Q<t t-out="'%.2f' % doc.total"/></strong></td></tr>
                     </table>
+                    <!-- [[<20]] -->
                     <t t-call="felcore_fel.bloque_fel"/>
+                    <!-- [[end]] -->
+                    <!-- [[>=20]] -->
+                    <t t-call="felcore_fel.bloque_fel" doc="doc"/>
+                    <!-- [[end]] -->
                     <p style="text-align: center;" t-out="o.company_id.fel_mensaje_ticket"/>
                 </div>
             </t>

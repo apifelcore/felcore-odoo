@@ -1,0 +1,20 @@
+<!-- [[>=20]] -->
+<odoo>
+    <template id="felcore_fel_pos.pos_order_receipt" inherit_id="point_of_sale.pos_order_receipt">
+        <div name="before-footer" position="after">
+            <t t-set="docFel" t-value="extra_data.get('fel')"/>
+            <div t-if="docFel and docFel['estado'] == 'issued'" style="overflow-wrap: anywhere; text-align: center;">
+                <br/>
+                <strong>Factura electrónica FEL</strong>
+                <div t-if="docFel['prueba']"><strong>DOCUMENTO DE PRUEBA SIN VALIDEZ FISCAL</strong></div>
+                <div>Autorización: <t t-out="docFel['autorizacion']"/></div>
+                <div>Serie: <t t-out="docFel['serie']"/></div>
+                <div>Número: <t t-out="docFel['numero']"/></div>
+                <div>NIT/CUI: <t t-out="docFel['receptor']"/></div>
+                <div>Nombre: <t t-out="docFel['nombre']"/></div>
+                <div>Certificador: SAT, NIT 16693949</div>
+            </div>
+        </div>
+    </template>
+</odoo>
+<!-- [[end]] -->

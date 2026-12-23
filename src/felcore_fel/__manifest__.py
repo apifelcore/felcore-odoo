@@ -7,8 +7,13 @@
     "license": "LGPL-3",
     "depends": ["account", "portal"],
     "data": [
+        # [[<20]]
         "security/ir.model.access.csv",
         "security/felcore_security.xml",
+        # [[end]]
+        # [[>=20]]
+        "security/ir.access.csv",
+        # [[end]]
         "data/cron.xml",
         "data/mail_template.xml",
         "report/felcore_reports.xml",

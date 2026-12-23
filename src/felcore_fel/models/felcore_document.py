@@ -394,7 +394,7 @@ class FelcoreDocument(models.Model):
         if company.fel_conexion == "cuenta":
             contenido = base64.b64encode(
                 company._fel_llamar("GET", "/v1/odoo/documentos/%s/pdf" % self.autorizacion, binario=True, espera=60)
-            )
+            ).decode()
         else:
             r = company._fel_llamar("POST", "/fel/descargar-pdf", {
                 "nit": company.fel_nit, "nit_receptor": self.receptor, "numero_autorizacion": self.autorizacion,
@@ -403,6 +403,14 @@ class FelcoreDocument(models.Model):
         if not contenido:
             raise FelcoreError(_("FELCORE no devolvió el PDF."))
         self.pdf = contenido
+
+    def _pdf_contenido(self):
+        # [[<20]]
+        return base64.b64decode(self.pdf or b"")
+        # [[end]]
+        # [[>=20]]
+        return self.pdf.content
+        # [[end]]
 
     def action_pdf(self):
         self.ensure_one()
@@ -421,7 +429,7 @@ class FelcoreDocument(models.Model):
         self.ensure_one()
         nombre = "%s.pdf" % (self.name or self.autorizacion).replace("/", "-")
         adjunto = self.env["ir.attachment"].create({
-            "name": nombre, "datas": self.pdf, "mimetype": "application/pdf",
+            "name": nombre, "raw": self._pdf_contenido(), "mimetype": "application/pdf",
             "res_model": "account.move", "res_id": self.move_id.id,
         })
         plantilla = self.env.ref("felcore_fel.mail_template_fel")

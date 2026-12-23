@@ -21,8 +21,8 @@ class FelcoreWebsiteSale(WebsiteSale):
         errores = super()._get_shop_payment_errors(order)
         if order.sudo()._fel_requiere_nit():
             errores.append((
-                _("Falta el NIT o CUI"),
-                _("La SAT no permite facturar a consumidor final desde Q2,500.00. Ingrese su NIT o CUI para continuar."),
+                _("NIT or CUI missing"),
+                _("SAT does not allow final consumer invoices from Q2,500.00. Enter your NIT or CUI to continue."),
             ))
         return errores
     # [[end]]
@@ -31,7 +31,7 @@ class FelcoreWebsiteSale(WebsiteSale):
     def _get_shop_payment_values(self, order, **kwargs):
         if order.sudo()._fel_requiere_nit():
             order.sudo()._add_blocking_alert(
-                _("La SAT no permite facturar a consumidor final desde Q2,500.00. Ingrese su NIT o CUI para continuar.")
+                _("SAT does not allow final consumer invoices from Q2,500.00. Enter your NIT or CUI to continue.")
             )
         return super()._get_shop_payment_values(order, **kwargs)
     # [[end]]
@@ -41,7 +41,7 @@ class FelcoreWebsiteSale(WebsiteSale):
         """Guarda en el carrito si el comprador quiere factura y a qué NIT o CUI."""
         order = self._fel_carrito()
         if not order:
-            return {"error": _("Su carrito está vacío.")}
+            return {"error": _("Your cart is empty.")}
         order = order.sudo()
         if factura is not True:
             order.fel_omitir = True
@@ -50,7 +50,7 @@ class FelcoreWebsiteSale(WebsiteSale):
         nombre = ""
         if valor != "CF":
             if not identificacion(valor):
-                return {"error": _("Ingrese un NIT válido o un CUI de 13 dígitos.")}
+                return {"error": _("Enter a valid NIT or a 13-digit CUI.")}
             try:
                 nombre = order.company_id._fel_nombre_receptor(valor)
             except UserError as e:

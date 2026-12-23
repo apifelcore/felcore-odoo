@@ -1,6 +1,7 @@
 // [[==16]]
 odoo.define("felcore_fel_pos.pago", function (require) {
 "use strict";
+const { _t } = require("@web/core/l10n/translation");
 const { patch } = require("@web/core/utils/patch");
 const PaymentScreen = require("point_of_sale.PaymentScreen");
 const { status } = owl;
@@ -8,6 +9,7 @@ const { status } = owl;
 // [[>=17]]
 /** @odoo-module **/
 
+import { _t } from "@web/core/l10n/translation";
 import { status } from "@odoo/owl";
 import { patch } from "@web/core/utils/patch";
 import { PaymentScreen } from "@point_of_sale/app/screens/payment_screen/payment_screen";
@@ -29,7 +31,7 @@ import { makeAwaitable } from "@point_of_sale/app/utils/make_awaitable_dialog";
 import OrderPaymentValidation from "@point_of_sale/app/utils/order_payment_validation";
 // [[end]]
 
-const limiteCF = "La SAT no permite consumidor final (CF) desde Q2,500.00. Ingrese el NIT o CUI del comprador.";
+const limiteCF = () => _t("SAT does not allow final consumer (CF) from Q2,500.00. Enter the buyer's NIT or CUI.");
 
 // [[==16]]
 patch(PaymentScreen.prototype, "felcore_fel_pos.pago", {
@@ -42,7 +44,7 @@ patch(PaymentScreen.prototype, {
         const pos = this.pos || this.env.pos;
         const title = "NIT / CUI";
         // [[<18]]
-        const opciones = { title, confirmText: "Aceptar", cancelText: "Cancelar" };
+        const opciones = { title, confirmText: _t("OK"), cancelText: _t("Cancel") };
         // [[end]]
         // [[==16]]
         const respuesta = await this.showPopup("TextInputPopup", opciones);
@@ -85,14 +87,14 @@ patch(PaymentScreen.prototype, {
                 // [[end]]
             }
         } catch {
-            datos = { error: "No se pudo consultar el receptor. Revise su conexión e intente de nuevo." };
+            datos = { error: _t("The recipient could not be checked. Check your connection and try again.") };
         }
         if (status(this) !== "mounted" || this.consultaFel !== consulta ||
             pedido !== this.currentOrder || pedido.finalized) {
             return;
         }
         if (datos.error || !contacto) {
-            this.errorFel(datos.error || "No se pudo cargar el contacto. Intente de nuevo.");
+            this.errorFel(datos.error || _t("The contact could not be loaded. Try again."));
             return;
         }
         this.asignarReceptorFel(contacto);
@@ -121,7 +123,7 @@ patch(PaymentScreen.prototype, {
     },
 
     errorFel(body) {
-        const title = "Factura FEL";
+        const title = _t("FEL invoice");
         // [[==16]]
         this.showPopup("ErrorPopup", { title, body });
         // [[end]]
@@ -139,7 +141,7 @@ patch(PaymentScreen.prototype, {
         const pos = this.pos || this.env.pos;
         if (pos.config.fel_facturar && !pedido.get_partner()) {
             if (pedido.get_total_with_tax() >= 2500) {
-                this.errorFel(limiteCF);
+                this.errorFel(limiteCF());
                 return false;
             }
             // El servidor asigna el contacto CF y marca la factura.
@@ -171,7 +173,7 @@ patch(OrderPaymentValidation.prototype, {
     async isOrderValid(isForceValidate) {
         if (this.pos.config.fel_facturar && !this.order.getPartner()) {
             if (this.order.currency.round(this.order.priceIncl) >= 2500) {
-                this.pos.dialog.add(AlertDialog, { title: "Factura FEL", body: limiteCF });
+                this.pos.dialog.add(AlertDialog, { title: _t("FEL invoice"), body: limiteCF() });
                 return false;
             }
             this.order.setToInvoice(false);

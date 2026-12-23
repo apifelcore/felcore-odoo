@@ -1,7 +1,7 @@
 <!-- [[<20]] -->
 <odoo noupdate="1">
     <record id="rule_document_company" model="ir.rule">
-        <field name="name">Documento FEL: multicompañía</field>
+        <field name="name">FEL document: multi-company</field>
         <field name="model_id" ref="model_felcore_document"/>
         <field name="domain_force">[('company_id', 'in', company_ids)]</field>
     </record>

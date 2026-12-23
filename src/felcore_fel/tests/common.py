@@ -56,7 +56,7 @@ class FelComun(TransactionCase):
         p.start()
         self.addCleanup(p.stop)
 
-    def _falso(self, base, metodo, ruta, token=None, datos=None, clave=None, binario=False, espera=0):
+    def _falso(self, base, metodo, ruta, token=None, datos=None, clave=None, binario=False, espera=0, context=None):
         self.llamadas.append((metodo, ruta, datos, clave))
         for parte, r in self.respuestas.items():
             if parte in ruta:

@@ -1,4 +1,4 @@
-from odoo import api, models
+from odoo import _, api, models
 from odoo.exceptions import AccessError, UserError
 
 from odoo.addons.felcore_fel.models.felcore_api import identificacion, normalizar
@@ -11,11 +11,11 @@ class ResPartner(models.Model):
     def fel_pos_receptor(self, valor):
         """Valida un NIT o CUI en la caja y devuelve su contacto; lo crea si no existe."""
         if not self.env.user.has_group("point_of_sale.group_pos_user"):
-            raise AccessError(self.env._("Sin permiso.") if hasattr(self.env, "_") else "Sin permiso.")
+            raise AccessError(_("Access denied."))
         receptor = normalizar(valor)
         company = self.env.company
         if not identificacion(receptor):
-            return {"error": "Ingrese un NIT válido o un CUI de 13 dígitos."}
+            return {"error": _("Enter a valid NIT or a 13-digit CUI.")}
         try:
             nombre = company._fel_nombre_receptor(receptor)
         except UserError as e:

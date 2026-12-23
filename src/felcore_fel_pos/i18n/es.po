@@ -1,0 +1,117 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: FELCORE\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: felcore_fel_pos
+#. odoo-python
+#: code:addons/felcore_fel_pos/models/res_partner.py:0
+msgid "Access denied."
+msgstr "Sin permiso."
+
+#. module: felcore_fel_pos
+#. odoo-javascript
+#: code:addons/felcore_fel_pos/static/src/pago.js:0
+#, python-format
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: felcore_fel_pos
+#. odoo-javascript
+#: code:addons/felcore_fel_pos/static/src/fel.xml:0
+msgid "Checking…"
+msgstr "Consultando…"
+
+#. module: felcore_fel_pos
+#. odoo-python
+#: code:addons/felcore_fel_pos/models/res_partner.py:0
+msgid "Enter a valid NIT or a 13-digit CUI."
+msgstr "Ingrese un NIT válido o un CUI de 13 dígitos."
+
+#. module: felcore_fel_pos
+#: model:ir.model.fields,help:felcore_fel_pos.field_pos_config__fel_facturar
+msgid "Every sale gets an invoice. Without a NIT it is issued to final consumer (CF)."
+msgstr "Cada venta genera su factura. Sin NIT sale a consumidor final (CF)."
+
+#. module: felcore_fel_pos
+#. odoo-javascript
+#: code:addons/felcore_fel_pos/static/src/pago.js:0
+msgid "FEL invoice"
+msgstr "Factura FEL"
+
+#. module: felcore_fel_pos
+#. odoo-javascript
+#: code:addons/felcore_fel_pos/static/src/fel.xml:0
+msgid "Final consumer"
+msgstr "Consumidor final"
+
+#. module: felcore_fel_pos
+#. odoo-javascript
+#: code:addons/felcore_fel_pos/static/src/recibo.js:0
+msgid "In progress"
+msgstr "En proceso"
+
+#. module: felcore_fel_pos
+#: model:ir.model.fields,field_description:felcore_fel_pos.field_pos_config__fel_facturar
+msgid "Issue FEL for every sale"
+msgstr "Emitir FEL en todas las ventas"
+
+#. module: felcore_fel_pos
+#. odoo-javascript
+#: code:addons/felcore_fel_pos/static/src/recibo.js:0
+msgid "Issued"
+msgstr "Emitida"
+
+#. module: felcore_fel_pos
+#. odoo-javascript
+#: code:addons/felcore_fel_pos/static/src/pago.js:0
+#, python-format
+msgid "OK"
+msgstr "Aceptar"
+
+#. module: felcore_fel_pos
+#. odoo-javascript
+#: code:addons/felcore_fel_pos/static/src/fel.xml:0
+msgid "Refresh"
+msgstr "Actualizar"
+
+#. module: felcore_fel_pos
+#. odoo-javascript
+#: code:addons/felcore_fel_pos/static/src/pago.js:0
+msgid "SAT does not allow final consumer (CF) from Q2,500.00. Enter the buyer's NIT or CUI."
+msgstr "La SAT no permite consumidor final (CF) desde Q2,500.00. Ingrese el NIT o CUI del comprador."
+
+#. module: felcore_fel_pos
+#. odoo-javascript
+#: code:addons/felcore_fel_pos/static/src/recibo.js:0
+msgid "Status not available"
+msgstr "Estado no disponible"
+
+#. module: felcore_fel_pos
+#. odoo-javascript
+#: code:addons/felcore_fel_pos/static/src/pago.js:0
+msgid "The contact could not be loaded. Try again."
+msgstr "No se pudo cargar el contacto. Intente de nuevo."
+
+#. module: felcore_fel_pos
+#. odoo-javascript
+#: code:addons/felcore_fel_pos/static/src/pago.js:0
+msgid "The recipient could not be checked. Check your connection and try again."
+msgstr "No se pudo consultar el receptor. Revise su conexión e intente de nuevo."
+
+#. module: felcore_fel_pos
+#. odoo-javascript
+#: code:addons/felcore_fel_pos/static/src/recibo.js:0
+msgid "To issue"
+msgstr "Por emitir"
+
+#. module: felcore_fel_pos
+#. odoo-javascript
+#: code:addons/felcore_fel_pos/static/src/recibo.js:0
+msgid "Unverified"
+msgstr "Por verificar"

@@ -10,54 +10,45 @@ from .felcore_api import URL, FelcoreError, identificacion, llamar, normalizar
 _logger = logging.getLogger(__name__)
 INCOTERMS = ["DAP", "DDP", "EXW", "FCA", "CPT", "CIP", "FAS", "FOB", "CFR", "CIF", "DAT", "ZZZ"]
 
-FUNCIONES = {
-    "automatica": "emisión automática",
-    "correo": "envío por correo",
-    "otros_documentos": "facturas cambiarias y notas de crédito",
-    "establecimientos": "varios establecimientos",
-    "reportes": "resumen mensual",
-}
-
-
 class ResCompany(models.Model):
     _inherit = "res.company"
 
     fel_conexion = fields.Selection(
-        [("cuenta", "Cuenta FELCORE"), ("token", "Token de API")], "Conexión FEL", readonly=True, copy=False
+        [("cuenta", "FELCORE account"), ("token", "API token")], "FEL connection", readonly=True, copy=False
     )
-    fel_token = fields.Char("Token FELCORE", groups="base.group_system", copy=False)
-    fel_sandbox = fields.Boolean("Modo prueba", readonly=True, copy=False)
-    fel_nit = fields.Char("NIT emisor", readonly=True, copy=False)
-    fel_emisor = fields.Char("Nombre del emisor", readonly=True, copy=False)
+    fel_token = fields.Char("FELCORE token", groups="base.group_system", copy=False)
+    fel_sandbox = fields.Boolean("Test mode", readonly=True, copy=False)
+    fel_nit = fields.Char("Issuer NIT", readonly=True, copy=False)
+    fel_emisor = fields.Char("Issuer name", readonly=True, copy=False)
     fel_regimen = fields.Selection(
-        [("general", "General"), ("pequeno", "Pequeño contribuyente"), ("otro", "Otro")],
-        "Régimen", default="general",
+        [("general", "General"), ("pequeno", "Small taxpayer"), ("otro", "Other")],
+        "Tax regime", default="general",
     )
-    fel_establecimientos = fields.Text("Establecimientos", readonly=True, copy=False)
-    fel_disponibles = fields.Integer("Solicitudes disponibles", readonly=True, copy=False)
+    fel_establecimientos = fields.Text("Establishments", readonly=True, copy=False)
+    fel_disponibles = fields.Integer("Documents available", readonly=True, copy=False)
     fel_plan = fields.Char("Plan", readonly=True, copy=False)
     # "facturas" más las funciones del plan, separadas por comas. Vacío: sin restricciones.
     fel_funciones = fields.Char(readonly=True, copy=False)
-    fel_no_incluye = fields.Char("No incluido en su plan", compute="_compute_fel_no_incluye")
+    fel_no_incluye = fields.Char("Not included in your plan", compute="_compute_fel_no_incluye")
     fel_url_planes = fields.Char(readonly=True, copy=False)
-    fel_establecimiento = fields.Integer("Establecimiento principal", default=1)
-    fel_activo = fields.Boolean("Facturación FEL activa", copy=False)
+    fel_establecimiento = fields.Integer("Main establishment", default=1)
+    fel_activo = fields.Boolean("FEL invoicing active", copy=False)
     fel_momento = fields.Selection(
-        [("publicar", "Al confirmar la factura"), ("pago", "Al quedar pagada"), ("manual", "Solo manualmente")],
-        "Momento de emisión", default="publicar", required=True,
+        [("publicar", "When the invoice is confirmed"), ("pago", "When it is paid"), ("manual", "Manually only")],
+        "Issue documents", default="publicar", required=True,
     )
-    fel_correo = fields.Boolean("Enviar la factura por correo al emitirla", default=True)
+    fel_correo = fields.Boolean("Email the invoice once issued", default=True)
     fel_cambiaria = fields.Boolean(
-        "Emitir factura cambiaria en ventas al crédito",
-        help="Aplica cuando los términos de pago tienen un vencimiento futuro.",
+        "Issue factura cambiaria for credit sales",
+        help="Applies when the payment terms have a future due date.",
     )
-    fel_exportacion = fields.Boolean("Emitir facturas de exportación")
-    fel_lugar_expedicion = fields.Char("Lugar de expedición", size=150)
+    fel_exportacion = fields.Boolean("Issue export invoices")
+    fel_lugar_expedicion = fields.Char("Place of dispatch", size=150)
     fel_incoterm = fields.Selection([(i, i) for i in INCOTERMS], "Incoterm", default="DAP")
-    fel_nombre_exportador = fields.Char("Nombre del exportador", size=70)
-    fel_codigo_exportador = fields.Char("Código del exportador", size=17)
-    fel_mensaje_ticket = fields.Char("Mensaje del ticket", default="¡Gracias por su compra!")
-    fel_firma = fields.Binary("Firma del emisor")
+    fel_nombre_exportador = fields.Char("Exporter name", size=70)
+    fel_codigo_exportador = fields.Char("Exporter code", size=17)
+    fel_mensaje_ticket = fields.Char("Receipt message", default="¡Gracias por su compra!")
+    fel_firma = fields.Binary("Issuer signature")
 
     @api.model
     def _fel_url(self):
@@ -86,26 +77,36 @@ class ResCompany(models.Model):
         self.ensure_one()
         token = self.sudo().fel_token
         if not token:
-            raise FelcoreError(_("Conecte la compañía con FELCORE."), 401)
-        return llamar(self._fel_url(), metodo, ruta, token=token, datos=datos, **kw)
+            raise FelcoreError(_("Connect the company to FELCORE."), 401)
+        return llamar(self._fel_url(), metodo, ruta, token=token, datos=datos, context={"lang": self.env.lang}, **kw)
 
     def _fel_lista(self):
         self.ensure_one()
         return bool(self.fel_activo and self.fel_conexion and self.fel_nit)
 
     # --- Plan -----------------------------------------------------------
+    def _fel_nombres_funciones(self):
+        return {
+            "automatica": _("automatic issuing"),
+            "correo": _("email delivery"),
+            "otros_documentos": _("facturas cambiarias and credit notes"),
+            "establecimientos": _("multiple establishments"),
+            "reportes": _("monthly summary"),
+        }
+
     def _fel_permite(self, funcion):
         self.ensure_one()
         return self.fel_conexion != "cuenta" or not self.fel_funciones or funcion in self.fel_funciones.split(",")
 
     def _fel_exigir(self, funcion):
         if not self._fel_permite(funcion):
-            raise UserError(_("Su plan de FELCORE no incluye: %s. Cambie de plan en FEL Guatemala > Configuración.") % FUNCIONES[funcion])
+            raise UserError(_("Your FELCORE plan does not include: %s. Change your plan in FEL Guatemala > Configuration.") % self._fel_nombres_funciones()[funcion])
 
     @api.depends("fel_conexion", "fel_funciones")
+    @api.depends_context("lang")
     def _compute_fel_no_incluye(self):
         for company in self:
-            company.fel_no_incluye = ", ".join(n for f, n in FUNCIONES.items() if not company._fel_permite(f)) or False
+            company.fel_no_incluye = ", ".join(n for f, n in company._fel_nombres_funciones().items() if not company._fel_permite(f)) or False
 
     def action_fel_planes(self):
         self.ensure_one()
@@ -125,7 +126,7 @@ class ResCompany(models.Model):
         self.ensure_one()
         return {
             "type": "ir.actions.act_window", "res_model": "felcore.conectar", "view_mode": "form",
-            "target": "new", "name": _("Conectar con FELCORE"), "context": {"default_company_id": self.id},
+            "target": "new", "name": _("Connect to FELCORE"), "context": {"default_company_id": self.id},
         }
 
     def action_fel_actualizar(self):
@@ -161,7 +162,7 @@ class ResCompany(models.Model):
             [("company_id", "=", self.id), ("estado", "in", ("processing", "uncertain", "annulling"))]
         )
         if abiertos:
-            raise UserError(_("Hay documentos en proceso o por verificar. Espere a que terminen antes de desconectar."))
+            raise UserError(_("Some documents are in progress or unverified. Wait for them to finish before disconnecting."))
         if self.fel_conexion == "cuenta":
             try:
                 self._fel_llamar("DELETE", "/v1/odoo/token", espera=30)
@@ -182,9 +183,9 @@ class ResCompany(models.Model):
             return "CONSUMIDOR FINAL"
         ident = identificacion(receptor)
         if not ident:
-            raise UserError(_("Ingrese un NIT válido o un CUI de 13 dígitos."))
+            raise UserError(_("Enter a valid NIT or a 13-digit CUI."))
         if not self.fel_conexion:
-            raise UserError(_("La validación de NIT no está disponible. Conecte la compañía con FELCORE."))
+            raise UserError(_("NIT validation is not available. Connect the company to FELCORE."))
         Consulta = self.env["felcore.consulta"].sudo()
         ahora = fields.Datetime.now()
         previa = Consulta.search(
@@ -193,12 +194,12 @@ class ResCompany(models.Model):
         if previa:
             if previa.nombre:
                 return previa.nombre
-            raise UserError(_("La SAT no encontró este NIT o CUI. Revise el número."))
+            raise UserError(_("SAT did not find this NIT or CUI. Check the number."))
         recientes = Consulta.search_count(
             [("company_id", "=", self.id), ("create_date", ">", ahora - timedelta(minutes=1))]
         )
         if recientes >= 30:
-            raise UserError(_("Demasiadas consultas. Intente de nuevo en un minuto."))
+            raise UserError(_("Too many lookups. Try again in a minute."))
         try:
             if self.fel_conexion == "cuenta":
                 r = self._fel_llamar("POST", "/v1/odoo/receptores/nombre", ident, espera=60)
@@ -207,7 +208,7 @@ class ResCompany(models.Model):
             nombre = str((r.get("data") or {}).get("nombre") or "").strip()
         except FelcoreError as e:
             if e.status != 404:
-                raise UserError(_("No se pudo validar el NIT en este momento. %s") % e.mensaje) from e
+                raise UserError(_("The NIT could not be validated right now. %s") % e.mensaje) from e
             nombre = ""
         Consulta.create({
             "company_id": self.id, "receptor": receptor, "nombre": nombre,
@@ -215,13 +216,13 @@ class ResCompany(models.Model):
         })
         if not nombre:
             # La tienda web captura este error, así que ahí la caché negativa sí se guarda.
-            raise UserError(_("La SAT no encontró este NIT o CUI. Revise el número."))
+            raise UserError(_("SAT did not find this NIT or CUI. Check the number."))
         return nombre
 
 
 class FelcoreConsulta(models.Model):
     _name = "felcore.consulta"
-    _description = "Caché de nombres de la SAT"
+    _description = "SAT name cache"
 
     company_id = fields.Many2one("res.company", required=True, ondelete="cascade", index=True)
     receptor = fields.Char(required=True, index=True)

@@ -18,8 +18,8 @@
                     <field name="acepta"/>
                 </group>
                 <p class="text-muted" invisible="paso != 'inicio'" x16="[('paso', '!=', 'inicio')]">
-                    ¿No tiene cuenta? Regístrese gratis en apifelcore.com: recibe un token de prueba al instante.
-                    La emisión real requiere un plan de FELCORE.
+                    FELCORE (apifelcore.com) is an external service: your invoice and customer data is sent to it to be certified with SAT. Privacy policy: apifelcore.com/privacidad.
+                    No account yet? Sign up free on its website and get a test token instantly. Live invoicing requires a FELCORE plan.
                 </p>
                 <group invisible="paso != 'emisor'" x16="[('paso', '!=', 'emisor')]">
                     <field name="emisor_id" options="{'no_create': True, 'no_open': True}"/>
@@ -29,7 +29,7 @@
                         <field name="alta_nit"/>
                         <field name="alta_correo"/>
                         <field name="alta_telefono"/>
-                        <field name="alta_establecimiento" placeholder="Vacío: el primero de la SAT"/>
+                        <field name="alta_establecimiento" placeholder="Empty: the first one at SAT"/>
                         <field name="plan_id" options="{'no_create': True, 'no_open': True}"/>
                     </group>
                     <group>
@@ -40,14 +40,14 @@
                     </group>
                 </group>
                 <p class="text-muted" invisible="paso != 'alta'" x16="[('paso', '!=', 'alta')]">
-                    Las contraseñas se envían una sola vez a FELCORE y no se guardan en Odoo. La verificación con la SAT puede tardar dos minutos.
+                    Passwords are sent to FELCORE only once and are not stored in Odoo. Verification with SAT may take two minutes.
                 </p>
                 <footer>
-                    <button name="action_continuar" type="object" string="Continuar" class="btn-primary" invisible="paso != 'inicio'" x16="[('paso', '!=', 'inicio')]"/>
-                    <button name="action_conectar" type="object" string="Conectar" class="btn-primary" invisible="paso != 'emisor'" x16="[('paso', '!=', 'emisor')]"/>
-                    <button name="action_alta" type="object" string="Registrar otro NIT" class="btn-secondary" invisible="paso != 'emisor' or not integrador" x16="['|', ('paso', '!=', 'emisor'), ('integrador', '=', False)]"/>
-                    <button name="action_registrar" type="object" string="Registrar emisor" class="btn-primary" invisible="paso != 'alta'" x16="[('paso', '!=', 'alta')]"/>
-                    <button string="Cancelar" special="cancel" class="btn-secondary"/>
+                    <button name="action_continuar" type="object" string="Continue" class="btn-primary" invisible="paso != 'inicio'" x16="[('paso', '!=', 'inicio')]"/>
+                    <button name="action_conectar" type="object" string="Connect" class="btn-primary" invisible="paso != 'emisor'" x16="[('paso', '!=', 'emisor')]"/>
+                    <button name="action_alta" type="object" string="Register another NIT" class="btn-secondary" invisible="paso != 'emisor' or not integrador" x16="['|', ('paso', '!=', 'emisor'), ('integrador', '=', False)]"/>
+                    <button name="action_registrar" type="object" string="Register issuer" class="btn-primary" invisible="paso != 'alta'" x16="[('paso', '!=', 'alta')]"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
                 </footer>
             </form>
         </field>
@@ -59,15 +59,15 @@
             <form>
                 <field name="move_id" invisible="1"/>
                 <field name="emitida" invisible="1"/>
-                <div class="alert alert-warning" role="alert" invisible="not emitida" x16="[('emitida', '=', False)]">La factura actual se anulará en la SAT y se emitirá otra con este NIT. Cuenta como una factura más.</div>
+                <div class="alert alert-warning" role="alert" invisible="not emitida" x16="[('emitida', '=', False)]">The current invoice will be cancelled at SAT and a new one issued with this NIT. It counts as one more invoice.</div>
                 <group>
                     <field name="receptor"/>
                     <field name="nombre"/>
                 </group>
                 <footer>
-                    <button name="action_facturar" type="object" string="Facturar" class="btn-primary"/>
-                    <button name="action_validar" type="object" string="Validar en la SAT" class="btn-secondary"/>
-                    <button string="Cancelar" special="cancel" class="btn-secondary"/>
+                    <button name="action_facturar" type="object" string="Issue invoice" class="btn-primary"/>
+                    <button name="action_validar" type="object" string="Validate with SAT" class="btn-secondary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
                 </footer>
             </form>
         </field>
@@ -78,11 +78,11 @@
         <field name="arch" type="xml">
             <form>
                 <field name="move_id" invisible="1"/>
-                <p>La anulación en la SAT no se puede deshacer.</p>
+                <p>Cancelling at SAT cannot be undone.</p>
                 <group><field name="motivo"/></group>
                 <footer>
-                    <button name="action_anular" type="object" string="Anular en la SAT" class="btn-primary"/>
-                    <button string="Cancelar" special="cancel" class="btn-secondary"/>
+                    <button name="action_anular" type="object" string="Cancel at SAT" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
                 </footer>
             </form>
         </field>
@@ -93,7 +93,7 @@
         <field name="arch" type="xml">
             <form>
                 <field name="document_id" invisible="1"/>
-                <p>Revise en Agencia Virtual si la SAT emitió este documento.</p>
+                <p>Check in Agencia Virtual whether SAT issued this document.</p>
                 <group>
                     <field name="resultado" widget="radio"/>
                     <field name="autorizacion" invisible="resultado != 'existe'" x16="[('resultado', '!=', 'existe')]"/>
@@ -101,8 +101,8 @@
                     <field name="numero" invisible="resultado != 'existe'" x16="[('resultado', '!=', 'existe')]"/>
                 </group>
                 <footer>
-                    <button name="action_resolver" type="object" string="Guardar" class="btn-primary"/>
-                    <button string="Cancelar" special="cancel" class="btn-secondary"/>
+                    <button name="action_resolver" type="object" string="Save" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
                 </footer>
             </form>
         </field>

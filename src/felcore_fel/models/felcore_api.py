@@ -4,6 +4,8 @@ import re
 
 import requests
 
+from odoo import _
+
 _logger = logging.getLogger(__name__)
 
 URL = "https://apifelcore.com/api"
@@ -23,7 +25,8 @@ class FelcoreError(Exception):
         self.enviado = enviado
 
 
-def llamar(base, metodo, ruta, token=None, datos=None, clave=None, binario=False, espera=ESPERA):
+def llamar(base, metodo, ruta, token=None, datos=None, clave=None, binario=False, espera=ESPERA, context=None):
+    # _() toma el idioma de la variable local context.
     cabeceras = {"Accept": "application/json"}
     if token:
         cabeceras["Authorization"] = "Bearer " + token
@@ -35,12 +38,12 @@ def llamar(base, metodo, ruta, token=None, datos=None, clave=None, binario=False
             timeout=(15, espera), allow_redirects=False,
         )
     except (requests.exceptions.ConnectTimeout, requests.exceptions.SSLError) as e:
-        raise FelcoreError("No se pudo conectar con FELCORE.", enviado=False) from e
+        raise FelcoreError(_("Could not connect to FELCORE."), enviado=False) from e
     except requests.exceptions.RequestException as e:
         enviado = "NewConnectionError" not in repr(e) and "NameResolutionError" not in repr(e)
         _logger.warning("FELCORE %s: %s", ruta, type(e).__name__)
         raise FelcoreError(
-            "FELCORE no respondió a tiempo." if enviado else "No se pudo conectar con FELCORE.",
+            _("FELCORE did not respond in time.") if enviado else _("Could not connect to FELCORE."),
             incierto=enviado and metodo == "POST", enviado=enviado,
         ) from e
     if binario and res.ok:
@@ -54,7 +57,7 @@ def llamar(base, metodo, ruta, token=None, datos=None, clave=None, binario=False
     if 200 <= res.status_code < 300 and cuerpo.get("success") is not False and cuerpo.get("ok") is not False:
         return cuerpo
     error = cuerpo.get("error") if isinstance(cuerpo.get("error"), dict) else {}
-    mensaje = error.get("message") or cuerpo.get("message") or "Error de FELCORE (%s)." % res.status_code
+    mensaje = error.get("message") or cuerpo.get("message") or _("FELCORE error (%s).") % res.status_code
     detalle = cuerpo.get("errors") or error.get("errors")
     if isinstance(detalle, dict) and detalle:
         primero = next(iter(detalle.values()))

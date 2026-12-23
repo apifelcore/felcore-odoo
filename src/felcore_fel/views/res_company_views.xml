@@ -4,18 +4,18 @@
         <field name="model">res.company</field>
         <field name="priority">90</field>
         <field name="arch" type="xml">
-            <form create="0" delete="0" string="Configuración FEL">
+            <form create="0" delete="0" string="FEL configuration">
                 <header>
-                    <button name="action_fel_conectar" type="object" string="Conectar con FELCORE" class="oe_highlight" invisible="fel_conexion" x16="[('fel_conexion', '!=', False)]"/>
-                    <button name="action_fel_actualizar" type="object" string="Actualizar datos" invisible="fel_conexion != 'cuenta'" x16="[('fel_conexion', '!=', 'cuenta')]"/>
-                    <button name="action_fel_planes" type="object" string="Cambiar de plan" invisible="not fel_url_planes" x16="[('fel_url_planes', '=', False)]"/>
-                    <button name="action_fel_desconectar" type="object" string="Desconectar" confirm="La compañía dejará de emitir facturas FEL. ¿Desconectar?" invisible="not fel_conexion" x16="[('fel_conexion', '=', False)]"/>
+                    <button name="action_fel_conectar" type="object" string="Connect to FELCORE" class="oe_highlight" invisible="fel_conexion" x16="[('fel_conexion', '!=', False)]"/>
+                    <button name="action_fel_actualizar" type="object" string="Refresh data" invisible="fel_conexion != 'cuenta'" x16="[('fel_conexion', '!=', 'cuenta')]"/>
+                    <button name="action_fel_planes" type="object" string="Change plan" invisible="not fel_url_planes" x16="[('fel_url_planes', '=', False)]"/>
+                    <button name="action_fel_desconectar" type="object" string="Disconnect" confirm="The company will stop issuing FEL invoices. Disconnect?" invisible="not fel_conexion" x16="[('fel_conexion', '=', False)]"/>
                 </header>
                 <sheet>
-                    <div class="alert alert-info" role="status" invisible="not fel_sandbox" x16="[('fel_sandbox', '=', False)]">Modo prueba: las facturas son simuladas y no llegan a la SAT.</div>
+                    <div class="alert alert-info" role="status" invisible="not fel_sandbox" x16="[('fel_sandbox', '=', False)]">Test mode: invoices are simulated and do not reach SAT.</div>
                     <h1><field name="name" readonly="1"/></h1>
                     <group>
-                        <group string="Emisor">
+                        <group string="Issuer">
                             <field name="fel_conexion"/>
                             <field name="fel_nit"/>
                             <field name="fel_emisor"/>
@@ -28,7 +28,7 @@
                             <field name="fel_sandbox" invisible="1"/>
                             <field name="fel_url_planes" invisible="1"/>
                         </group>
-                        <group string="Emisión">
+                        <group string="Issuing">
                             <field name="fel_activo" widget="boolean_toggle"/>
                             <field name="fel_momento"/>
                             <field name="fel_correo"/>
@@ -39,7 +39,7 @@
                             <field name="fel_nombre_exportador" invisible="not fel_exportacion" x16="[('fel_exportacion', '=', False)]"/>
                             <field name="fel_codigo_exportador" invisible="not fel_exportacion" x16="[('fel_exportacion', '=', False)]"/>
                         </group>
-                        <group string="Impresión">
+                        <group string="Printing">
                             <field name="fel_mensaje_ticket"/>
                             <field name="fel_firma" widget="image" options="{'size': [200, 80]}"/>
                         </group>
@@ -49,11 +49,11 @@
         </field>
     </record>
     <record id="action_configuracion" model="ir.actions.server">
-        <field name="name">Configuración FEL</field>
+        <field name="name">FEL configuration</field>
         <field name="model_id" ref="base.model_res_company"/>
         <field name="state">code</field>
         <field name="code">action = {
-    "type": "ir.actions.act_window", "res_model": "res.company", "res_id": env.company.id, "name": "Configuración FEL",
+    "type": "ir.actions.act_window", "res_model": "res.company", "res_id": env.company.id, "name": "FEL configuration",
     "view_mode": "form", "views": [(env.ref("felcore_fel.view_company_fel").id, "form")],
 }</field>
     </record>

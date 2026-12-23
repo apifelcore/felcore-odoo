@@ -181,7 +181,7 @@ class TestFel(FelComun):
         }}
         self.env["res.company"]._fel_cron_plan()
         self.assertEqual((self.company.fel_plan, self.company.fel_funciones), ("ODOO FREE", "facturas"))
-        self.assertIn("resumen mensual", self.company.fel_no_incluye)
+        self.assertIn("monthly summary", self.company.fel_no_incluye)
         self.company.write({"fel_cambiaria": True, "fel_correo": True})
         self.diario.fel_establecimiento = 7
         self.cliente.email = "ana@example.com"
@@ -198,7 +198,7 @@ class TestFel(FelComun):
             move.action_fel_correo()
         nc = self._devolver(move, 1)
         nc.action_fel_emitir()
-        self.assertIn("notas de crédito", nc.fel_error)
+        self.assertIn("credit notes", nc.fel_error)
         with self.assertRaises(UserError):
             self.env.ref("felcore_fel.action_reporte_plan").run()
         self.company.fel_funciones = "facturas,automatica,correo,otros_documentos,establecimientos,reportes"
@@ -209,7 +209,7 @@ class TestFel(FelComun):
         self.company.fel_cambiaria = True
         plazo = self.env.ref("account.account_payment_term_30days")
         sin_contacto = self._factura(invoice_payment_term_id=plazo.id)
-        self.assertIn("aceptación", sin_contacto.fel_error)
+        self.assertIn("acceptance", sin_contacto.fel_error)
         self.assertIn("NIT", self._factura(partner=self.final, invoice_payment_term_id=plazo.id).fel_error or "")
         self.cliente.phone = "55551234"
         self.company.fel_momento = "pago"

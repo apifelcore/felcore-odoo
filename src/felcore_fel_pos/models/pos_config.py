@@ -5,7 +5,7 @@ class PosConfig(models.Model):
     _inherit = "pos.config"
 
     fel_facturar = fields.Boolean(
-        "Emitir FEL en todas las ventas", help="Cada venta genera su factura. Sin NIT sale a consumidor final (CF)."
+        "Issue FEL for every sale", help="Every sale gets an invoice. Without a NIT it is issued to final consumer (CF)."
     )
 
     def _fel_consumidor_final(self):

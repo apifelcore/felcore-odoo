@@ -8,10 +8,10 @@ class SaleOrder(models.Model):
     _inherit = "sale.order"
 
     fel_receptor = fields.Char(
-        "NIT o CUI para FEL", compute="_compute_fel_receptor", store=True, readonly=False, copy=False,
-        help="CF para consumidor final (solo menos de Q2,500.00).",
+        "NIT or CUI for FEL", compute="_compute_fel_receptor", store=True, readonly=False, copy=False,
+        help="CF for final consumer (only below Q2,500.00).",
     )
-    fel_omitir = fields.Boolean("Sin factura FEL", copy=False)
+    fel_omitir = fields.Boolean("No FEL invoice", copy=False)
 
     @api.depends("partner_invoice_id")
     def _compute_fel_receptor(self):
@@ -38,7 +38,7 @@ class SaleOrder(models.Model):
                 with self.env.cr.savepoint():
                     order.sudo()._create_invoices().action_post()
             except UserError as e:
-                order.message_post(body=_("No se pudo crear la factura automática: %s") % e.args[0])
+                order.message_post(body=_("The invoice could not be created automatically: %s") % e.args[0])
 
     def action_confirm(self):
         res = super().action_confirm()

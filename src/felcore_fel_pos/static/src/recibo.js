@@ -1,6 +1,7 @@
 // [[==16]]
 odoo.define("felcore_fel_pos.recibo", function (require) {
 "use strict";
+const { _t } = require("@web/core/l10n/translation");
 const Registries = require("point_of_sale.Registries");
 const ReceiptScreen = require("point_of_sale.ReceiptScreen");
 const { onMounted, onWillUnmount, useState } = owl;
@@ -8,6 +9,7 @@ const { onMounted, onWillUnmount, useState } = owl;
 // [[>=17]]
 /** @odoo-module **/
 
+import { _t } from "@web/core/l10n/translation";
 // [[end]]
 // [[==17]]
 import { onMounted, onWillUnmount, useState } from "@odoo/owl";
@@ -57,14 +59,14 @@ patch(GeneratePrinterData.prototype, {
 });
 // [[end]]
 
-const estados = {
-    manual: "Por emitir",
-    pending: "En proceso",
-    processing: "En proceso",
-    issued: "Emitida",
-    failed: "Error",
-    uncertain: "Por verificar",
-};
+const estados = () => ({
+    manual: _t("To issue"),
+    pending: _t("In progress"),
+    processing: _t("In progress"),
+    issued: _t("Issued"),
+    failed: _t("Error"),
+    uncertain: _t("Unverified"),
+});
 
 // [[==16]]
 Registries.Component.extend(ReceiptScreen, (Base) => class extends Base {
@@ -128,7 +130,7 @@ patch(FeedbackScreen.prototype, {
                 this.fel.actualizar = false;
                 limite = setTimeout(() => {
                     detener();
-                    if (!this.fel.texto) this.fel.texto = "Estado no disponible";
+                    if (!this.fel.texto) this.fel.texto = _t("Status not available");
                     this.fel.actualizar = true;
                 }, restante);
                 intervalo = setInterval(this.actualizarFel, 3000);
@@ -153,7 +155,7 @@ patch(FeedbackScreen.prototype, {
             if (actual !== consulta) return;
             consulta = null;
             const { estado, error } = datos;
-            this.fel.texto = estados[estado] || "Estado no disponible";
+            this.fel.texto = estados()[estado] || _t("Status not available");
             if (estado === "failed" && error) this.fel.texto += " — " + error;
             if (estado === "pending" || estado === "processing") return;
 

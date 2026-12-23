@@ -41,7 +41,7 @@ class TestTienda(FelComun):
         self.assertEqual((r["nombre"], r["requiere_nit"], order.fel_receptor), ("ANA", False, "7654321"))
         self._guardar(order, factura=False)
         self.assertTrue(order.fel_omitir)
-        self.assertIn("vacío", self._guardar(self.env["sale.order"], factura=True)["error"])
+        self.assertIn("empty", self._guardar(self.env["sale.order"], factura=True)["error"])
 
     # [[>=20]]
     def test_alerta_bloquea_el_pago(self):

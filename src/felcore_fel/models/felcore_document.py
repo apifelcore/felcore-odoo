@@ -30,63 +30,63 @@ GT = pytz.timezone("America/Guatemala")
 
 class FelcoreDocument(models.Model):
     _name = "felcore.document"
-    _description = "Documento FEL"
+    _description = "FEL document"
     _order = "id desc"
 
-    name = fields.Char("Documento", compute="_compute_name", store=True)
-    move_id = fields.Many2one("account.move", "Factura", required=True, ondelete="restrict", index=True)
+    name = fields.Char("Document", compute="_compute_name", store=True)
+    move_id = fields.Many2one("account.move", "Invoice", required=True, ondelete="restrict", index=True)
     company_id = fields.Many2one(related="move_id.company_id", store=True, index=True)
     currency_id = fields.Many2one(related="move_id.currency_id")
     partner_id = fields.Many2one(related="move_id.partner_id", store=True)
-    seq = fields.Integer("Secuencia", required=True, readonly=True)
+    seq = fields.Integer("Sequence", required=True, readonly=True)
     tipo = fields.Selection(
-        [("FACT", "Factura"), ("FCAM", "Factura cambiaria"), ("NCRE", "Nota de crédito")],
+        [("FACT", "Invoice"), ("FCAM", "Factura cambiaria (credit)"), ("NCRE", "Credit note")], "Type",
         required=True, readonly=True,
     )
-    tipo_dte = fields.Char("Tipo certificado", readonly=True)
+    tipo_dte = fields.Char("Certified type", readonly=True)
     estado = fields.Selection(
         [
-            ("manual", "Por emitir"), ("pending", "En cola"), ("processing", "En proceso"),
-            ("issued", "Emitida"), ("failed", "Error"), ("uncertain", "Por verificar"),
-            ("annulling", "Anulando"), ("annulled", "Anulada"),
+            ("manual", "To issue"), ("pending", "Queued"), ("processing", "In progress"),
+            ("issued", "Issued"), ("failed", "Error"), ("uncertain", "Unverified"),
+            ("annulling", "Cancelling"), ("annulled", "Cancelled"),
         ],
-        required=True, default="manual", readonly=True, index=True,
+        "Status", required=True, default="manual", readonly=True, index=True,
     )
-    receptor = fields.Char(readonly=True)
-    nombre_receptor = fields.Char("Nombre en la SAT", readonly=True)
+    receptor = fields.Char("Recipient", readonly=True)
+    nombre_receptor = fields.Char("Name at SAT", readonly=True)
     total = fields.Monetary(readonly=True)
     payload = fields.Text(readonly=True, groups="account.group_account_invoice")
     clave = fields.Char(readonly=True, copy=False)
-    autorizacion = fields.Char("Autorización", readonly=True, index=True)
-    serie = fields.Char(readonly=True)
-    numero = fields.Char("Número", readonly=True)
-    fecha_emision = fields.Char("Fecha de emisión", readonly=True)
-    emitida_el = fields.Datetime("Emitida el", readonly=True, index=True)
+    autorizacion = fields.Char("Authorization", readonly=True, index=True)
+    serie = fields.Char("Series", readonly=True)
+    numero = fields.Char("Number", readonly=True)
+    fecha_emision = fields.Char("Issue date", readonly=True)
+    emitida_el = fields.Datetime("Issued on", readonly=True, index=True)
     estado_desde = fields.Datetime(default=fields.Datetime.now, readonly=True)
     error = fields.Text(readonly=True)
     intentos = fields.Integer(readonly=True)
-    origen_id = fields.Many2one("felcore.document", "Factura que ajusta", readonly=True)
-    sandbox = fields.Boolean("Prueba", readonly=True)
-    enviada_el = fields.Datetime("Correo enviado", readonly=True)
+    origen_id = fields.Many2one("felcore.document", "Adjusted invoice", readonly=True)
+    sandbox = fields.Boolean("Test", readonly=True)
+    enviada_el = fields.Datetime("Email sent", readonly=True)
     pdf = fields.Binary("PDF", attachment=True, readonly=True)
-    motivo_anulacion = fields.Char(readonly=True)
+    motivo_anulacion = fields.Char("Cancellation reason", readonly=True)
     clave_anulacion = fields.Char(readonly=True)
     anulacion_enviada = fields.Boolean(readonly=True)
     reemplazo = fields.Text(readonly=True, groups="account.group_account_invoice")
     # Aceptación de la factura cambiaria
     token_aceptacion = fields.Char(readonly=True, groups="base.group_system", copy=False)
     aceptacion_vence = fields.Datetime(readonly=True)
-    aceptada_el = fields.Datetime("Aceptada el", readonly=True)
-    aceptante_nombre = fields.Char("Aceptante", readonly=True)
-    aceptante_dpi = fields.Char("DPI del aceptante", readonly=True, groups="account.group_account_invoice")
-    aceptante_firma = fields.Binary("Firma del aceptante", attachment=True, readonly=True)
+    aceptada_el = fields.Datetime("Accepted on", readonly=True)
+    aceptante_nombre = fields.Char("Accepted by", readonly=True)
+    aceptante_dpi = fields.Char("Accepting person's DPI", readonly=True, groups="account.group_account_invoice")
+    aceptante_firma = fields.Binary("Accepting person's signature", attachment=True, readonly=True)
     aceptante_ip = fields.Char(readonly=True, groups="account.group_account_invoice")
 
     # [[<19]]
-    _sql_constraints = [("move_seq", "unique(move_id, seq)", "El documento FEL ya está registrado.")]
+    _sql_constraints = [("move_seq", "unique(move_id, seq)", "The FEL document is already registered.")]
     # [[end]]
     # [[>=19]]
-    _move_seq = models.Constraint("unique(move_id, seq)", "El documento FEL ya está registrado.")
+    _move_seq = models.Constraint("unique(move_id, seq)", "The FEL document is already registered.")
     # [[end]]
 
     @api.depends("tipo", "serie", "numero", "move_id.name")
@@ -150,11 +150,12 @@ class FelcoreDocument(models.Model):
     def _cron_procesar(self):
         ahora = fields.Datetime.now()
         for d in self.search([("estado", "=", "processing"), ("estado_desde", "<", ahora - timedelta(minutes=10))]):
-            d._pasar(["processing"], "uncertain", error=_("Emisión interrumpida. Se verificará en la SAT."))
+            d._pasar(["processing"], "uncertain", error=_("Issuing was interrupted. It will be verified with SAT."))
         self._commit()
         pendientes = self.search([("estado", "in", ("pending", "annulling", "uncertain"))], order="id", limit=50)
         for d in pendientes:
-            d = d.with_company(d.company_id)
+            # Los mensajes se guardan en el idioma de quien registró el documento, no en el del cron.
+            d = d.with_company(d.company_id).with_context(lang=d.create_uid.lang)
             try:
                 if d.estado == "pending":
                     d._emitir()
@@ -176,20 +177,20 @@ class FelcoreDocument(models.Model):
         for d in self:
             company = d.company_id
             if not company._fel_lista():
-                raise UserError(_("La facturación FEL está inactiva. Conecte y active la compañía en FEL Guatemala."))
+                raise UserError(_("FEL invoicing is not active. Connect and activate the company in FEL Guatemala."))
             if not (d._datos().get("items")):
-                raise UserError(d.error or _("Este documento no tiene detalle para emitir."))
+                raise UserError(d.error or _("This document has no lines to issue."))
             # Tras un rechazo definitivo FELCORE exige otra clave; un resultado incierto conserva la suya.
             if not d._pasar(
                 ["manual", "failed"], "pending", error=False, intentos=0, clave=str(uuid.uuid4()), sandbox=company.fel_sandbox
             ):
-                raise UserError(_("El documento cambió de estado. Actualice la página."))
+                raise UserError(_("The document status changed. Refresh the page."))
         self._despertar()
 
     def _emitir(self):
         self.ensure_one()
         if not self.company_id._fel_lista():
-            return self._pasar(["pending"], "failed", error=_("La facturación FEL está inactiva."))
+            return self._pasar(["pending"], "failed", error=_("FEL invoicing is not active."))
         if not self._pasar(["pending"], "processing", intentos=self.intentos + 1):
             return
         self._commit()
@@ -206,7 +207,7 @@ class FelcoreDocument(models.Model):
                 r = company._fel_llamar("POST", RUTAS[self.tipo], dict(datos, nit=company.fel_nit))
                 d = r.get("data") or {}
                 if not d.get("numero_autorizacion"):
-                    raise FelcoreError(_("FELCORE respondió sin número de autorización."), 502, True)
+                    raise FelcoreError(_("FELCORE responded without an authorization number."), 502, True)
                 self._emitida(d)
         except FelcoreError as e:
             self._fallo(e)
@@ -218,7 +219,7 @@ class FelcoreDocument(models.Model):
         if repetir and self.intentos < MAX_INTENTOS:
             self._pasar(["processing"], "pending", error=e.mensaje)
         elif e.incierto:
-            self._pasar(["processing"], "uncertain", error=_("La SAT no respondió a tiempo. Se verificará si la factura existe."))
+            self._pasar(["processing"], "uncertain", error=_("SAT did not respond in time. We will check whether the invoice exists."))
         else:
             self._pasar(["processing"], "failed", error=e.mensaje)
 
@@ -229,10 +230,10 @@ class FelcoreDocument(models.Model):
         if op.get("estado") == "succeeded" and doc.get("numero_autorizacion"):
             self._emitida(doc)
         elif op.get("estado") == "failed":
-            self._pasar(["processing", "uncertain"], "failed", error=(r.get("error") or {}).get("message") or _("La SAT rechazó el documento."))
+            self._pasar(["processing", "uncertain"], "failed", error=(r.get("error") or {}).get("message") or _("SAT rejected the document."))
         else:
             self._pasar(
-                ["processing", "uncertain"], "uncertain", error=_("La SAT no respondió a tiempo. Se verificará si la factura existe.")
+                ["processing", "uncertain"], "uncertain", error=_("SAT did not respond in time. We will check whether the invoice exists.")
             )
 
     def _emitida(self, d):
@@ -245,7 +246,7 @@ class FelcoreDocument(models.Model):
         ):
             return
         self._commit()
-        self.move_id.message_post(body=_("Documento FEL emitido: %(doc)s, autorización %(aut)s.", doc=self.name, aut=self.autorizacion))
+        self.move_id.message_post(body=_("FEL document issued: %(doc)s, authorization %(aut)s.", doc=self.name, aut=self.autorizacion))
         # El DTE ya existe: un fallo del PDF o del correo no cambia el estado.
         try:
             with self.env.cr.savepoint():
@@ -254,7 +255,7 @@ class FelcoreDocument(models.Model):
                     self._enviar_correo()
         except Exception as e:
             _logger.warning("Documento FEL %s emitido sin PDF o correo: %s", self.id, type(e).__name__)
-            self.error = _("Emitida, pero no se pudo obtener el PDF o enviar el correo. Use «PDF» o «Enviar por correo».")
+            self.error = _('Issued, but the PDF could not be retrieved or the email could not be sent. Use "PDF" or "Send by email".')
 
     # --- Verificación ---------------------------------------------------
     def _verificar(self):
@@ -265,7 +266,7 @@ class FelcoreDocument(models.Model):
             else:
                 self._verificar_sat()
         except FelcoreError as e:
-            self.error = _("No se pudo verificar en la SAT: %s") % e.mensaje
+            self.error = _("Could not verify with SAT: %s") % e.mensaje
 
     def _verificar_operacion(self):
         try:
@@ -278,7 +279,7 @@ class FelcoreDocument(models.Model):
                 raise
             # FELCORE nunca recibió la solicitud: se envía de nuevo con la misma clave.
             hasta = "pending" if self.intentos < MAX_INTENTOS else "failed"
-            self._pasar(["uncertain"], hasta, error=_("FELCORE no recibió la solicitud."))
+            self._pasar(["uncertain"], hasta, error=_("FELCORE did not receive the request."))
             if hasta == "pending":
                 self._despertar()
             return
@@ -295,7 +296,7 @@ class FelcoreDocument(models.Model):
             "fecha_inicio": fmt(self.create_date), "fecha_fin": fmt(ahora), "estado_dte": "VIGENTE", "exigir_completo": True,
         })
         if r.get("completo") is not True:
-            self.error = _("La SAT no confirmó la lista completa de facturas. Se verificará de nuevo.")
+            self.error = _("SAT did not confirm the full list of invoices. It will be checked again.")
             return
         enlazadas = set(
             self.sudo().search([("company_id", "=", self.company_id.id), ("autorizacion", "!=", False)]).mapped("autorizacion")
@@ -308,14 +309,14 @@ class FelcoreDocument(models.Model):
         ]
         if candidatos:
             # Mismo receptor y monto puede ser otra venta: lo decide una persona.
-            self.error = _("Hay facturas parecidas en la SAT (%s). Verifique cuál corresponde y use «Resolver».") % ", ".join(
+            self.error = _('There are similar invoices at SAT (%s). Check which one matches and use "Resolve".') % ", ".join(
                 str(c["numero_autorizacion"]) for c in candidatos[:5]
             )
         elif self.intentos < MAX_INTENTOS and self.move_id.state == "posted":
             self._pasar(["uncertain"], "pending", error=False)
             self._despertar()
         else:
-            self._pasar(["uncertain"], "failed", error=_("No se encontró en la SAT; puede reintentar."))
+            self._pasar(["uncertain"], "failed", error=_("Not found at SAT; you can try again."))
 
     # --- Anulación ------------------------------------------------------
     def _anular(self, motivo, reemplazo=None):
@@ -324,13 +325,13 @@ class FelcoreDocument(models.Model):
         if self.tipo != "NCRE":
             notas = self.sudo().search([("origen_id", "=", self.id), ("estado", "not in", ("annulled", "failed", "manual"))])
             if notas:
-                raise UserError(_("Anule primero las notas de crédito de esta factura."))
+                raise UserError(_("Cancel this invoice's credit notes first."))
         if not self._pasar(
-            ["issued"], "annulling", motivo_anulacion=(motivo or _("Anulación solicitada por el comercio"))[:255],
+            ["issued"], "annulling", motivo_anulacion=(motivo or "Anulación solicitada por el comercio")[:255],
             clave_anulacion=str(uuid.uuid4()), anulacion_enviada=False, error=False,
             reemplazo=json.dumps(reemplazo) if reemplazo else False,
         ):
-            raise UserError(_("El documento no está emitido o ya se está anulando."))
+            raise UserError(_("The document is not issued or is already being cancelled."))
         self._despertar()
 
     def _enviar_anulacion(self):
@@ -347,11 +348,11 @@ class FelcoreDocument(models.Model):
                     {"observacion": self.motivo_anulacion}, clave=self.clave_anulacion,
                 )
                 if (r.get("data") or {}).get("estado") != "succeeded":
-                    self.error = _("La SAT aún no confirma la anulación.")
+                    self.error = _("SAT has not confirmed the cancellation yet.")
                     return
             elif repetida:
                 return self._anulacion_fallida(_(
-                    "La SAT no confirmó la anulación. Revise el documento en Agencia Virtual antes de intentarlo otra vez."
+                    "SAT did not confirm the cancellation. Check the document in Agencia Virtual before trying again."
                 ))
             else:
                 company._fel_llamar("POST", "/fel/anular-documento", {
@@ -362,9 +363,9 @@ class FelcoreDocument(models.Model):
             if not e.enviado or e.status == 429 or e.codigo == "operation_pending":
                 self.write({"anulacion_enviada": repetida, "error": e.mensaje})
             elif e.incierto:
-                self.error = _("La SAT aún no confirma la anulación.")
+                self.error = _("SAT has not confirmed the cancellation yet.")
             else:
-                self._anulacion_fallida(_("No se pudo anular: %s") % e.mensaje)
+                self._anulacion_fallida(_("Could not cancel: %s") % e.mensaje)
             return
         self._anulada()
 
@@ -374,13 +375,13 @@ class FelcoreDocument(models.Model):
         devoluciones = self.env["account.move"].sudo().search([("fel_ajusta_id", "=", self.id)])
         devoluciones.fel_ajusta_id = False
         for move in devoluciones:
-            move.message_post(body=_("FEL: ajuste pendiente. %s") % error)
+            move.message_post(body=_("FEL: adjustment pending. %s") % error)
 
     def _anulada(self):
         reemplazo = self.sudo().reemplazo
         if not self._pasar(["annulling"], "annulled", error=False, reemplazo=False):
             return
-        self.move_id.message_post(body=_("Documento FEL %s anulado en la SAT.") % self.name)
+        self.move_id.message_post(body=_("FEL document %s cancelled at SAT.") % self.name)
         if reemplazo:
             nuevo = self.move_id._fel_crear(json.loads(reemplazo), self.tipo)
             nuevo._encolar()
@@ -401,7 +402,7 @@ class FelcoreDocument(models.Model):
             }, espera=60)
             contenido = (r.get("data") or {}).get("base64")
         if not contenido:
-            raise FelcoreError(_("FELCORE no devolvió el PDF."))
+            raise FelcoreError(_("FELCORE did not return the PDF."))
         self.pdf = contenido
 
     def _pdf_contenido(self):
@@ -415,7 +416,7 @@ class FelcoreDocument(models.Model):
     def action_pdf(self):
         self.ensure_one()
         if not self.autorizacion:
-            raise UserError(_("El documento aún no está emitido."))
+            raise UserError(_("The document has not been issued yet."))
         try:
             self._guardar_pdf()
         except FelcoreError as e:
@@ -439,10 +440,10 @@ class FelcoreDocument(models.Model):
     def action_correo(self):
         self.ensure_one()
         if self.estado != "issued":
-            raise UserError(_("El documento aún no está emitido."))
+            raise UserError(_("The document has not been issued yet."))
         self.company_id._fel_exigir("correo")
         if not self.partner_id.email:
-            raise UserError(_("El cliente no tiene correo."))
+            raise UserError(_("The customer has no email."))
         try:
             self._guardar_pdf()
         except FelcoreError as e:
@@ -479,7 +480,7 @@ class FelcoreDocument(models.Model):
             "aceptada_el": fields.Datetime.now(), "aceptante_nombre": nombre, "aceptante_dpi": dpi,
             "aceptante_firma": firma, "aceptante_ip": ip,
         })
-        self.move_id.message_post(body=_("Factura cambiaria aceptada por %s.") % nombre)
+        self.move_id.message_post(body=_("Factura cambiaria accepted by %s.") % nombre)
         return True
 
     # --- Botones de la lista --------------------------------------------
@@ -489,14 +490,14 @@ class FelcoreDocument(models.Model):
     def action_verificar(self):
         self.ensure_one()
         if self.estado not in ("uncertain", "annulling"):
-            raise UserError(_("Este documento no tiene un resultado por verificar."))
+            raise UserError(_("This document has no result to verify."))
         self._despertar()
 
     def action_resolver(self):
         self.ensure_one()
         return {
             "type": "ir.actions.act_window", "res_model": "felcore.enlazar", "view_mode": "form", "target": "new",
-            "name": _("Resolver en la SAT"), "context": {"default_document_id": self.id},
+            "name": _("Resolve with SAT"), "context": {"default_document_id": self.id},
         }
 
     def action_factura(self):

@@ -7,9 +7,9 @@ class ResPartner(models.Model):
     _inherit = "res.partner"
 
     fel_identificacion = fields.Char(
-        "NIT o CUI para FEL", help="Vacío: se usa el número de identificación fiscal del contacto."
+        "NIT or CUI for FEL", help="Empty: the contact's tax ID is used."
     )
-    fel_nombre = fields.Char("Nombre en la SAT", readonly=True, copy=False)
+    fel_nombre = fields.Char("Name at SAT", readonly=True, copy=False)
 
     @api.onchange("fel_identificacion")
     def _onchange_fel_identificacion(self):

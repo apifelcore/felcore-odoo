@@ -1,5 +1,7 @@
 /** @odoo-module **/
 
+import { _t } from "@web/core/l10n/translation";
+
 function iniciarCheckout() {
     const bloque = document.querySelector(".o_felcore_checkout");
     if (!bloque) {
@@ -32,7 +34,7 @@ function iniciarCheckout() {
         guardando = params;
         validar.disabled = true;
         estado.classList.remove("text-danger");
-        estado.textContent = "Guardando…";
+        estado.textContent = _t("Saving…");
         let result;
         try {
             const respuesta = await fetch("/shop/fel", {
@@ -44,7 +46,7 @@ function iniciarCheckout() {
                 result = (await respuesta.json()).result;
             }
         } catch {
-            result = { error: "Revise su conexión e inténtelo de nuevo." };
+            result = { error: _t("Check your connection and try again.") };
         }
         error = !result || !result.ok;
         if (!error) {
@@ -62,14 +64,14 @@ function iniciarCheckout() {
         validar.disabled = false;
         if (error) {
             estado.classList.add("text-danger");
-            estado.textContent = (result && result.error) || "No se pudo guardar. Inténtelo de nuevo.";
+            estado.textContent = (result && result.error) || _t("Could not save. Try again.");
         } else if (hayCambios()) {
             estado.textContent = "";
         } else if (requiereNit) {
             window.location.reload();
         } else {
             estado.textContent = result.nombre || (params.factura
-                ? "Factura a consumidor final (CF)." : "Pedido sin factura.");
+                ? _t("Invoice to final consumer (CF).") : _t("Order without invoice."));
         }
     }
 
@@ -98,7 +100,7 @@ function iniciarCheckout() {
             evento.preventDefault();
             evento.stopImmediatePropagation();
             if (!guardando && !error) {
-                estado.textContent = "Valide su NIT o CUI antes de pagar.";
+                estado.textContent = _t("Validate your NIT or CUI before paying.");
                 receptor.focus();
             }
         }

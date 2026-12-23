@@ -7,20 +7,20 @@
             <xpath expr="//header" position="inside">
                 <field name="fel_aplica" invisible="1"/>
                 <field name="fel_estado" invisible="1"/>
-                <button name="action_fel_emitir" type="object" string="Emitir FEL" class="oe_highlight" groups="account.group_account_invoice" invisible="not fel_aplica or state != 'posted' or fel_ajusta_id or fel_estado not in (False, 'manual', 'failed', 'annulled')" x16="['|', '|', '|', ('fel_aplica', '=', False), ('state', '!=', 'posted'), ('fel_ajusta_id', '!=', False), ('fel_estado', 'not in', (False, 'manual', 'failed', 'annulled'))]"/>
+                <button name="action_fel_emitir" type="object" string="Issue FEL" class="oe_highlight" groups="account.group_account_invoice" invisible="not fel_aplica or state != 'posted' or fel_ajusta_id or fel_estado not in (False, 'manual', 'failed', 'annulled')" x16="['|', '|', '|', ('fel_aplica', '=', False), ('state', '!=', 'posted'), ('fel_ajusta_id', '!=', False), ('fel_estado', 'not in', (False, 'manual', 'failed', 'annulled'))]"/>
             </xpath>
             <xpath expr="//page[@id='aml_tab']" position="after">
                 <page string="FEL" name="fel" invisible="not fel_aplica" x16="[('fel_aplica', '=', False)]">
-                    <div class="alert alert-info" role="status" invisible="not fel_sandbox" x16="[('fel_sandbox', '=', False)]">Documento de prueba: no tiene validez fiscal ni llega a la SAT.</div>
+                    <div class="alert alert-info" role="status" invisible="not fel_sandbox" x16="[('fel_sandbox', '=', False)]">Test document: it has no fiscal validity and does not reach SAT.</div>
                     <div class="alert alert-warning" role="alert" invisible="not fel_error" x16="[('fel_error', '=', False)]"><field name="fel_error" nolabel="1"/></div>
                     <div class="mb-3 d-flex flex-wrap gap-2">
                         <button name="action_fel_pdf" type="object" string="PDF" class="btn-secondary" invisible="not fel_autorizacion" x16="[('fel_autorizacion', '=', False)]"/>
-                        <button name="action_fel_ticket" type="object" string="Ticket 80 mm" class="btn-secondary" invisible="fel_estado != 'issued'" x16="[('fel_estado', '!=', 'issued')]"/>
-                        <button name="action_fel_correo" type="object" string="Enviar por correo" class="btn-secondary" invisible="fel_estado != 'issued'" x16="[('fel_estado', '!=', 'issued')]"/>
-                        <button name="action_fel_whatsapp" type="object" string="Enviar por WhatsApp" class="btn-secondary" invisible="fel_estado != 'issued'" x16="[('fel_estado', '!=', 'issued')]"/>
-                        <button name="action_fel_receptor" type="object" string="Facturar con NIT" class="btn-secondary" groups="account.group_account_invoice" invisible="move_type != 'out_invoice' or state != 'posted' or fel_estado not in (False, 'manual', 'failed', 'issued', 'annulled')" x16="['|', '|', ('move_type', '!=', 'out_invoice'), ('state', '!=', 'posted'), ('fel_estado', 'not in', (False, 'manual', 'failed', 'issued', 'annulled'))]"/>
-                        <button name="action_fel_verificar" type="object" string="Verificar en la SAT" class="btn-secondary" invisible="fel_estado not in ('uncertain', 'annulling')" x16="[('fel_estado', 'not in', ('uncertain', 'annulling'))]"/>
-                        <button name="action_fel_anular" type="object" string="Anular en la SAT" class="btn-secondary" groups="account.group_account_invoice" invisible="fel_estado != 'issued'" x16="[('fel_estado', '!=', 'issued')]"/>
+                        <button name="action_fel_ticket" type="object" string="80 mm receipt" class="btn-secondary" invisible="fel_estado != 'issued'" x16="[('fel_estado', '!=', 'issued')]"/>
+                        <button name="action_fel_correo" type="object" string="Send by email" class="btn-secondary" invisible="fel_estado != 'issued'" x16="[('fel_estado', '!=', 'issued')]"/>
+                        <button name="action_fel_whatsapp" type="object" string="Send by WhatsApp" class="btn-secondary" invisible="fel_estado != 'issued'" x16="[('fel_estado', '!=', 'issued')]"/>
+                        <button name="action_fel_receptor" type="object" string="Invoice with NIT" class="btn-secondary" groups="account.group_account_invoice" invisible="move_type != 'out_invoice' or state != 'posted' or fel_estado not in (False, 'manual', 'failed', 'issued', 'annulled')" x16="['|', '|', ('move_type', '!=', 'out_invoice'), ('state', '!=', 'posted'), ('fel_estado', 'not in', (False, 'manual', 'failed', 'issued', 'annulled'))]"/>
+                        <button name="action_fel_verificar" type="object" string="Verify with SAT" class="btn-secondary" invisible="fel_estado not in ('uncertain', 'annulling')" x16="[('fel_estado', 'not in', ('uncertain', 'annulling'))]"/>
+                        <button name="action_fel_anular" type="object" string="Cancel at SAT" class="btn-secondary" groups="account.group_account_invoice" invisible="fel_estado != 'issued'" x16="[('fel_estado', '!=', 'issued')]"/>
                     </div>
                     <group>
                         <group>

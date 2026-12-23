@@ -2,7 +2,7 @@ import base64
 import binascii
 import re
 
-from odoo import _, fields, http
+from odoo import fields, http
 from odoo.exceptions import AccessError, MissingError, UserError
 from odoo.http import request
 from odoo.tools import consteq
@@ -55,24 +55,24 @@ class FelcorePortal(CustomerPortal):
     def fel_firmar(self, doc_id, token, dpi=None, firma=None, acepta=False, **kw):
         doc = self._cambiaria(doc_id, token)
         if not doc or doc.aceptacion_vence < fields.Datetime.now():
-            return {"error": _("El enlace venció. Solicite uno nuevo a su proveedor.")}
+            return {"error": "El enlace venció. Solicite uno nuevo a su proveedor."}
         if doc.aceptada_el:
-            return {"error": _("La factura ya fue aceptada.")}
+            return {"error": "La factura ya fue aceptada."}
         dpi = re.sub(r"\D", "", str(dpi or ""))
         if len(dpi) != 13:
-            return {"error": _("Ingrese los 13 dígitos de su DPI.")}
+            return {"error": "Ingrese los 13 dígitos de su DPI."}
         if acepta is not True:
-            return {"error": _("Marque la casilla para aceptar la factura.")}
+            return {"error": "Marque la casilla para aceptar la factura."}
         try:
             imagen = base64.b64decode(str(firma or "").split(",")[-1], validate=True)
         except (binascii.Error, ValueError):
             imagen = b""
         if not imagen.startswith(b"\x89PNG") or len(imagen) > 300000:
-            return {"error": _("Firme en el recuadro.")}
+            return {"error": "Firme en el recuadro."}
         try:
             nombre = doc.company_id._fel_nombre_receptor(dpi)
         except UserError as e:
             return {"error": e.args[0]}
         if not doc._aceptar(nombre, dpi, base64.b64encode(imagen).decode(), request.httprequest.remote_addr):
-            return {"error": _("La factura ya fue aceptada.")}
+            return {"error": "La factura ya fue aceptada."}
         return {"ok": True, "nombre": nombre}

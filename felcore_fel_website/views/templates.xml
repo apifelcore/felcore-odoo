@@ -1,0 +1,26 @@
+<odoo>
+    <template id="payment_fel" inherit_id="website_sale.payment">
+        <xpath expr="//div[@t-if='errors']" position="before">
+            <div t-if="website_sale_order and website_sale_order.sudo().company_id._fel_lista()"
+                 class="o_felcore_checkout col-12 mb-3"
+                 t-att-data-requiere-nit="'1' if website_sale_order.sudo()._fel_requiere_nit() else '0'">
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input" id="fel_factura"
+                           t-att-checked="not website_sale_order.fel_omitir" aria-controls="fel_datos"/>
+                    <label class="form-check-label fw-bold" for="fel_factura">I want an invoice</label>
+                </div>
+                <div id="fel_datos" class="mt-2" t-att-hidden="website_sale_order.fel_omitir">
+                    <label class="form-label" for="fel_receptor">NIT or CUI</label>
+                    <div class="input-group">
+                        <input type="text" id="fel_receptor" class="form-control" maxlength="30"
+                               t-att-value="website_sale_order.fel_receptor if website_sale_order.fel_receptor != 'CF' else ''"
+                               aria-describedby="fel_ayuda fel_estado" autocomplete="off"/>
+                        <button type="button" class="btn btn-outline-primary">Validate</button>
+                    </div>
+                    <div id="fel_ayuda" class="form-text">If left empty, your invoice will be issued to final consumer (CF). From Q2,500.00 you must enter your NIT or CUI.</div>
+                </div>
+                <div id="fel_estado" class="mt-1 text-break" role="status" aria-live="polite"/>
+            </div>
+        </xpath>
+    </template>
+</odoo>

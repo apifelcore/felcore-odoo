@@ -1,0 +1,18 @@
+<odoo noupdate="1">
+    <record id="cron_felcore" model="ir.cron">
+        <field name="name">FEL: issue, verify and cancel documents</field>
+        <field name="model_id" ref="model_felcore_document"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_procesar()</field>
+        <field name="interval_number">5</field>
+        <field name="interval_type">minutes</field>
+    </record>
+    <record id="cron_plan" model="ir.cron">
+        <field name="name">FEL: update the FELCORE plan</field>
+        <field name="model_id" ref="base.model_res_company"/>
+        <field name="state">code</field>
+        <field name="code">model._fel_cron_plan()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+</odoo>

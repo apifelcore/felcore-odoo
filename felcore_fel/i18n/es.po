@@ -1,0 +1,1272 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: FELCORE\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/account_move.py:0
+msgid "\"%s\" is not a valid NIT or CUI."
+msgstr "«%s» no es un NIT ni un CUI válido."
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/account_move.py:0
+msgid "\"%s\" is not on the certified invoice. Cancel and issue manually."
+msgstr "«%s» no está en la factura certificada. Anule y emita manualmente."
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/wizard/felcore_conectar.py:0
+msgid "%(plan)s - Q%(precio)s per month, %(facturas)s invoices"
+msgstr "%(plan)s - Q%(precio)s al mes, %(facturas)s facturas"
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/account_move.py:0
+msgid "%s has a FEL document issued or in progress. Cancel it at SAT before changing the invoice."
+msgstr "%s tiene un documento FEL vigente o en proceso. Anúlelo en la SAT antes de modificar la factura."
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_felcore_conectar__alta_codigo_2fa
+msgid "2FA code"
+msgstr "Código 2FA"
+
+#. module: felcore_fel
+#: model_terms:ir.ui.view,arch_db:felcore_fel.view_move_form
+msgid "80 mm receipt"
+msgstr "Ticket 80 mm"
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/account_move.py:0
+msgid "A factura cambiaria requires the buyer's NIT or CUI."
+msgstr "La factura cambiaria requiere el NIT o CUI del comprador."
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/account_move.py:0
+msgid "A factura cambiaria requires the buyer's phone or email to send the acceptance link."
+msgstr "La factura cambiaria requiere el teléfono o el correo del comprador para enviarle la aceptación."
+
+#. module: felcore_fel
+#: model:ir.model.fields.selection,name:felcore_fel.selection__res_company__fel_conexion__token
+msgid "API token"
+msgstr "Token de API"
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/wizard/felcore_conectar.py:0
+msgid "Accept sending data to FELCORE to continue."
+msgstr "Acepte el envío de datos a FELCORE para continuar."
+
+#. module: felcore_fel
+#: model_terms:ir.ui.view,arch_db:felcore_fel.view_document_form
+msgid "Acceptance"
+msgstr "Aceptación"
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_felcore_document__aceptante_nombre
+msgid "Accepted by"
+msgstr "Aceptante"
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_felcore_document__aceptada_el
+msgid "Accepted on"
+msgstr "Aceptada el"
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_felcore_document__aceptante_dpi
+msgid "Accepting person's DPI"
+msgstr "DPI del aceptante"
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_felcore_document__aceptante_firma
+msgid "Accepting person's signature"
+msgstr "Firma del aceptante"
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_felcore_document__origen_id
+msgid "Adjusted invoice"
+msgstr "Factura que ajusta"
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_felcore_conectar__alta_password_sat
+msgid "Agencia Virtual password"
+msgstr "Contraseña de Agencia Virtual"
+
+#. module: felcore_fel
+#: model:ir.model.fields,help:felcore_fel.field_res_company__fel_cambiaria
+msgid "Applies when the payment terms have a future due date."
+msgstr "Aplica cuando los términos de pago tienen un vencimiento futuro."
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_felcore_document__autorizacion model:ir.model.fields,field_description:felcore_fel.field_felcore_enlazar__autorizacion
+msgid "Authorization"
+msgstr "Autorización"
+
+#. module: felcore_fel
+#: model:ir.model.fields,help:felcore_fel.field_account_bank_statement_line__fel_receptor model:ir.model.fields,help:felcore_fel.field_account_move__fel_receptor model:ir.model.fields,help:felcore_fel.field_account_payment__fel_receptor
+msgid "CF for final consumer (only below Q2,500.00)."
+msgstr "CF para consumidor final (solo menos de Q2,500.00)."
+
+#. module: felcore_fel
+#: model_terms:ir.ui.view,arch_db:felcore_fel.view_anular model_terms:ir.ui.view,arch_db:felcore_fel.view_conectar model_terms:ir.ui.view,arch_db:felcore_fel.view_enlazar model_terms:ir.ui.view,arch_db:felcore_fel.view_receptor
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: felcore_fel
+#: model:ir.model,name:felcore_fel.model_felcore_anular
+msgid "Cancel FEL document"
+msgstr "Anular documento FEL"
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/account_move.py:0 model_terms:ir.ui.view,arch_db:felcore_fel.view_anular model_terms:ir.ui.view,arch_db:felcore_fel.view_move_form
+msgid "Cancel at SAT"
+msgstr "Anular en la SAT"
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/felcore_document.py:0
+msgid "Cancel this invoice's credit notes first."
+msgstr "Anule primero las notas de crédito de esta factura."
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_felcore_document__motivo_anulacion
+msgid "Cancellation reason"
+msgstr "Motivo de anulación"
+
+#. module: felcore_fel
+#: model:ir.model.fields.selection,name:felcore_fel.selection__felcore_document__estado__annulled model_terms:ir.ui.view,arch_db:felcore_fel.view_document_search
+msgid "Cancelled"
+msgstr "Anulada"
+
+#. module: felcore_fel
+#: model:ir.model.fields.selection,name:felcore_fel.selection__felcore_document__estado__annulling
+msgid "Cancelling"
+msgstr "Anulando"
+
+#. module: felcore_fel
+#: model_terms:ir.ui.view,arch_db:felcore_fel.view_anular
+msgid "Cancelling at SAT cannot be undone."
+msgstr "La anulación en la SAT no se puede deshacer."
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_felcore_document__tipo_dte
+msgid "Certified type"
+msgstr "Tipo certificado"
+
+#. module: felcore_fel
+#: model_terms:ir.ui.view,arch_db:felcore_fel.view_company_fel
+msgid "Change plan"
+msgstr "Cambiar de plan"
+
+#. module: felcore_fel
+#: model_terms:ir.ui.view,arch_db:felcore_fel.view_enlazar
+msgid "Check in Agencia Virtual whether SAT issued this document."
+msgstr "Revise en Agencia Virtual si la SAT emitió este documento."
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/wizard/felcore_conectar.py:0
+msgid "Choose a plan."
+msgstr "Elija un plan."
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/wizard/felcore_conectar.py:0
+msgid "Choose the issuer."
+msgstr "Elija el emisor."
+
+#. module: felcore_fel
+#: model:ir.model,name:felcore_fel.model_res_company model:ir.model.fields,field_description:felcore_fel.field_felcore_conectar__company_id model:ir.model.fields,field_description:felcore_fel.field_felcore_consulta__company_id model:ir.model.fields,field_description:felcore_fel.field_felcore_document__company_id
+msgid "Company"
+msgstr "Compañía"
+
+#. module: felcore_fel
+#: model:ir.ui.menu,name:felcore_fel.menu_configuracion
+msgid "Configuration"
+msgstr "Configuración"
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/account_move.py:0
+msgid "Confirm the invoice before issuing the FEL document."
+msgstr "Confirme la factura antes de emitir el documento FEL."
+
+#. module: felcore_fel
+#: model_terms:ir.ui.view,arch_db:felcore_fel.view_conectar
+msgid "Connect"
+msgstr "Conectar"
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/res_company.py:0
+msgid "Connect the company to FELCORE."
+msgstr "Conecte la compañía con FELCORE."
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/res_company.py:0 code:addons/felcore_fel/wizard/felcore_conectar.py:0 model:ir.model,name:felcore_fel.model_felcore_conectar model_terms:ir.ui.view,arch_db:felcore_fel.view_company_fel
+msgid "Connect to FELCORE"
+msgstr "Conectar con FELCORE"
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_felcore_conectar__metodo
+msgid "Connection"
+msgstr "Conexión"
+
+#. module: felcore_fel
+#: model_terms:ir.ui.view,arch_db:felcore_fel.view_conectar
+msgid "Continue"
+msgstr "Continuar"
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/felcore_document.py:0
+msgid "Could not cancel: %s"
+msgstr "No se pudo anular: %s"
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/felcore_api.py:0
+msgid "Could not connect to FELCORE."
+msgstr "No se pudo conectar con FELCORE."
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/felcore_document.py:0
+msgid "Could not verify with SAT: %s"
+msgstr "No se pudo verificar en la SAT: %s"
+
+#. module: felcore_fel
+#: model:ir.model.fields.selection,name:felcore_fel.selection__felcore_document__tipo__ncre
+msgid "Credit note"
+msgstr "Nota de crédito"
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/account_move.py:0
+msgid "Currency %s is not supported; FEL is only issued in GTQ."
+msgstr "Moneda %s no soportada; FEL solo se emite en GTQ."
+
+#. module: felcore_fel
+#: model_terms:ir.ui.view,arch_db:felcore_fel.view_company_fel
+msgid "Disconnect"
+msgstr "Desconectar"
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/account_move.py:0
+msgid "Discounts cover the whole invoice; there is nothing to bill."
+msgstr "Los descuentos cubren el total de la factura; no hay monto que facturar."
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_account_bank_statement_line__fel_omitir model:ir.model.fields,field_description:felcore_fel.field_account_journal__fel_excluir model:ir.model.fields,field_description:felcore_fel.field_account_move__fel_omitir model:ir.model.fields,field_description:felcore_fel.field_account_payment__fel_omitir
+msgid "Do not issue FEL"
+msgstr "No emitir FEL"
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_felcore_document__name model:ir.model.fields,field_description:felcore_fel.field_felcore_enlazar__document_id
+msgid "Document"
+msgstr "Documento"
+
+#. module: felcore_fel
+#: model:ir.ui.menu,name:felcore_fel.menu_documentos
+msgid "Documents"
+msgstr "Documentos"
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_res_company__fel_disponibles
+msgid "Documents available"
+msgstr "Solicitudes disponibles"
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_felcore_conectar__correo
+msgid "Email"
+msgstr "Correo"
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_felcore_document__enviada_el
+msgid "Email sent"
+msgstr "Correo enviado"
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_res_company__fel_correo
+msgid "Email the invoice once issued"
+msgstr "Enviar la factura por correo al emitirla"
+
+#. module: felcore_fel
+#: model:ir.model.fields,help:felcore_fel.field_res_partner__fel_identificacion model:ir.model.fields,help:felcore_fel.field_res_users__fel_identificacion
+msgid "Empty: the contact's tax ID is used."
+msgstr "Vacío: se usa el número de identificación fiscal del contacto."
+
+#. module: felcore_fel
+#: model_terms:ir.ui.view,arch_db:felcore_fel.view_conectar
+msgid "Empty: the first one at SAT"
+msgstr "Vacío: el primero de la SAT"
+
+#. module: felcore_fel
+#: model_terms:ir.ui.view,arch_db:felcore_fel.view_partner_form
+msgid "Empty: uses the tax ID"
+msgstr "Vacío: usa el número fiscal"
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/res_company.py:0 code:addons/felcore_fel/wizard/felcore_receptor_wizard.py:0
+msgid "Enter a valid NIT or a 13-digit CUI."
+msgstr "Ingrese un NIT válido o un CUI de 13 dígitos."
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/wizard/felcore_anular.py:0
+msgid "Enter the authorization, series and number."
+msgstr "Ingrese autorización, serie y número."
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/wizard/felcore_conectar.py:0
+msgid "Enter the token and the issuer NIT."
+msgstr "Ingrese el token y el NIT emisor."
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_felcore_conectar__token_establecimiento
+msgid "Establishment"
+msgstr "Establecimiento"
+
+#. module: felcore_fel
+#: model:ir.model.fields,help:felcore_fel.field_account_journal__fel_establecimiento
+msgid "Establishment number for this journal. 0: the company's main one."
+msgstr "Número de establecimiento para este diario. 0: el principal de la compañía."
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_res_company__fel_establecimientos
+msgid "Establishments"
+msgstr "Establecimientos"
+
+#. module: felcore_fel
+#: model_terms:ir.ui.view,arch_db:felcore_fel.view_document_search
+msgid "Exclude tests"
+msgstr "Sin pruebas"
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/account_move.py:0
+msgid "Export invoices are only available with an API token connection."
+msgstr "La factura de exportación solo está disponible con conexión por token de API."
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_res_company__fel_codigo_exportador
+msgid "Exporter code"
+msgstr "Código del exportador"
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_res_company__fel_nombre_exportador
+msgid "Exporter name"
+msgstr "Nombre del exportador"
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/account_move.py:0
+msgid "FEL allows up to 100 lines per document."
+msgstr "FEL admite hasta 100 líneas por documento."
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_account_bank_statement_line__fel_autorizacion model:ir.model.fields,field_description:felcore_fel.field_account_move__fel_autorizacion model:ir.model.fields,field_description:felcore_fel.field_account_payment__fel_autorizacion
+msgid "FEL authorization"
+msgstr "Autorización FEL"
+
+#. module: felcore_fel
+#: model:ir.actions.server,name:felcore_fel.action_configuracion model_terms:ir.ui.view,arch_db:felcore_fel.view_company_fel
+msgid "FEL configuration"
+msgstr "Configuración FEL"
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_res_company__fel_conexion
+msgid "FEL connection"
+msgstr "Conexión FEL"
+
+#. module: felcore_fel
+#: model:ir.model,name:felcore_fel.model_felcore_document model:ir.model.fields,field_description:felcore_fel.field_account_bank_statement_line__fel_document_id model:ir.model.fields,field_description:felcore_fel.field_account_move__fel_document_id model:ir.model.fields,field_description:felcore_fel.field_account_payment__fel_document_id
+msgid "FEL document"
+msgstr "Documento FEL"
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/felcore_document.py:0
+msgid "FEL document %s cancelled at SAT."
+msgstr "Documento FEL %s anulado en la SAT."
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/felcore_document.py:0
+msgid "FEL document issued: %(doc)s, authorization %(aut)s."
+msgstr "Documento FEL emitido: %(doc)s, autorización %(aut)s."
+
+#. module: felcore_fel
+#: model:ir.actions.act_window,name:felcore_fel.action_documentos model:ir.model.fields,field_description:felcore_fel.field_account_bank_statement_line__fel_document_ids model:ir.model.fields,field_description:felcore_fel.field_account_move__fel_document_ids model:ir.model.fields,field_description:felcore_fel.field_account_payment__fel_document_ids
+msgid "FEL documents"
+msgstr "Documentos FEL"
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_account_bank_statement_line__fel_error model:ir.model.fields,field_description:felcore_fel.field_account_move__fel_error model:ir.model.fields,field_description:felcore_fel.field_account_payment__fel_error
+msgid "FEL error"
+msgstr "Error FEL"
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_res_company__fel_activo
+msgid "FEL invoicing active"
+msgstr "Facturación FEL activa"
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/felcore_document.py:0 code:addons/felcore_fel/wizard/felcore_receptor_wizard.py:0
+msgid "FEL invoicing is not active."
+msgstr "La facturación FEL está inactiva."
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/account_move.py:0 code:addons/felcore_fel/models/felcore_document.py:0
+msgid "FEL invoicing is not active. Connect and activate the company in FEL Guatemala."
+msgstr "La facturación FEL está inactiva. Conecte y active la compañía en FEL Guatemala."
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_account_bank_statement_line__fel_numero model:ir.model.fields,field_description:felcore_fel.field_account_move__fel_numero model:ir.model.fields,field_description:felcore_fel.field_account_payment__fel_numero
+msgid "FEL number"
+msgstr "Número FEL"
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_account_bank_statement_line__fel_serie model:ir.model.fields,field_description:felcore_fel.field_account_move__fel_serie model:ir.model.fields,field_description:felcore_fel.field_account_payment__fel_serie
+msgid "FEL series"
+msgstr "Serie FEL"
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_felcore_conectar__alta_password_fel
+msgid "FEL signature password"
+msgstr "Contraseña de firma FEL"
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_account_bank_statement_line__fel_estado model:ir.model.fields,field_description:felcore_fel.field_account_move__fel_estado model:ir.model.fields,field_description:felcore_fel.field_account_payment__fel_estado
+msgid "FEL status"
+msgstr "Estado FEL"
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/account_move.py:0
+msgid "FEL: %s is being cancelled and, if a balance remains, another invoice is issued for the items not returned."
+msgstr "FEL: se anula %s y, si queda saldo, se emite otra factura con lo no devuelto."
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/account_move.py:0 code:addons/felcore_fel/models/felcore_document.py:0
+msgid "FEL: adjustment pending. %s"
+msgstr "FEL: ajuste pendiente. %s"
+
+#. module: felcore_fel
+#: model:mail.template,name:felcore_fel.mail_template_fel
+msgid "FEL: electronic invoice"
+msgstr "FEL: factura electrónica"
+
+#. module: felcore_fel
+#: model:ir.actions.server,name:felcore_fel.cron_felcore_ir_actions_server model:ir.cron,cron_name:felcore_fel.cron_felcore
+msgid "FEL: issue, verify and cancel documents"
+msgstr "FEL: emitir, verificar y anular documentos"
+
+#. module: felcore_fel
+#: model:ir.actions.server,name:felcore_fel.cron_plan_ir_actions_server model:ir.cron,cron_name:felcore_fel.cron_plan
+msgid "FEL: update the FELCORE plan"
+msgstr "FEL: actualizar el plan de FELCORE"
+
+#. module: felcore_fel
+#: model_terms:ir.ui.view,arch_db:felcore_fel.view_conectar
+msgid ""
+"FELCORE (apifelcore.com) is an external service: your invoice and customer data is sent to it to be certified with SAT.\n"
+"                    No account yet? Sign up free on its website and get a test token instantly. Live invoicing requires a FELCORE plan."
+msgstr ""
+"¿No tiene cuenta? Regístrese gratis en apifelcore.com: recibe un token de prueba al instante.\n"
+"                    La emisión real requiere un plan de FELCORE."
+
+#. module: felcore_fel
+#: model_terms:ir.ui.view,arch_db:felcore_fel.view_conectar
+msgid ""
+"FELCORE (apifelcore.com) is an external service: your invoice and customer data is sent to it to be certified with SAT. Privacy policy: apifelcore.com/privacidad.\n"
+"                    No account yet? Sign up free on its website and get a test token instantly. Live invoicing requires a FELCORE plan."
+msgstr ""
+"FELCORE (apifelcore.com) es un servicio externo: recibe los datos de sus facturas y clientes para certificarlos en la SAT. Política de privacidad: apifelcore.com/privacidad.\n"
+"                    ¿No tiene cuenta? Regístrese gratis en su sitio web: recibe un token de prueba al instante.\n"
+"                    La emisión real requiere un plan de FELCORE."
+
+#. module: felcore_fel
+#: model:ir.model.fields.selection,name:felcore_fel.selection__res_company__fel_conexion__cuenta
+msgid "FELCORE account"
+msgstr "Cuenta FELCORE"
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/felcore_document.py:0
+msgid "FELCORE did not receive the request."
+msgstr "FELCORE no recibió la solicitud."
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/felcore_api.py:0
+msgid "FELCORE did not respond in time."
+msgstr "FELCORE no respondió a tiempo."
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/felcore_document.py:0
+msgid "FELCORE did not return the PDF."
+msgstr "FELCORE no devolvió el PDF."
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/felcore_api.py:0
+msgid "FELCORE error (%s)."
+msgstr "Error de FELCORE (%s)."
+
+#. module: felcore_fel
+#: model:ir.model,name:felcore_fel.model_felcore_conectar_plan
+msgid "FELCORE plan"
+msgstr "Plan de FELCORE"
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/felcore_document.py:0
+msgid "FELCORE responded without an authorization number."
+msgstr "FELCORE respondió sin número de autorización."
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_res_company__fel_token
+msgid "FELCORE token"
+msgstr "Token FELCORE"
+
+#. module: felcore_fel
+#: model:ir.model.fields.selection,name:felcore_fel.selection__felcore_document__tipo__fcam
+msgid "Factura cambiaria (credit)"
+msgstr "Factura cambiaria"
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/felcore_document.py:0
+msgid "Factura cambiaria accepted by %s."
+msgstr "Factura cambiaria aceptada por %s."
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_felcore_conectar__acepta
+msgid "I agree to send my invoice and customer data to FELCORE so it can be certified with SAT"
+msgstr "Acepto enviar los datos de mis facturas y clientes a FELCORE para certificarlas en la SAT"
+
+#. module: felcore_fel
+#: model:ir.model.fields.selection,name:felcore_fel.selection__felcore_conectar__alta_permisos__manual
+msgid "I already granted the permissions in Agencia Virtual"
+msgstr "Ya asigné los permisos en Agencia Virtual"
+
+#. module: felcore_fel
+#: model:ir.model.fields.selection,name:felcore_fel.selection__felcore_document__estado__processing
+msgid "In progress"
+msgstr "En proceso"
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_felcore_document__move_id model:ir.model.fields.selection,name:felcore_fel.selection__felcore_document__tipo__fact
+msgid "Invoice"
+msgstr "Factura"
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/account_move.py:0 code:addons/felcore_fel/wizard/felcore_receptor_wizard.py:0 model_terms:ir.ui.view,arch_db:felcore_fel.view_move_form
+msgid "Invoice with NIT"
+msgstr "Facturar con NIT"
+
+#. module: felcore_fel
+#: model:ir.model,name:felcore_fel.model_felcore_receptor_wizard
+msgid "Invoice with NIT or CUI"
+msgstr "Facturar con NIT o CUI"
+
+#. module: felcore_fel
+#: model:ir.model.fields,help:felcore_fel.field_account_journal__fel_excluir
+msgid "Invoices in this journal are not sent to SAT."
+msgstr "Las facturas de este diario no se envían a la SAT."
+
+#. module: felcore_fel
+#: model_terms:ir.ui.view,arch_db:felcore_fel.view_document_form
+msgid "Issue"
+msgstr "Emitir"
+
+#. module: felcore_fel
+#: model_terms:ir.ui.view,arch_db:felcore_fel.view_move_form
+msgid "Issue FEL"
+msgstr "Emitir FEL"
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_felcore_document__fecha_emision model_terms:ir.ui.view,arch_db:felcore_fel.view_document_search
+msgid "Issue date"
+msgstr "Fecha de emisión"
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_res_company__fel_momento
+msgid "Issue documents"
+msgstr "Momento de emisión"
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_res_company__fel_exportacion
+msgid "Issue export invoices"
+msgstr "Emitir facturas de exportación"
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_res_company__fel_cambiaria
+msgid "Issue factura cambiaria for credit sales"
+msgstr "Emitir factura cambiaria en ventas al crédito"
+
+#. module: felcore_fel
+#: model_terms:ir.ui.view,arch_db:felcore_fel.view_receptor
+msgid "Issue invoice"
+msgstr "Facturar"
+
+#. module: felcore_fel
+#: model:ir.model.fields.selection,name:felcore_fel.selection__felcore_document__estado__issued model_terms:ir.ui.view,arch_db:felcore_fel.view_document_search
+msgid "Issued"
+msgstr "Emitida"
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_felcore_document__emitida_el
+msgid "Issued on"
+msgstr "Emitida el"
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/felcore_document.py:0
+msgid "Issued, but the PDF could not be retrieved or the email could not be sent. Use \"PDF\" or \"Send by email\"."
+msgstr "Emitida, pero no se pudo obtener el PDF o enviar el correo. Use «PDF» o «Enviar por correo»."
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_felcore_conectar__emisor_id model:ir.model.fields.selection,name:felcore_fel.selection__felcore_conectar__paso__emisor model_terms:ir.ui.view,arch_db:felcore_fel.view_company_fel
+msgid "Issuer"
+msgstr "Emisor"
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_felcore_conectar__token_nit model:ir.model.fields,field_description:felcore_fel.field_res_company__fel_nit
+msgid "Issuer NIT"
+msgstr "NIT emisor"
+
+#. module: felcore_fel
+#: model:ir.model,name:felcore_fel.model_felcore_conectar_emisor
+msgid "Issuer available at FELCORE"
+msgstr "Emisor disponible en FELCORE"
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_felcore_conectar__alta_correo
+msgid "Issuer email"
+msgstr "Correo del emisor"
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_res_company__fel_emisor
+msgid "Issuer name"
+msgstr "Nombre del emisor"
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_res_company__fel_firma
+msgid "Issuer signature"
+msgstr "Firma del emisor"
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_felcore_conectar__emisor_ids
+msgid "Issuers"
+msgstr "Emisores"
+
+#. module: felcore_fel
+#: model_terms:ir.ui.view,arch_db:felcore_fel.view_company_fel
+msgid "Issuing"
+msgstr "Emisión"
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/felcore_document.py:0
+msgid "Issuing was interrupted. It will be verified with SAT."
+msgstr "Emisión interrumpida. Se verificará en la SAT."
+
+#. module: felcore_fel
+#: model:ir.model.fields.selection,name:felcore_fel.selection__felcore_conectar__alta_permisos__automatico
+msgid "Let FELCORE grant them for me"
+msgstr "Que FELCORE los asigne por mí"
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/account_move.py:0
+msgid "Line \"%s\" has no 12%% VAT (IVA). Fix the tax before issuing."
+msgstr "La línea «%s» no tiene IVA del 12%%. Corrija el impuesto antes de emitir."
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_res_company__fel_establecimiento
+msgid "Main establishment"
+msgstr "Establecimiento principal"
+
+#. module: felcore_fel
+#: model:ir.model.fields.selection,name:felcore_fel.selection__res_company__fel_momento__manual
+msgid "Manually only"
+msgstr "Solo manualmente"
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/wizard/felcore_anular.py:0
+msgid "Marked as not issued; you can try again."
+msgstr "Marcada como no emitida; puede reintentar."
+
+#. module: felcore_fel
+#: model_terms:ir.ui.view,arch_db:felcore_fel.view_document_search
+msgid "Month"
+msgstr "Mes"
+
+#. module: felcore_fel
+#: model:ir.actions.act_window,name:felcore_fel.action_reporte model:ir.actions.server,name:felcore_fel.action_reporte_plan model:ir.ui.menu,name:felcore_fel.menu_reporte
+msgid "Monthly summary"
+msgstr "Resumen mensual"
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_account_bank_statement_line__fel_receptor model:ir.model.fields,field_description:felcore_fel.field_account_move__fel_receptor model:ir.model.fields,field_description:felcore_fel.field_account_payment__fel_receptor model:ir.model.fields,field_description:felcore_fel.field_felcore_receptor_wizard__receptor
+msgid "NIT or CUI"
+msgstr "NIT o CUI"
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_res_partner__fel_identificacion model:ir.model.fields,field_description:felcore_fel.field_res_users__fel_identificacion
+msgid "NIT or CUI for FEL"
+msgstr "NIT o CUI para FEL"
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/res_company.py:0
+msgid "NIT validation is not available. Connect the company to FELCORE."
+msgstr "La validación de NIT no está disponible. Conecte la compañía con FELCORE."
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_felcore_document__nombre_receptor model:ir.model.fields,field_description:felcore_fel.field_felcore_receptor_wizard__nombre model:ir.model.fields,field_description:felcore_fel.field_res_partner__fel_nombre model:ir.model.fields,field_description:felcore_fel.field_res_users__fel_nombre
+msgid "Name at SAT"
+msgstr "Nombre en la SAT"
+
+#. module: felcore_fel
+#: model_terms:ir.ui.view,arch_db:felcore_fel.view_document_search
+msgid "Needs attention"
+msgstr "Por atender"
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/felcore_document.py:0
+msgid "Not found at SAT; you can try again."
+msgstr "No se encontró en la SAT; puede reintentar."
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_res_company__fel_no_incluye
+msgid "Not included in your plan"
+msgstr "No incluido en su plan"
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_felcore_document__numero model:ir.model.fields,field_description:felcore_fel.field_felcore_enlazar__numero
+msgid "Number"
+msgstr "Número"
+
+#. module: felcore_fel
+#: model:ir.model.fields.selection,name:felcore_fel.selection__res_company__fel_regimen__otro
+msgid "Other"
+msgstr "Otro"
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_felcore_document__partner_id
+msgid "Partner"
+msgstr "Cliente"
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_felcore_conectar__contrasena
+msgid "Password"
+msgstr "Contraseña"
+
+#. module: felcore_fel
+#: model_terms:ir.ui.view,arch_db:felcore_fel.view_conectar
+msgid "Passwords are sent to FELCORE only once and are not stored in Odoo. Verification with SAT may take two minutes."
+msgstr "Las contraseñas se envían una sola vez a FELCORE y no se guardan en Odoo. La verificación con la SAT puede tardar dos minutos."
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_felcore_conectar__alta_telefono
+msgid "Phone (8 digits)"
+msgstr "Teléfono (8 dígitos)"
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_res_company__fel_lugar_expedicion
+msgid "Place of dispatch"
+msgstr "Lugar de expedición"
+
+#. module: felcore_fel
+#: model_terms:ir.ui.view,arch_db:felcore_fel.view_company_fel
+msgid "Printing"
+msgstr "Impresión"
+
+#. module: felcore_fel
+#: model:ir.model.fields.selection,name:felcore_fel.selection__felcore_document__estado__pending
+msgid "Queued"
+msgstr "En cola"
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_felcore_anular__motivo
+msgid "Reason"
+msgstr "Motivo"
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_res_company__fel_mensaje_ticket
+msgid "Receipt message"
+msgstr "Mensaje del ticket"
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_felcore_document__receptor
+msgid "Recipient"
+msgstr "Receptor"
+
+#. module: felcore_fel
+#: model_terms:ir.ui.view,arch_db:felcore_fel.view_company_fel
+msgid "Refresh data"
+msgstr "Actualizar datos"
+
+#. module: felcore_fel
+#: model_terms:ir.ui.view,arch_db:felcore_fel.view_conectar
+msgid "Register another NIT"
+msgstr "Registrar otro NIT"
+
+#. module: felcore_fel
+#: model_terms:ir.ui.view,arch_db:felcore_fel.view_conectar
+msgid "Register issuer"
+msgstr "Registrar emisor"
+
+#. module: felcore_fel
+#: model:ir.model.fields.selection,name:felcore_fel.selection__felcore_conectar__paso__alta
+msgid "Registration"
+msgstr "Alta"
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_account_bank_statement_line__fel_ajusta_id model:ir.model.fields,field_description:felcore_fel.field_account_move__fel_ajusta_id model:ir.model.fields,field_description:felcore_fel.field_account_payment__fel_ajusta_id
+msgid "Replaced FEL invoice"
+msgstr "Factura FEL reemplazada"
+
+#. module: felcore_fel
+#: model_terms:ir.ui.view,arch_db:felcore_fel.view_document_form
+msgid "Resolve"
+msgstr "Resolver"
+
+#. module: felcore_fel
+#: model:ir.model,name:felcore_fel.model_felcore_enlazar
+msgid "Resolve unverified document"
+msgstr "Resolver documento por verificar"
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/felcore_document.py:0
+msgid "Resolve with SAT"
+msgstr "Resolver en la SAT"
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_felcore_enlazar__resultado
+msgid "Result"
+msgstr "Resultado"
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/felcore_document.py:0
+msgid "SAT did not confirm the cancellation. Check the document in Agencia Virtual before trying again."
+msgstr "La SAT no confirmó la anulación. Revise el documento en Agencia Virtual antes de intentarlo otra vez."
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/felcore_document.py:0
+msgid "SAT did not confirm the full list of invoices. It will be checked again."
+msgstr "La SAT no confirmó la lista completa de facturas. Se verificará de nuevo."
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/res_company.py:0
+msgid "SAT did not find this NIT or CUI. Check the number."
+msgstr "La SAT no encontró este NIT o CUI. Revise el número."
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/felcore_document.py:0
+msgid "SAT did not respond in time. We will check whether the invoice exists."
+msgstr "La SAT no respondió a tiempo. Se verificará si la factura existe."
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/account_move.py:0
+msgid "SAT does not allow final consumer (CF) from Q2,500.00. Enter the buyer's NIT or CUI."
+msgstr "La SAT no permite consumidor final (CF) desde Q2,500.00. Ingrese el NIT o CUI del comprador."
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_account_journal__fel_establecimiento model:ir.model.fields,field_description:felcore_fel.field_felcore_conectar__alta_establecimiento
+msgid "SAT establishment"
+msgstr "Establecimiento SAT"
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/felcore_document.py:0
+msgid "SAT has not confirmed the cancellation yet."
+msgstr "La SAT aún no confirma la anulación."
+
+#. module: felcore_fel
+#: model:ir.model,name:felcore_fel.model_felcore_consulta
+msgid "SAT name cache"
+msgstr "Caché de nombres de la SAT"
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_felcore_conectar__alta_permisos
+msgid "SAT permissions"
+msgstr "Permisos en la SAT"
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/felcore_document.py:0
+msgid "SAT rejected the document."
+msgstr "La SAT rechazó el documento."
+
+#. module: felcore_fel
+#: model_terms:ir.ui.view,arch_db:felcore_fel.view_enlazar
+msgid "Save"
+msgstr "Guardar"
+
+#. module: felcore_fel
+#: model_terms:ir.ui.view,arch_db:felcore_fel.view_move_form
+msgid "Send by WhatsApp"
+msgstr "Enviar por WhatsApp"
+
+#. module: felcore_fel
+#: model_terms:ir.ui.view,arch_db:felcore_fel.view_document_form model_terms:ir.ui.view,arch_db:felcore_fel.view_move_form
+msgid "Send by email"
+msgstr "Enviar por correo"
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_felcore_document__seq
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_felcore_document__serie model:ir.model.fields,field_description:felcore_fel.field_felcore_enlazar__serie
+msgid "Series"
+msgstr "Serie"
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/account_move.py:0
+msgid "Set the place of dispatch to issue export invoices."
+msgstr "Configure el lugar de expedición para emitir facturas de exportación."
+
+#. module: felcore_fel
+#: model:ir.model.fields.selection,name:felcore_fel.selection__res_company__fel_regimen__pequeno
+msgid "Small taxpayer"
+msgstr "Pequeño contribuyente"
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/res_company.py:0
+msgid "Some documents are in progress or unverified. Wait for them to finish before disconnecting."
+msgstr "Hay documentos en proceso o por verificar. Espere a que terminen antes de desconectar."
+
+#. module: felcore_fel
+#: model:ir.model.fields.selection,name:felcore_fel.selection__felcore_conectar__paso__inicio
+msgid "Start"
+msgstr "Inicio"
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_felcore_document__estado model_terms:ir.ui.view,arch_db:felcore_fel.view_document_search
+msgid "Status"
+msgstr "Estado"
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_res_company__fel_regimen
+msgid "Tax regime"
+msgstr "Régimen"
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_account_bank_statement_line__fel_sandbox model:ir.model.fields,field_description:felcore_fel.field_account_move__fel_sandbox model:ir.model.fields,field_description:felcore_fel.field_account_payment__fel_sandbox model:ir.model.fields,field_description:felcore_fel.field_felcore_document__sandbox
+msgid "Test"
+msgstr "Prueba"
+
+#. module: felcore_fel
+#: model_terms:ir.ui.view,arch_db:felcore_fel.view_move_form
+msgid "Test document: it has no fiscal validity and does not reach SAT."
+msgstr "Documento de prueba: no tiene validez fiscal ni llega a la SAT."
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_res_company__fel_sandbox
+msgid "Test mode"
+msgstr "Modo prueba"
+
+#. module: felcore_fel
+#: model_terms:ir.ui.view,arch_db:felcore_fel.view_company_fel
+msgid "Test mode: invoices are simulated and do not reach SAT."
+msgstr "Modo prueba: las facturas son simuladas y no llegan a la SAT."
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/wizard/felcore_anular.py:0
+msgid "That authorization is already linked to another invoice."
+msgstr "Esa autorización ya está enlazada a otra factura."
+
+#. module: felcore_fel
+#: model:ir.model.constraint,message:felcore_fel.constraint_felcore_document_move_seq
+msgid "The FEL document is already registered."
+msgstr "El documento FEL ya está registrado."
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/res_company.py:0
+msgid "The NIT could not be validated right now. %s"
+msgstr "No se pudo validar el NIT en este momento. %s"
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/wizard/felcore_conectar.py:0
+msgid "The company is already connected. Disconnect it before using another account."
+msgstr "La compañía ya está conectada. Desconéctela antes de usar otra cuenta."
+
+#. module: felcore_fel
+#: model_terms:ir.ui.view,arch_db:felcore_fel.view_company_fel
+msgid "The company will stop issuing FEL invoices. Disconnect?"
+msgstr "La compañía dejará de emitir facturas FEL. ¿Desconectar?"
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/account_move.py:0
+msgid "The credit note needs an original invoice issued at SAT."
+msgstr "La nota de crédito necesita una factura de origen emitida en la SAT."
+
+#. module: felcore_fel
+#: model_terms:ir.ui.view,arch_db:felcore_fel.view_receptor
+msgid "The current invoice will be cancelled at SAT and a new one issued with this NIT. It counts as one more invoice."
+msgstr "La factura actual se anulará en la SAT y se emitirá otra con este NIT. Cuenta como una factura más."
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/felcore_document.py:0
+msgid "The customer has no email."
+msgstr "El cliente no tiene correo."
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/account_move.py:0 code:addons/felcore_fel/models/felcore_document.py:0
+msgid "The document has not been issued yet."
+msgstr "El documento aún no está emitido."
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/felcore_document.py:0
+msgid "The document is not issued or is already being cancelled."
+msgstr "El documento no está emitido o ya se está anulando."
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/felcore_document.py:0
+msgid "The document status changed. Refresh the page."
+msgstr "El documento cambió de estado. Actualice la página."
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/account_move.py:0
+msgid "The down payment covers the new total. Cancel and issue manually."
+msgstr "El abono cubre el nuevo total de la cambiaria. Anule y emita manualmente."
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/account_move.py:0
+msgid "The factura cambiaria is past due. Cancel and issue manually."
+msgstr "La factura cambiaria ya venció. Anule y emita manualmente."
+
+#. module: felcore_fel
+#: model:ir.model.fields.selection,name:felcore_fel.selection__felcore_enlazar__resultado__no
+msgid "The invoice does not exist at SAT"
+msgstr "La factura no existe en la SAT"
+
+#. module: felcore_fel
+#: model:ir.model.fields.selection,name:felcore_fel.selection__felcore_enlazar__resultado__existe
+msgid "The invoice exists at SAT"
+msgstr "La factura existe en la SAT"
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/account_move.py:0
+msgid "The invoice has no billable lines."
+msgstr "La factura no tiene líneas facturables."
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/account_move.py:0
+msgid "The lines (Q%(detalle).2f) do not match the invoice total (Q%(total).2f)."
+msgstr "El detalle (Q%(detalle).2f) no cuadra con el total de la factura (Q%(total).2f)."
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/account_move.py:0
+msgid "The minimum quantity per line is 0.01."
+msgstr "La cantidad mínima por línea es 0.01."
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/wizard/felcore_receptor_wizard.py:0
+msgid "The recipient can only be changed on confirmed invoices."
+msgstr "Solo se cambia el receptor de facturas confirmadas."
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/account_move.py:0
+msgid "The refund does not match the certified invoice. Cancel and issue manually."
+msgstr "La devolución no cuadra con la factura certificada. Anule y emita manualmente."
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/account_move.py:0
+msgid "The refund exceeds the certified invoice total."
+msgstr "La devolución supera el total de la factura certificada."
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/account_move.py:0
+msgid "The refund of \"%s\" exceeds the invoiced amount."
+msgstr "La devolución de «%s» supera lo facturado."
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/felcore_document.py:0
+msgid "There are similar invoices at SAT (%s). Check which one matches and use \"Resolve\"."
+msgstr "Hay facturas parecidas en la SAT (%s). Verifique cuál corresponde y use «Resolver»."
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/wizard/felcore_anular.py:0
+msgid "This document does not need to be resolved manually."
+msgstr "Este documento no necesita resolución manual."
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/felcore_document.py:0
+msgid "This document has no lines to issue."
+msgstr "Este documento no tiene detalle para emitir."
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/felcore_document.py:0
+msgid "This document has no result to verify."
+msgstr "Este documento no tiene un resultado por verificar."
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/account_move.py:0
+msgid "This invoice already has a FEL document issued or in progress."
+msgstr "Esta factura ya tiene un documento FEL vigente o en proceso."
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/wizard/felcore_receptor_wizard.py:0
+msgid "This invoice was already issued with a NIT. Cancel it first if you need to issue it to someone else."
+msgstr "Esta factura ya se emitió con NIT. Anúlela primero si necesita emitirla a otro."
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_felcore_conectar__token_prueba
+msgid "This is a test token (sandbox)"
+msgstr "Es un token de prueba (sandbox)"
+
+#. module: felcore_fel
+#: model:ir.model.fields.selection,name:felcore_fel.selection__felcore_document__estado__manual
+msgid "To issue"
+msgstr "Por emitir"
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/res_company.py:0
+msgid "Too many lookups. Try again in a minute."
+msgstr "Demasiadas consultas. Intente de nuevo en un minuto."
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_felcore_document__tipo
+msgid "Type"
+msgstr "Tipo"
+
+#. module: felcore_fel
+#: model:ir.model.fields.selection,name:felcore_fel.selection__felcore_document__estado__uncertain
+msgid "Unverified"
+msgstr "Por verificar"
+
+#. module: felcore_fel
+#: model_terms:ir.ui.view,arch_db:felcore_fel.view_partner_form model_terms:ir.ui.view,arch_db:felcore_fel.view_receptor
+msgid "Validate with SAT"
+msgstr "Validar en la SAT"
+
+#. module: felcore_fel
+#: model_terms:ir.ui.view,arch_db:felcore_fel.view_document_form model_terms:ir.ui.view,arch_db:felcore_fel.view_move_form
+msgid "Verify with SAT"
+msgstr "Verificar en la SAT"
+
+#. module: felcore_fel
+#: model_terms:ir.ui.view,arch_db:felcore_fel.view_document_form
+msgid "View invoice"
+msgstr "Ver factura"
+
+#. module: felcore_fel
+#: model:ir.model.fields.selection,name:felcore_fel.selection__res_company__fel_momento__pago
+msgid "When it is paid"
+msgstr "Al quedar pagada"
+
+#. module: felcore_fel
+#: model:ir.model.fields.selection,name:felcore_fel.selection__res_company__fel_momento__publicar
+msgid "When the invoice is confirmed"
+msgstr "Al confirmar la factura"
+
+#. module: felcore_fel
+#: model:ir.model.fields.selection,name:felcore_fel.selection__felcore_conectar__metodo__token
+msgid "With an API or test token"
+msgstr "Con un token de API o de prueba"
+
+#. module: felcore_fel
+#: model:ir.model.fields.selection,name:felcore_fel.selection__felcore_conectar__metodo__cuenta
+msgid "With my FELCORE account"
+msgstr "Con mi cuenta FELCORE"
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/res_company.py:0
+msgid "Your FELCORE plan does not include: %s. Change your plan in FEL Guatemala > Configuration."
+msgstr "Su plan de FELCORE no incluye: %s. Cambie de plan en FEL Guatemala > Configuración."
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/wizard/felcore_conectar.py:0
+msgid "Your account cannot register issuers. Ask your integrator to do it."
+msgstr "Su cuenta no puede registrar emisores. Pida el alta a su integrador."
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/res_company.py:0
+msgid "automatic issuing"
+msgstr "emisión automática"
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/res_company.py:0
+msgid "email delivery"
+msgstr "envío por correo"
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/res_company.py:0
+msgid "facturas cambiarias and credit notes"
+msgstr "facturas cambiarias y notas de crédito"
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/res_company.py:0
+msgid "monthly summary"
+msgstr "resumen mensual"
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/res_company.py:0
+msgid "multiple establishments"
+msgstr "varios establecimientos"

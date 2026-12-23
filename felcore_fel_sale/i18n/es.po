@@ -1,0 +1,60 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: FELCORE\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: felcore_fel_sale
+#: model:ir.model.fields,help:felcore_fel_sale.field_sale_order__fel_receptor
+msgid "CF for final consumer (only below Q2,500.00)."
+msgstr "CF para consumidor final (solo menos de Q2,500.00)."
+
+#. module: felcore_fel_sale
+#: model:ir.model,name:felcore_fel_sale.model_res_company
+msgid "Company"
+msgstr "Compañía"
+
+#. module: felcore_fel_sale
+#: model:ir.model.fields,field_description:felcore_fel_sale.field_res_company__fel_factura_venta
+msgid "Create the order invoice"
+msgstr "Crear la factura del pedido"
+
+#. module: felcore_fel_sale
+#: model:ir.model.fields,help:felcore_fel_sale.field_res_company__fel_factura_venta
+msgid "Creates and confirms the invoice; the FEL document follows the \"Issue documents\" setting."
+msgstr "Crea y confirma la factura; el documento FEL se emite según el momento de emisión."
+
+#. module: felcore_fel_sale
+#: model:ir.model.fields.selection,name:felcore_fel_sale.selection__res_company__fel_factura_venta__no
+msgid "Do not create"
+msgstr "No crear"
+
+#. module: felcore_fel_sale
+#: model:ir.model.fields,field_description:felcore_fel_sale.field_sale_order__fel_receptor
+msgid "NIT or CUI for FEL"
+msgstr "NIT o CUI para FEL"
+
+#. module: felcore_fel_sale
+#: model:ir.model.fields,field_description:felcore_fel_sale.field_sale_order__fel_omitir
+msgid "No FEL invoice"
+msgstr "Sin factura FEL"
+
+#. module: felcore_fel_sale
+#. odoo-python
+#: code:addons/felcore_fel_sale/models/sale_order.py:0
+msgid "The invoice could not be created automatically: %s"
+msgstr "No se pudo crear la factura automática: %s"
+
+#. module: felcore_fel_sale
+#: model:ir.model.fields.selection,name:felcore_fel_sale.selection__res_company__fel_factura_venta__entregar
+msgid "When the delivery is completed"
+msgstr "Al completar la entrega"
+
+#. module: felcore_fel_sale
+#: model:ir.model.fields.selection,name:felcore_fel_sale.selection__res_company__fel_factura_venta__confirmar
+msgid "When the order is confirmed"
+msgstr "Al confirmar el pedido"

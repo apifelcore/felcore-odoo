@@ -29,13 +29,15 @@ if [ -z "$(sql "SELECT 1 FROM pg_database WHERE datname='plantilla'")" ]; then
     sql "ALTER DATABASE instalando RENAME TO plantilla"
 fi
 prueba="prueba_$$"
-partes=(${ETIQUETAS:-$(echo "/$modulos" | sed 's#,# /#g')})
-borrar() { for b in "$prueba" $(seq -f "${prueba}_%g" 0 $((${#partes[@]} - 1))); do sql "DROP DATABASE IF EXISTS $b WITH (FORCE)"; done; }
+partes=(${ETIQUETAS:-$(echo "/$modulos" | sed 's#,# /#g; s#/felcore_fel\b\([^_]\|$\)#/felcore_fel:TestFel /felcore_fel:TestPaginas\1#')})
+borrar() { for b in "$prueba" $(seq -f "${prueba}_%g" 0 $((${#partes[@]} - 1))); do sql "DROP DATABASE IF EXISTS $b WITH (FORCE)"; done; en_datos "rm -rf ${prueba}*"; }
 trap borrar EXIT
 sql "CREATE DATABASE $prueba TEMPLATE plantilla"
 odoo -d "$prueba" -i "$modulos" --without-demo=True 2>&1 | tee "dist/$v.log"
 # Cada módulo se prueba en su propia copia de la base, en paralelo.
 for i in "${!partes[@]}"; do sql "CREATE DATABASE ${prueba}_$i TEMPLATE $prueba"; done
+en_datos() { docker run --rm -u root --entrypoint bash -v "$red-data:/d" "odoo:$v" -c "cd /d/filestore && $1"; }
+en_datos "for b in $(seq -s' ' -f "${prueba}_%g" 0 $((${#partes[@]} - 1))); do cp -r instalando \$b; cp -r $prueba/. \$b/ 2>/dev/null; chown -R odoo: \$b; done"
 for i in "${!partes[@]}"; do
     NIVEL=info odoo -d "${prueba}_$i" --test-tags "${partes[$i]}" >"dist/$v-$i.log" 2>&1 &
 done

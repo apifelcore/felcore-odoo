@@ -42,7 +42,7 @@ class FelcorePortal(CustomerPortal):
             return None
         return doc
 
-    @http.route("/fel/aceptar/<int:doc_id>/<string:token>", type="http", auth="public", sitemap=False)
+    @http.route("/fel/aceptar/<int:doc_id>/<string:token>", type="http", auth="public", website=True, sitemap=False)
     def fel_aceptar(self, doc_id, token, **kw):
         doc = self._cambiaria(doc_id, token)
         if not doc or (not doc.aceptada_el and doc.aceptacion_vence < fields.Datetime.now()):
@@ -51,7 +51,7 @@ class FelcorePortal(CustomerPortal):
             "doc": doc, "token": token, "condiciones": doc._abonos(), "company": doc.company_id,
         })
 
-    @http.route("/fel/aceptar/<int:doc_id>/<string:token>/firmar", type=JSON, auth="public")
+    @http.route("/fel/aceptar/<int:doc_id>/<string:token>/firmar", type=JSON, auth="public", website=True)
     def fel_firmar(self, doc_id, token, dpi=None, firma=None, acepta=False, **kw):
         doc = self._cambiaria(doc_id, token)
         if not doc or doc.aceptacion_vence < fields.Datetime.now():

@@ -350,7 +350,7 @@ class FelcoreDocument(models.Model):
                     self.error = _("La SAT aún no confirma la anulación.")
                     return
             elif repetida:
-                return self._pasar(["annulling"], "issued", reemplazo=False, error=_(
+                return self._anulacion_fallida(_(
                     "La SAT no confirmó la anulación. Revise el documento en Agencia Virtual antes de intentarlo otra vez."
                 ))
             else:
@@ -364,9 +364,17 @@ class FelcoreDocument(models.Model):
             elif e.incierto:
                 self.error = _("La SAT aún no confirma la anulación.")
             else:
-                self._pasar(["annulling"], "issued", reemplazo=False, error=_("No se pudo anular: %s") % e.mensaje)
+                self._anulacion_fallida(_("No se pudo anular: %s") % e.mensaje)
             return
         self._anulada()
+
+    def _anulacion_fallida(self, error):
+        self._pasar(["annulling"], "issued", reemplazo=False, error=error)
+        # La devolución que pidió la anulación vuelve a quedar pendiente para reintentar con «Emitir FEL».
+        devoluciones = self.env["account.move"].sudo().search([("fel_ajusta_id", "=", self.id)])
+        devoluciones.fel_ajusta_id = False
+        for move in devoluciones:
+            move.message_post(body=_("FEL: ajuste pendiente. %s") % error)
 
     def _anulada(self):
         reemplazo = self.sudo().reemplazo

@@ -16,6 +16,17 @@
                     <img t-att-src="'/report/barcode/?barcode_type=QR&amp;width=110&amp;height=110&amp;value=%s' % quote_plus(doc._qr())" style="width: 100px; height: 100px;" alt="QR SAT"/>
                 </td>
             </tr></table>
+            <t t-if="doc.tipo == 'FCAM'">
+                <t t-set="credito" t-value="doc._abonos()"/>
+                <p style="margin: 6px 0;">Pagos: <t t-out="credito['periodos']"/> · Abono inicial: Q<t t-out="'%.2f' % credito['abono']"/> ·
+                    Saldo: Q<t t-out="'%.2f' % credito['saldo']"/> · Vence: <t t-out="credito['vence']"/></p>
+                <p style="font-size: 9px;">Acepto la presente factura cambiaria y declaro haber recibido a mi entera satisfacción las mercaderías y/o servicios detallados en la misma, obligándome a pagar incondicionalmente a la orden del emisor el saldo adeudado, en el lugar, fechas y condiciones de pago estipulados en este documento, de conformidad con los artículos 591 al 604 del Código de Comercio de Guatemala, Decreto 2-70 del Congreso de la República y sus reformas.</p>
+                <table style="width: 100%; text-align: center;"><tr>
+                    <td style="width: 50%; vertical-align: bottom;"><img t-if="doc.company_id.fel_firma" t-att-src="image_data_uri(doc.company_id.fel_firma)" style="max-height: 60px;" alt="Firma"/><div style="border-top: 1px solid; margin: 0 12px;">Firma del emisor</div></td>
+                    <td style="vertical-align: bottom;"><img t-if="doc.aceptante_firma" t-att-src="image_data_uri(doc.aceptante_firma)" style="max-height: 60px;" alt="Firma"/><div style="border-top: 1px solid; margin: 0 12px;">Firma del aceptante</div>
+                        <div t-if="doc.aceptada_el"><t t-out="doc.aceptante_nombre"/> · DPI <t t-out="doc.aceptante_dpi"/><br/><span t-field="doc.aceptada_el"/></div></td>
+                </tr></table>
+            </t>
         </div>
     </template>
     <template id="report_invoice_fel" inherit_id="account.report_invoice_document">

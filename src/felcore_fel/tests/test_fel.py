@@ -3,7 +3,7 @@ from datetime import timedelta
 
 from odoo import fields
 from odoo.exceptions import UserError
-from odoo.tests import tagged
+from odoo.tests import HttpCase, tagged
 
 from ..models.felcore_api import FelcoreError
 from .common import FelComun
@@ -134,6 +134,29 @@ class TestFel(FelComun):
         self.assertEqual(move.fel_document_ids.mapped("estado"), ["annulled"])
         self.assertEqual(len(self._emisiones()), 1)
 
+    def test_devolucion_cf_se_puede_reintentar_si_falla_la_anulacion(self):
+        move = self._factura(partner=self.final)
+        self._cron()
+        self.respuestas = {"/anular": [FelcoreError("rechazada", 422)]}
+        nc = self._devolver(move, 1)
+        self._cron()
+        self.assertEqual(move.fel_estado, "issued")
+        self.assertFalse(nc.fel_ajusta_id)
+        self.respuestas = {}
+        nc.action_fel_emitir()
+        self._cron()
+        self._cron()
+        self.assertAlmostEqual(move.fel_document_id.total, 100.0)
+
+    def test_devolucion_antes_de_emitirse_la_factura(self):
+        move = self._factura()
+        nc = self._devolver(move, 1)
+        self.assertEqual(nc.fel_estado, "failed")
+        self._cron()
+        nc.action_fel_emitir()
+        self._cron()
+        self.assertEqual((move.fel_estado, nc.fel_estado), ("issued", "issued"))
+
     def test_facturar_con_nit(self):
         move = self._factura(partner=self.final)
         self._cron()
@@ -212,3 +235,18 @@ class TestFel(FelComun):
         for reporte in ("felcore_fel.report_ticket", "account.report_invoice"):
             html = self.env["ir.actions.report"]._render_qweb_html(reporte, move.ids)[0].decode()
             self.assertIn(move.fel_autorizacion, html)
+        self.company.fel_cambiaria = True
+        self.cliente.phone = "55551234"
+        credito = self._factura(invoice_payment_term_id=self.env.ref("account.account_payment_term_30days").id)
+        self._cron()
+        credito.fel_document_id._aceptar("ANA", "1" * 13, False, "1.1.1.1")
+        html = self.env["ir.actions.report"]._render_qweb_html("account.report_invoice", credito.ids)[0].decode()
+        self.assertIn("Firma del aceptante", html)
+
+
+@tagged("post_install", "-at_install")
+class TestPaginas(HttpCase):
+    def test_enlace_de_aceptacion_invalido(self):
+        r = self.url_open("/fel/aceptar/0/nada")
+        self.assertEqual(r.status_code, 200)
+        self.assertIn("ya no está disponible", r.text)

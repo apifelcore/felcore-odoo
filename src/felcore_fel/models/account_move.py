@@ -272,8 +272,12 @@ class AccountMove(models.Model):
             momento = company.fel_momento
             credito = move.move_type == "out_invoice" and bool(move._fel_credito())
             if move.move_type == "out_refund":
-                # La devolución sigue a su factura: si esa no se emitió, no hay nada que ajustar todavía.
-                if evento != "publicar" or not move._fel_origen():
+                if evento != "publicar":
+                    continue
+                if not move._fel_origen():
+                    # Factura en proceso o anulándose: la devolución queda con aviso para emitirla después.
+                    if move.reversed_entry_id and move.reversed_entry_id._fel_vigente():
+                        move._fel_registrar()
                     continue
                 emitir = momento != "manual"
                 if emitir and move._fel_requiere_reemplazo():

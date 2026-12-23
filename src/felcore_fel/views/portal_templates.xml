@@ -1,12 +1,86 @@
 <odoo>
     <template id="aceptacion_vencida" name="Factura cambiaria: enlace vencido">
         <t t-call="portal.frontend_layout">
-            <div class="container py-5"><h1>Este enlace no está disponible</h1><p>Venció o ya no es válido. Solicite uno nuevo a su proveedor.</p></div>
+            <div class="container py-5 text-center">
+                <h1 class="h3">Este enlace ya no está disponible</h1>
+                <p>El enlace venció o no es válido. Solicite uno nuevo a su proveedor.</p>
+            </div>
         </t>
     </template>
     <template id="aceptacion" name="Factura cambiaria: aceptación">
         <t t-call="portal.frontend_layout">
-            <div class="container py-5"><h1 t-out="doc.name"/></div>
+            <div class="container py-4 text-break" style="max-width: 42rem;">
+                <div t-if="doc.sandbox" class="alert alert-warning">Documento de prueba sin validez fiscal.</div>
+                <h1 class="h3">Factura cambiaria <t t-out="doc.name"/></h1>
+                <p class="small text-muted">Autorización <t t-out="doc.autorizacion"/></p>
+                <p t-if="doc.aceptada_el" class="alert alert-success">Aceptada por <strong t-out="doc.aceptante_nombre"/>.</p>
+                <div class="row">
+                    <p class="col-sm-6">
+                        <strong>Emisor</strong><br/>
+                        <t t-out="company.fel_emisor"/><br/>
+                        NIT <t t-out="company.fel_nit"/>
+                    </p>
+                    <p class="col-sm-6">
+                        <strong>Cliente</strong><br/>
+                        <t t-out="doc.nombre_receptor"/><br/>
+                        NIT o CUI <t t-out="doc.receptor"/>
+                    </p>
+                </div>
+                <h2 class="h5">Detalle de la factura</h2>
+                <ul class="list-unstyled border-top">
+                    <li t-foreach="doc._datos()['items']" t-as="item" class="border-bottom py-2">
+                        <div t-out="item['descripcion']"/>
+                        <div class="d-flex justify-content-between gap-2 flex-wrap">
+                            <span>
+                                <t t-out="item['cantidad']"/> × Q<t t-out="'%.2f' % item['precio']"/>
+                                <span t-if="item['descuento']" class="d-block small">
+                                    Descuento de Q<t t-out="'%.2f' % item['descuento']"/>
+                                </span>
+                            </span>
+                            <strong>Q<t t-out="'%.2f' % (item['cantidad'] * item['precio'] - item['descuento'])"/></strong>
+                        </div>
+                    </li>
+                </ul>
+                <p class="d-flex justify-content-between h5 mb-4">
+                    Total <span>Q<t t-out="'%.2f' % doc.total"/></span>
+                </p>
+                <section class="border rounded p-3 mb-4">
+                    <h2 class="h5">Condiciones de crédito</h2>
+                    <dl class="row mb-0">
+                        <dt class="col-7 fw-normal">Número de cuotas</dt>
+                        <dd class="col-5 text-end" t-out="condiciones['periodos']"/>
+                        <dt class="col-7 fw-normal">Abono inicial</dt>
+                        <dd class="col-5 text-end">Q<t t-out="'%.2f' % condiciones['abono']"/></dd>
+                        <dt class="col-7 fw-normal">Vencimiento</dt>
+                        <dd class="col-5 text-end">
+                            <time t-att-datetime="condiciones['vence']" t-out="'/'.join(condiciones['vence'].split('-')[::-1])"/>
+                        </dd>
+                        <dt class="col-7">Saldo pendiente</dt>
+                        <dd class="col-5 text-end fw-bold mb-0">Q<t t-out="'%.2f' % condiciones['saldo']"/></dd>
+                    </dl>
+                </section>
+                <h2 class="h5">Aceptación</h2>
+                <p>Acepto la presente factura cambiaria y declaro haber recibido a mi entera satisfacción las mercaderías y/o servicios detallados en la misma, obligándome a pagar incondicionalmente a la orden del emisor el saldo adeudado, en el lugar, fechas y condiciones de pago estipulados en este documento, de conformidad con los artículos 591 al 604 del Código de Comercio de Guatemala, Decreto 2-70 del Congreso de la República y sus reformas.</p>
+                <t t-if="not doc.aceptada_el">
+                    <form id="fel_aceptacion" method="post" t-att-action="'/fel/aceptar/%s/%s/firmar' % (doc.id, token)">
+                        <label class="form-label" for="fel_dpi">DPI (13 dígitos)</label>
+                        <input id="fel_dpi" type="text" class="form-control" inputmode="numeric"
+                               maxlength="13" pattern="[0-9]{13}" required="required" autocomplete="off"/>
+                        <div class="d-flex align-items-center justify-content-between mt-3 mb-2">
+                            <span id="fel_instruccion">Firme en el recuadro</span>
+                            <button type="button" class="btn btn-outline-secondary">Borrar</button>
+                        </div>
+                        <canvas class="d-block w-100 bg-white rounded border border-secondary" width="600" height="300"
+                                style="touch-action: none;" aria-labelledby="fel_instruccion" tabindex="0"/>
+                        <div class="form-check my-3">
+                            <input id="fel_acepta" class="form-check-input" type="checkbox" required="required"/>
+                            <label class="form-check-label" for="fel_acepta">Acepto la factura cambiaria y sus condiciones de pago.</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg w-100">Aceptar factura</button>
+                    </form>
+                    <div id="fel_resultado" class="mt-3" role="status" aria-live="polite" tabindex="-1"/>
+                </t>
+            </div>
         </t>
     </template>
 </odoo>

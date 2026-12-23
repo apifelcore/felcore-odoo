@@ -20,5 +20,6 @@
         "wizard/felcore_wizard_views.xml",
         "views/menus.xml",
     ],
+    "assets": {"web.assets_frontend": ["felcore_fel/static/src/js/aceptacion.js"]},
     "application": True,
 }

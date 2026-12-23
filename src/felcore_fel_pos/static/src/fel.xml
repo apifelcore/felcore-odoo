@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- [[==16]] -->
+    <t t-name="felcore_fel_pos.Pago" t-inherit="PaymentScreen" t-inherit-mode="extension" owl="1">
+        <xpath expr="//div[hasclass('payment-buttons')]" position="inside">
+            <div t-if="env.pos.config.fel_facturar">
+    <!-- [[end]] -->
+    <!-- [[>=17]] -->
+    <t t-name="felcore_fel_pos.Pago" t-inherit="point_of_sale.PaymentScreenButtons" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('payment-buttons')]" position="inside">
+            <div t-if="pos.config.fel_facturar" class="d-flex gap-1">
+    <!-- [[end]] -->
+                <button type="button" class="button btn btn-secondary py-3 flex-fill" t-on-click="ingresarNitFel">NIT / CUI</button>
+                <button type="button" class="button btn btn-light py-3 flex-fill" t-on-click="() => this.asignarReceptorFel(false)">Consumidor final</button>
+            </div>
+        </xpath>
+    </t>
+
+    <!-- [[==16]] -->
+    <t t-name="felcore_fel_pos.Estado" t-inherit="ReceiptScreen" t-inherit-mode="extension" owl="1">
+    <!-- [[end]] -->
+    <!-- [[>=17]] -->
+    <t t-name="felcore_fel_pos.Estado" t-inherit="point_of_sale.ReceiptScreen" t-inherit-mode="extension">
+    <!-- [[end]] -->
+        <!-- [[<18]] -->
+        <xpath expr="//div[hasclass('buttons')]" position="before">
+        <!-- [[end]] -->
+        <!-- [[>=18]] -->
+        <xpath expr="//div[hasclass('receipt-options')]" position="before">
+        <!-- [[end]] -->
+            <div t-if="fel" class="my-2 text-break">
+                <strong>FEL</strong> · <t t-esc="fel.texto or 'Consultando…'"/>
+                <button t-if="fel.actualizar" type="button" class="btn btn-secondary ms-2" t-on-click="actualizarFel">Actualizar</button>
+            </div>
+        </xpath>
+    </t>
+
+    <!-- [[==16]] -->
+    <t t-name="felcore_fel_pos.Recibo" t-inherit="OrderReceipt" t-inherit-mode="extension" owl="1">
+    <!-- [[end]] -->
+    <!-- [[>=17]] -->
+    <t t-name="felcore_fel_pos.Recibo" t-inherit="point_of_sale.OrderReceipt" t-inherit-mode="extension">
+    <!-- [[end]] -->
+        <xpath expr="//div[hasclass('pos-receipt')]" position="inside">
+            <!-- [[==16]] -->
+            <t t-set="docFel" t-value="env.pos.config.fel_facturar and props.order.uiState.fel"/>
+            <!-- [[end]] -->
+            <!-- [[==17]] -->
+            <t t-set="docFel" t-value="props.data.fel"/>
+            <!-- [[end]] -->
+            <!-- [[==18]] -->
+            <t t-set="docFel" t-value="props.data.fel"/>
+            <!-- [[end]] -->
+            <!-- [[==19]] -->
+            <t t-set="docFel" t-value="order.config.fel_facturar and order.uiState.fel"/>
+            <!-- [[end]] -->
+            <div t-if="docFel and docFel.estado === 'issued'" style="overflow-wrap: anywhere; text-align: center;">
+                <br/>
+                <strong>Factura electrónica FEL</strong>
+                <div t-if="docFel.prueba"><strong>DOCUMENTO DE PRUEBA SIN VALIDEZ FISCAL</strong></div>
+                <div>Autorización: <t t-esc="docFel.autorizacion"/></div>
+                <div>Serie: <t t-esc="docFel.serie"/></div>
+                <div>Número: <t t-esc="docFel.numero"/></div>
+                <div>NIT/CUI: <t t-esc="docFel.receptor"/></div>
+                <div>Nombre: <t t-esc="docFel.nombre"/></div>
+                <div>Certificador: SAT, NIT 16693949</div>
+            </div>
+        </xpath>
+    </t>
+</templates>

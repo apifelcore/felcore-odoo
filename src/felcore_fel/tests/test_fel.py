@@ -1,5 +1,6 @@
 import json
 from datetime import timedelta
+from unittest.mock import patch
 
 from odoo import fields
 from odoo.exceptions import UserError
@@ -172,6 +173,37 @@ class TestFel(FelComun):
         self._cron()
         self.assertEqual(move.fel_document_id.receptor, "1234567")
         self.assertEqual(len(self._emisiones()), 2)
+
+    def test_plan_sin_funciones(self):
+        self.respuestas["/v1/odoo/cuenta"] = {"data": {
+            "cliente": {"nit": "1234567", "nombre": "Tienda"}, "regimen": 3, "establecimientos": [{"numero": 1}, {"numero": 7}],
+            "plan": {"id": 1, "nombre": "ODOO FREE", "funciones": [], "solicitudes_disponibles": 15}, "url_planes": "https://x/planes",
+        }}
+        self.env["res.company"]._fel_cron_plan()
+        self.assertEqual((self.company.fel_plan, self.company.fel_funciones), ("ODOO FREE", "facturas"))
+        self.assertIn("resumen mensual", self.company.fel_no_incluye)
+        self.company.write({"fel_cambiaria": True, "fel_correo": True})
+        self.diario.fel_establecimiento = 7
+        self.cliente.email = "ana@example.com"
+        move = self._factura(invoice_payment_term_id=self.env.ref("account.account_payment_term_30days").id)
+        self._cron()
+        self.assertEqual(move.fel_estado, "manual")
+        move.action_fel_emitir()
+        with patch.object(type(move.fel_document_id), "_enviar_correo") as correo:
+            self._cron()
+            correo.assert_not_called()
+        datos = self._emisiones()[-1][2]
+        self.assertEqual((move.fel_estado, datos["tipo_dte"], datos["establecimiento"]), ("issued", "FACT", 1))
+        with self.assertRaises(UserError):
+            move.action_fel_correo()
+        nc = self._devolver(move, 1)
+        nc.action_fel_emitir()
+        self.assertIn("notas de crédito", nc.fel_error)
+        with self.assertRaises(UserError):
+            self.env.ref("felcore_fel.action_reporte_plan").run()
+        self.company.fel_funciones = "facturas,automatica,correo,otros_documentos,establecimientos,reportes"
+        self.assertFalse(self.company.fel_no_incluye)
+        self.assertEqual(self.env.ref("felcore_fel.action_reporte_plan").run()["res_model"], "felcore.document")
 
     def test_cambiaria(self):
         self.company.fel_cambiaria = True

@@ -250,7 +250,7 @@ class FelcoreDocument(models.Model):
         try:
             with self.env.cr.savepoint():
                 self._guardar_pdf()
-                if self.company_id.fel_correo and self.partner_id.email:
+                if self.company_id.fel_correo and self.partner_id.email and self.company_id._fel_permite("correo"):
                     self._enviar_correo()
         except Exception as e:
             _logger.warning("Documento FEL %s emitido sin PDF o correo: %s", self.id, type(e).__name__)
@@ -440,6 +440,7 @@ class FelcoreDocument(models.Model):
         self.ensure_one()
         if self.estado != "issued":
             raise UserError(_("El documento aún no está emitido."))
+        self.company_id._fel_exigir("correo")
         if not self.partner_id.email:
             raise UserError(_("El cliente no tiene correo."))
         try:

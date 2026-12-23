@@ -1,3 +1,4 @@
+import logging
 import uuid
 from datetime import timedelta
 
@@ -6,7 +7,16 @@ from odoo.exceptions import UserError
 
 from .felcore_api import URL, FelcoreError, identificacion, llamar, normalizar
 
+_logger = logging.getLogger(__name__)
 INCOTERMS = ["DAP", "DDP", "EXW", "FCA", "CPT", "CIP", "FAS", "FOB", "CFR", "CIF", "DAT", "ZZZ"]
+
+FUNCIONES = {
+    "automatica": "emisión automática",
+    "correo": "envío por correo",
+    "otros_documentos": "facturas cambiarias y notas de crédito",
+    "establecimientos": "varios establecimientos",
+    "reportes": "resumen mensual",
+}
 
 
 class ResCompany(models.Model):
@@ -25,6 +35,11 @@ class ResCompany(models.Model):
     )
     fel_establecimientos = fields.Text("Establecimientos", readonly=True, copy=False)
     fel_disponibles = fields.Integer("Solicitudes disponibles", readonly=True, copy=False)
+    fel_plan = fields.Char("Plan", readonly=True, copy=False)
+    # "facturas" más las funciones del plan, separadas por comas. Vacío: sin restricciones.
+    fel_funciones = fields.Char(readonly=True, copy=False)
+    fel_no_incluye = fields.Char("No incluido en su plan", compute="_compute_fel_no_incluye")
+    fel_url_planes = fields.Char(readonly=True, copy=False)
     fel_establecimiento = fields.Integer("Establecimiento principal", default=1)
     fel_activo = fields.Boolean("Facturación FEL activa", copy=False)
     fel_momento = fields.Selection(
@@ -78,6 +93,33 @@ class ResCompany(models.Model):
         self.ensure_one()
         return bool(self.fel_activo and self.fel_conexion and self.fel_nit)
 
+    # --- Plan -----------------------------------------------------------
+    def _fel_permite(self, funcion):
+        self.ensure_one()
+        return self.fel_conexion != "cuenta" or not self.fel_funciones or funcion in self.fel_funciones.split(",")
+
+    def _fel_exigir(self, funcion):
+        if not self._fel_permite(funcion):
+            raise UserError(_("Su plan de FELCORE no incluye: %s. Cambie de plan en FEL Guatemala > Configuración.") % FUNCIONES[funcion])
+
+    @api.depends("fel_conexion", "fel_funciones")
+    def _compute_fel_no_incluye(self):
+        for company in self:
+            company.fel_no_incluye = ", ".join(n for f, n in FUNCIONES.items() if not company._fel_permite(f)) or False
+
+    def action_fel_planes(self):
+        self.ensure_one()
+        return {"type": "ir.actions.act_url", "url": self.fel_url_planes, "target": "new"}
+
+    @api.model
+    def _fel_cron_plan(self):
+        for company in self.search([("fel_conexion", "=", "cuenta")]):
+            try:
+                with self.env.cr.savepoint():
+                    company.action_fel_actualizar()
+            except Exception as e:
+                _logger.warning("FEL: no se actualizó el plan de la compañía %s: %s", company.id, type(e).__name__)
+
     # --- Conexión -------------------------------------------------------
     def action_fel_conectar(self):
         self.ensure_one()
@@ -95,6 +137,7 @@ class ResCompany(models.Model):
         except FelcoreError as e:
             raise UserError(e.mensaje) from e
         establecimientos = d.get("establecimientos") or []
+        plan = d.get("plan") or {}
         valores = {
             "fel_nit": normalizar(d["cliente"]["nit"]),
             "fel_emisor": d["cliente"]["nombre"],
@@ -102,7 +145,10 @@ class ResCompany(models.Model):
             "fel_establecimientos": "\n".join(
                 "%s - %s" % (e.get("numero"), e.get("name") or "") for e in establecimientos
             ),
-            "fel_disponibles": (d.get("plan") or {}).get("solicitudes_disponibles", 0),
+            "fel_disponibles": plan.get("solicitudes_disponibles", 0),
+            "fel_plan": plan.get("nombre"),
+            "fel_funciones": ",".join(["facturas"] + plan["funciones"]) if "funciones" in plan else False,
+            "fel_url_planes": d.get("url_planes"),
         }
         numeros = [int(e["numero"]) for e in establecimientos if str(e.get("numero") or "").isdigit()]
         if numeros and self.fel_establecimiento not in numeros:
@@ -124,7 +170,7 @@ class ResCompany(models.Model):
                     raise UserError(e.mensaje) from e
         self.sudo().write({
             "fel_token": False, "fel_conexion": False, "fel_nit": False, "fel_emisor": False,
-            "fel_sandbox": False, "fel_activo": False,
+            "fel_sandbox": False, "fel_activo": False, "fel_plan": False, "fel_funciones": False, "fel_url_planes": False,
         })
 
     # --- Receptor -------------------------------------------------------

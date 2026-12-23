@@ -114,4 +114,11 @@
         <field name="view_id" ref="view_document_pivot"/>
         <field name="context">{'search_default_emitidas': 1, 'search_default_reales': 1}</field>
     </record>
+    <record id="action_reporte_plan" model="ir.actions.server">
+        <field name="name">Resumen mensual</field>
+        <field name="model_id" ref="model_felcore_document"/>
+        <field name="state">code</field>
+        <field name="code">env.company._fel_exigir("reportes")
+action = env["ir.actions.actions"]._for_xml_id("felcore_fel.action_reporte")</field>
+    </record>
 </odoo>

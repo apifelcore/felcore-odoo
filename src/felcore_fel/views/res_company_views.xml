@@ -8,6 +8,7 @@
                 <header>
                     <button name="action_fel_conectar" type="object" string="Conectar con FELCORE" class="oe_highlight" invisible="fel_conexion" x16="[('fel_conexion', '!=', False)]"/>
                     <button name="action_fel_actualizar" type="object" string="Actualizar datos" invisible="fel_conexion != 'cuenta'" x16="[('fel_conexion', '!=', 'cuenta')]"/>
+                    <button name="action_fel_planes" type="object" string="Cambiar de plan" invisible="not fel_url_planes" x16="[('fel_url_planes', '=', False)]"/>
                     <button name="action_fel_desconectar" type="object" string="Desconectar" confirm="La compañía dejará de emitir facturas FEL. ¿Desconectar?" invisible="not fel_conexion" x16="[('fel_conexion', '=', False)]"/>
                 </header>
                 <sheet>
@@ -19,10 +20,13 @@
                             <field name="fel_nit"/>
                             <field name="fel_emisor"/>
                             <field name="fel_regimen"/>
+                            <field name="fel_plan" invisible="not fel_plan" x16="[('fel_plan', '=', False)]"/>
                             <field name="fel_disponibles" invisible="fel_conexion != 'cuenta'" x16="[('fel_conexion', '!=', 'cuenta')]"/>
+                            <field name="fel_no_incluye" invisible="not fel_no_incluye" x16="[('fel_no_incluye', '=', False)]"/>
                             <field name="fel_establecimientos"/>
                             <field name="fel_establecimiento"/>
                             <field name="fel_sandbox" invisible="1"/>
+                            <field name="fel_url_planes" invisible="1"/>
                         </group>
                         <group string="Emisión">
                             <field name="fel_activo" widget="boolean_toggle"/>

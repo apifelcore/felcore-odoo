@@ -132,7 +132,7 @@ class AccountMove(models.Model):
     def _fel_credito(self):
         """periodos, abono y fecha_fin si es una venta al crédito y la compañía emite cambiarias."""
         self.ensure_one()
-        if not self.company_id.fel_cambiaria or self._fel_exporta() or not self.invoice_payment_term_id:
+        if not self.company_id.fel_cambiaria or not self.company_id._fel_permite("otros_documentos") or self._fel_exporta() or not self.invoice_payment_term_id:
             return None
         hoy = datetime.now(GT).date()
         plazos = self.line_ids.filtered(lambda l: l.display_type == "payment_term")
@@ -167,7 +167,7 @@ class AccountMove(models.Model):
         items = self._fel_items()
         partner = self.partner_id
         datos = {
-            "establecimiento": self.journal_id.fel_establecimiento or company.fel_establecimiento,
+            "establecimiento": (company._fel_permite("establecimientos") and self.journal_id.fel_establecimiento) or company.fel_establecimiento,
             "direccion_receptor": (", ".join(x for x in (partner.street, partner.city) if x) or "Ciudad")[:255],
             "items": items,
         }
@@ -175,6 +175,7 @@ class AccountMove(models.Model):
         if self.invoice_date and self.invoice_date != hoy:
             datos["fecha_emision"] = self.invoice_date.isoformat()
         if self.move_type == "out_refund":
+            company._fel_exigir("otros_documentos")
             return "NCRE", dict(datos, **self._fel_referencia())
         exporta = self._fel_exporta()
         credito = self._fel_credito()
@@ -269,7 +270,7 @@ class AccountMove(models.Model):
             company = move.company_id
             if not move.fel_aplica or not company._fel_lista() or move.fel_omitir or move._fel_vigente() or move.fel_ajusta_id:
                 continue
-            momento = company.fel_momento
+            momento = company.fel_momento if company._fel_permite("automatica") else "manual"
             credito = move.move_type == "out_invoice" and bool(move._fel_credito())
             if move.move_type == "out_refund":
                 if evento != "publicar":

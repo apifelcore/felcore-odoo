@@ -129,7 +129,8 @@ class FelcoreConectar(models.TransientModel):
         planes = self._llamar("GET", "/v1/integrador/catalogos", espera=30)["data"]["planes"]
         self.env["felcore.conectar.plan"].search([("wizard_id", "=", self.id)]).unlink()
         self.env["felcore.conectar.plan"].create([
-            {"wizard_id": self.id, "plan": p["id"], "name": "%s - Q%s" % (p["nombre"], p["precio"])} for p in planes
+            {"wizard_id": self.id, "plan": p["id"], "name": _("%(plan)s - Q%(precio)s al mes, %(facturas)s facturas", plan=p["nombre"], precio=p["precio"], facturas=p["solicitudes_maximas"])}
+            for p in planes
         ])
         self.write({"paso": "alta", "clave_alta": self.clave_alta or str(uuid.uuid4())})
         return self._reabrir()

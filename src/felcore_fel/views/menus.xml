@@ -1,0 +1,6 @@
+<odoo>
+    <menuitem id="menu_root" name="FEL Guatemala" web_icon="felcore_fel,static/description/icon.png" groups="account.group_account_readonly,account.group_account_invoice" sequence="65"/>
+    <menuitem id="menu_documentos" name="Documentos" parent="menu_root" action="action_documentos" sequence="10"/>
+    <menuitem id="menu_reporte" name="Resumen mensual" parent="menu_root" action="action_reporte" sequence="20"/>
+    <menuitem id="menu_configuracion" name="Configuración" parent="menu_root" action="action_configuracion" groups="base.group_system" sequence="90"/>
+</odoo>

@@ -1,0 +1,117 @@
+<odoo>
+    <record id="view_document_list" model="ir.ui.view">
+        <field name="name">felcore.document.list</field>
+        <field name="model">felcore.document</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" edit="0" decoration-danger="estado == 'failed'" decoration-warning="estado == 'uncertain'" decoration-muted="estado == 'annulled'">
+                <field name="name"/>
+                <field name="move_id"/>
+                <field name="partner_id"/>
+                <field name="receptor"/>
+                <field name="emitida_el"/>
+                <!-- [[>=17]] -->
+                <field name="currency_id" column_invisible="1"/>
+                <!-- [[end]] -->
+                <!-- [[<17]] -->
+                <field name="currency_id" invisible="1"/>
+                <!-- [[end]] -->
+                <field name="total" sum="Total"/>
+                <field name="sandbox" optional="show"/>
+                <field name="autorizacion" optional="hide"/>
+                <field name="error" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="estado" widget="badge" decoration-success="estado == 'issued'" decoration-danger="estado == 'failed'" decoration-warning="estado in ('uncertain', 'annulling')" decoration-info="estado in ('manual', 'pending', 'processing')"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_document_form" model="ir.ui.view">
+        <field name="name">felcore.document.form</field>
+        <field name="model">felcore.document</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0" edit="0">
+                <header>
+                    <button name="action_emitir" type="object" string="Emitir" class="oe_highlight" invisible="estado not in ('manual', 'failed')" x16="[('estado', 'not in', ('manual', 'failed'))]"/>
+                    <button name="action_verificar" type="object" string="Verificar en la SAT" invisible="estado not in ('uncertain', 'annulling')" x16="[('estado', 'not in', ('uncertain', 'annulling'))]"/>
+                    <button name="action_resolver" type="object" string="Resolver" groups="account.group_account_manager" invisible="estado != 'uncertain'" x16="[('estado', '!=', 'uncertain')]"/>
+                    <button name="action_pdf" type="object" string="PDF" invisible="not autorizacion" x16="[('autorizacion', '=', False)]"/>
+                    <button name="action_correo" type="object" string="Enviar por correo" invisible="estado != 'issued'" x16="[('estado', '!=', 'issued')]"/>
+                    <button name="action_factura" type="object" string="Ver factura"/>
+                    <field name="estado" widget="statusbar" statusbar_visible="manual,pending,issued"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-warning" role="alert" invisible="not error" x16="[('error', '=', False)]"><field name="error" nolabel="1"/></div>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="tipo"/>
+                            <field name="move_id"/>
+                            <field name="origen_id" invisible="not origen_id" x16="[('origen_id', '=', False)]"/>
+                            <field name="receptor"/>
+                            <field name="nombre_receptor"/>
+                            <field name="total"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="autorizacion"/>
+                            <field name="serie"/>
+                            <field name="numero"/>
+                            <field name="fecha_emision"/>
+                            <field name="enviada_el"/>
+                            <field name="sandbox"/>
+                            <field name="motivo_anulacion" invisible="not motivo_anulacion" x16="[('motivo_anulacion', '=', False)]"/>
+                        </group>
+                    </group>
+                    <group string="Aceptación" invisible="tipo != 'FCAM'" x16="[('tipo', '!=', 'FCAM')]">
+                        <field name="aceptada_el"/>
+                        <field name="aceptante_nombre"/>
+                        <field name="aceptante_dpi"/>
+                        <field name="aceptante_firma" widget="image"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_document_search" model="ir.ui.view">
+        <field name="name">felcore.document.search</field>
+        <field name="model">felcore.document</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" filter_domain="['|', '|', ('name', 'ilike', self), ('move_id', 'ilike', self), ('autorizacion', 'ilike', self)]"/>
+                <field name="receptor"/>
+                <field name="partner_id"/>
+                <filter name="emitidas" string="Emitidas" domain="[('estado', '=', 'issued')]"/>
+                <filter name="atender" string="Por atender" domain="[('estado', 'in', ('manual', 'failed', 'uncertain'))]"/>
+                <filter name="anuladas" string="Anuladas" domain="[('estado', '=', 'annulled')]"/>
+                <separator/>
+                <filter name="reales" string="Sin pruebas" domain="[('sandbox', '=', False)]"/>
+                <separator/>
+                <filter name="fecha" string="Fecha de emisión" date="emitida_el"/>
+                <filter name="por_estado" string="Estado" context="{'group_by': 'estado'}"/>
+                <filter name="por_mes" string="Mes" context="{'group_by': 'emitida_el:month'}"/>
+            </search>
+        </field>
+    </record>
+    <record id="view_document_pivot" model="ir.ui.view">
+        <field name="name">felcore.document.pivot</field>
+        <field name="model">felcore.document</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="emitida_el" interval="month" type="row"/>
+                <field name="tipo" type="col"/>
+                <field name="total" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="action_documentos" model="ir.actions.act_window">
+        <field name="name">Documentos FEL</field>
+        <field name="res_model">felcore.document</field>
+        <field name="view_mode">list,form,pivot</field>
+    </record>
+    <record id="action_reporte" model="ir.actions.act_window">
+        <field name="name">Resumen mensual</field>
+        <field name="res_model">felcore.document</field>
+        <field name="view_mode">pivot</field>
+        <field name="view_id" ref="view_document_pivot"/>
+        <field name="context">{'search_default_emitidas': 1, 'search_default_reales': 1}</field>
+    </record>
+</odoo>

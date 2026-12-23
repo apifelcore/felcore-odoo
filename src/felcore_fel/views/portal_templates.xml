@@ -1,0 +1,12 @@
+<odoo>
+    <template id="aceptacion_vencida" name="Factura cambiaria: enlace vencido">
+        <t t-call="portal.frontend_layout">
+            <div class="container py-5"><h1>Este enlace no está disponible</h1><p>Venció o ya no es válido. Solicite uno nuevo a su proveedor.</p></div>
+        </t>
+    </template>
+    <template id="aceptacion" name="Factura cambiaria: aceptación">
+        <t t-call="portal.frontend_layout">
+            <div class="container py-5"><h1 t-out="doc.name"/></div>
+        </t>
+    </template>
+</odoo>

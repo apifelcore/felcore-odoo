@@ -1,0 +1,110 @@
+<odoo>
+    <record id="view_conectar" model="ir.ui.view">
+        <field name="name">felcore.conectar.form</field>
+        <field name="model">felcore.conectar</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="paso" invisible="1"/>
+                <field name="integrador" invisible="1"/>
+                <field name="company_id" invisible="1"/>
+                <group invisible="paso != 'inicio'" x16="[('paso', '!=', 'inicio')]">
+                    <field name="metodo" widget="radio"/>
+                    <field name="correo" invisible="metodo != 'cuenta'" x16="[('metodo', '!=', 'cuenta')]"/>
+                    <field name="contrasena" password="True" invisible="metodo != 'cuenta'" x16="[('metodo', '!=', 'cuenta')]"/>
+                    <field name="token" password="True" invisible="metodo != 'token'" x16="[('metodo', '!=', 'token')]"/>
+                    <field name="token_nit" invisible="metodo != 'token'" x16="[('metodo', '!=', 'token')]"/>
+                    <field name="token_establecimiento" invisible="metodo != 'token'" x16="[('metodo', '!=', 'token')]"/>
+                    <field name="token_prueba" invisible="metodo != 'token'" x16="[('metodo', '!=', 'token')]"/>
+                    <field name="acepta"/>
+                </group>
+                <p class="text-muted" invisible="paso != 'inicio'" x16="[('paso', '!=', 'inicio')]">
+                    ¿No tiene cuenta? Regístrese gratis en apifelcore.com: recibe un token de prueba al instante.
+                    La emisión real requiere un plan de FELCORE.
+                </p>
+                <group invisible="paso != 'emisor'" x16="[('paso', '!=', 'emisor')]">
+                    <field name="emisor_id" options="{'no_create': True, 'no_open': True}"/>
+                </group>
+                <group invisible="paso != 'alta'" x16="[('paso', '!=', 'alta')]">
+                    <group>
+                        <field name="alta_nit"/>
+                        <field name="alta_correo"/>
+                        <field name="alta_telefono"/>
+                        <field name="alta_establecimiento" placeholder="Vacío: el primero de la SAT"/>
+                        <field name="plan_id" options="{'no_create': True, 'no_open': True}"/>
+                    </group>
+                    <group>
+                        <field name="alta_password_fel" password="True"/>
+                        <field name="alta_permisos" widget="radio"/>
+                        <field name="alta_password_sat" password="True" invisible="alta_permisos != 'automatico'" x16="[('alta_permisos', '!=', 'automatico')]"/>
+                        <field name="alta_codigo_2fa" invisible="alta_permisos != 'automatico'" x16="[('alta_permisos', '!=', 'automatico')]"/>
+                    </group>
+                </group>
+                <p class="text-muted" invisible="paso != 'alta'" x16="[('paso', '!=', 'alta')]">
+                    Las contraseñas se envían una sola vez a FELCORE y no se guardan en Odoo. La verificación con la SAT puede tardar dos minutos.
+                </p>
+                <footer>
+                    <button name="action_continuar" type="object" string="Continuar" class="btn-primary" invisible="paso != 'inicio'" x16="[('paso', '!=', 'inicio')]"/>
+                    <button name="action_conectar" type="object" string="Conectar" class="btn-primary" invisible="paso != 'emisor'" x16="[('paso', '!=', 'emisor')]"/>
+                    <button name="action_alta" type="object" string="Registrar otro NIT" class="btn-secondary" invisible="paso != 'emisor' or not integrador" x16="['|', ('paso', '!=', 'emisor'), ('integrador', '=', False)]"/>
+                    <button name="action_registrar" type="object" string="Registrar emisor" class="btn-primary" invisible="paso != 'alta'" x16="[('paso', '!=', 'alta')]"/>
+                    <button string="Cancelar" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="view_receptor" model="ir.ui.view">
+        <field name="name">felcore.receptor.wizard.form</field>
+        <field name="model">felcore.receptor.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="move_id" invisible="1"/>
+                <field name="emitida" invisible="1"/>
+                <div class="alert alert-warning" role="alert" invisible="not emitida" x16="[('emitida', '=', False)]">La factura actual se anulará en la SAT y se emitirá otra con este NIT. Cuenta como una factura más.</div>
+                <group>
+                    <field name="receptor"/>
+                    <field name="nombre"/>
+                </group>
+                <footer>
+                    <button name="action_facturar" type="object" string="Facturar" class="btn-primary"/>
+                    <button name="action_validar" type="object" string="Validar en la SAT" class="btn-secondary"/>
+                    <button string="Cancelar" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="view_anular" model="ir.ui.view">
+        <field name="name">felcore.anular.form</field>
+        <field name="model">felcore.anular</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="move_id" invisible="1"/>
+                <p>La anulación en la SAT no se puede deshacer.</p>
+                <group><field name="motivo"/></group>
+                <footer>
+                    <button name="action_anular" type="object" string="Anular en la SAT" class="btn-primary"/>
+                    <button string="Cancelar" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="view_enlazar" model="ir.ui.view">
+        <field name="name">felcore.enlazar.form</field>
+        <field name="model">felcore.enlazar</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="document_id" invisible="1"/>
+                <p>Revise en Agencia Virtual si la SAT emitió este documento.</p>
+                <group>
+                    <field name="resultado" widget="radio"/>
+                    <field name="autorizacion" invisible="resultado != 'existe'" x16="[('resultado', '!=', 'existe')]"/>
+                    <field name="serie" invisible="resultado != 'existe'" x16="[('resultado', '!=', 'existe')]"/>
+                    <field name="numero" invisible="resultado != 'existe'" x16="[('resultado', '!=', 'existe')]"/>
+                </group>
+                <footer>
+                    <button name="action_resolver" type="object" string="Guardar" class="btn-primary"/>
+                    <button string="Cancelar" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

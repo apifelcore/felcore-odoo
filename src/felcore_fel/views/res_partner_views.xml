@@ -1,0 +1,17 @@
+<odoo>
+    <record id="view_partner_form" model="ir.ui.view">
+        <field name="name">res.partner.form.felcore</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='vat']" position="after">
+                <label for="fel_identificacion"/>
+                <div class="o_row">
+                    <field name="fel_identificacion" placeholder="Vacío: usa el número fiscal" class="oe_inline"/>
+                    <button name="action_fel_validar" type="object" string="Validar en la SAT" class="btn-link"/>
+                </div>
+                <field name="fel_nombre" invisible="not fel_nombre" x16="[('fel_nombre', '=', False)]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

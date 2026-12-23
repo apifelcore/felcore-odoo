@@ -1,0 +1,7 @@
+<odoo>
+    <template id="payment_fel" inherit_id="website_sale.payment">
+        <xpath expr="//t[@t-foreach='errors']" position="before">
+            <div t-if="website_sale_order and website_sale_order.sudo().company_id._fel_lista()" class="o_felcore_checkout"/>
+        </xpath>
+    </template>
+</odoo>

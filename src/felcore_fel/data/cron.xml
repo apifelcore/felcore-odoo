@@ -1,0 +1,13 @@
+<odoo noupdate="1">
+    <record id="cron_felcore" model="ir.cron">
+        <field name="name">FEL: emitir, verificar y anular documentos</field>
+        <field name="model_id" ref="model_felcore_document"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_procesar()</field>
+        <field name="interval_number">5</field>
+        <field name="interval_type">minutes</field>
+        <!-- [[<18]] -->
+        <field name="numbercall">-1</field>
+        <!-- [[end]] -->
+    </record>
+</odoo>

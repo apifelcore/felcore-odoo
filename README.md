@@ -1,0 +1,14 @@
+# FELCORE para Odoo
+
+Facturación electrónica FEL (SAT Guatemala) para Odoo 16, 17, 18 y 19.
+
+- `src/`: código fuente único de los módulos.
+- `build.py`: genera la rama de cada versión (`python3 build.py 19 dist/19`).
+
+Marcas que resuelve `build.py`:
+
+- Bloques por versión: una línea con `[[>=18]]` (o `<18`, `==16`…) abre el bloque y otra con `[[end]]` lo cierra. Van dentro de un comentario XML, Python o JS.
+- `invisible="expresión" x16="dominio"`: Odoo 16 usa `attrs`; las demás versiones usan la expresión.
+- `<list>` y `list,form` pasan a `tree` antes de Odoo 18.
+
+Odoo Apps lee una rama por versión (`16.0` a `19.0`), con los módulos en la raíz.

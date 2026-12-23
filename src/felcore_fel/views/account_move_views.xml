@@ -1,0 +1,72 @@
+<odoo>
+    <record id="view_move_form" model="ir.ui.view">
+        <field name="name">account.move.form.felcore</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <field name="fel_aplica" invisible="1"/>
+                <field name="fel_estado" invisible="1"/>
+                <button name="action_fel_emitir" type="object" string="Emitir FEL" class="oe_highlight" groups="account.group_account_invoice" invisible="not fel_aplica or state != 'posted' or fel_ajusta_id or fel_estado not in (False, 'manual', 'failed', 'annulled')" x16="['|', '|', '|', ('fel_aplica', '=', False), ('state', '!=', 'posted'), ('fel_ajusta_id', '!=', False), ('fel_estado', 'not in', (False, 'manual', 'failed', 'annulled'))]"/>
+            </xpath>
+            <xpath expr="//page[@id='aml_tab']" position="after">
+                <page string="FEL" name="fel" invisible="not fel_aplica" x16="[('fel_aplica', '=', False)]">
+                    <div class="alert alert-info" role="status" invisible="not fel_sandbox" x16="[('fel_sandbox', '=', False)]">Documento de prueba: no tiene validez fiscal ni llega a la SAT.</div>
+                    <div class="alert alert-warning" role="alert" invisible="not fel_error" x16="[('fel_error', '=', False)]"><field name="fel_error" nolabel="1"/></div>
+                    <div class="mb-3 d-flex flex-wrap gap-2">
+                        <button name="action_fel_pdf" type="object" string="PDF" class="btn-secondary" invisible="not fel_autorizacion" x16="[('fel_autorizacion', '=', False)]"/>
+                        <button name="action_fel_ticket" type="object" string="Ticket 80 mm" class="btn-secondary" invisible="fel_estado != 'issued'" x16="[('fel_estado', '!=', 'issued')]"/>
+                        <button name="action_fel_correo" type="object" string="Enviar por correo" class="btn-secondary" invisible="fel_estado != 'issued'" x16="[('fel_estado', '!=', 'issued')]"/>
+                        <button name="action_fel_whatsapp" type="object" string="Enviar por WhatsApp" class="btn-secondary" invisible="fel_estado != 'issued'" x16="[('fel_estado', '!=', 'issued')]"/>
+                        <button name="action_fel_receptor" type="object" string="Facturar con NIT" class="btn-secondary" groups="account.group_account_invoice" invisible="move_type != 'out_invoice' or state != 'posted' or fel_estado not in (False, 'manual', 'failed', 'issued', 'annulled')" x16="['|', '|', ('move_type', '!=', 'out_invoice'), ('state', '!=', 'posted'), ('fel_estado', 'not in', (False, 'manual', 'failed', 'issued', 'annulled'))]"/>
+                        <button name="action_fel_verificar" type="object" string="Verificar en la SAT" class="btn-secondary" invisible="fel_estado not in ('uncertain', 'annulling')" x16="[('fel_estado', 'not in', ('uncertain', 'annulling'))]"/>
+                        <button name="action_fel_anular" type="object" string="Anular en la SAT" class="btn-secondary" groups="account.group_account_invoice" invisible="fel_estado != 'issued'" x16="[('fel_estado', '!=', 'issued')]"/>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="fel_receptor" readonly="state != 'draft'" x16r="[('state', '!=', 'draft')]"/>
+                            <field name="fel_omitir"/>
+                            <field name="fel_ajusta_id" invisible="not fel_ajusta_id" x16="[('fel_ajusta_id', '=', False)]"/>
+                        </group>
+                        <group>
+                            <field name="fel_autorizacion"/>
+                            <field name="fel_serie"/>
+                            <field name="fel_numero"/>
+                            <field name="fel_sandbox" invisible="1"/>
+                        </group>
+                    </group>
+                    <field name="fel_document_ids" readonly="1">
+                        <list>
+                            <field name="name"/>
+                            <field name="receptor"/>
+                            <field name="total"/>
+                            <field name="emitida_el"/>
+                            <field name="estado"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_invoice_list" model="ir.ui.view">
+        <field name="name">account.move.list.felcore</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_out_invoice_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="/*" position="inside">
+                <field name="fel_estado" widget="badge" optional="show" decoration-success="fel_estado == 'issued'" decoration-danger="fel_estado == 'failed'" decoration-warning="fel_estado == 'uncertain'"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_journal_form" model="ir.ui.view">
+        <field name="name">account.journal.form.felcore</field>
+        <field name="model">account.journal</field>
+        <field name="inherit_id" ref="account.view_account_journal_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='type']" position="after">
+                <field name="fel_excluir" invisible="type != 'sale'" x16="[('type', '!=', 'sale')]"/>
+                <field name="fel_establecimiento" invisible="type != 'sale' or fel_excluir" x16="['|', ('type', '!=', 'sale'), ('fel_excluir', '=', True)]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

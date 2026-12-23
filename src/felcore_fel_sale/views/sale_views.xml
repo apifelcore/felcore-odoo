@@ -1,0 +1,21 @@
+<odoo>
+    <record id="view_order_form" model="ir.ui.view">
+        <field name="name">sale.order.form.felcore</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="fel_receptor" invisible="fel_omitir" x16="[('fel_omitir', '=', True)]"/>
+                <field name="fel_omitir"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_company_fel" model="ir.ui.view">
+        <field name="name">res.company.form.felcore.sale</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="felcore_fel.view_company_fel"/>
+        <field name="arch" type="xml">
+            <field name="fel_momento" position="before"><field name="fel_factura_venta"/></field>
+        </field>
+    </record>
+</odoo>

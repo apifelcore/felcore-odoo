@@ -13,6 +13,8 @@ Marcas que resuelve `build.py`:
 
 Odoo Apps lee una rama por versión (`16.0` a `20.0`), con los módulos en la raíz. Las genera `./ramas.sh`; no se editan a mano.
 
+`./zips.sh` genera `dist/felcore-odoo-<versión>.zip` con los 4 módulos juntos. Al instalar `felcore_fel`, Odoo activa los complementos cuyas apps ya estén instaladas. En las fichas, `@ODOO@` es la versión (`19.0`).
+
 ## Textos
 
 El código está en inglés porque Odoo Apps lo exige en la ficha y las capturas; la traducción va en `i18n/es.po`. Facturas, tickets, correos, la aceptación de cambiarias y lo que se envía a la SAT quedan siempre en español.

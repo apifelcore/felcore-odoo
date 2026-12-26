@@ -1,6 +1,9 @@
 <section class="container pt-4">
     <h1 class="h2" style="color: #0a2e8f">Guatemala FEL eCommerce</h1>
     <p class="lead">Collect customer details for Guatemalan FEL invoices at checkout.</p>
+    <p>This free add-on for <a href="https://apps.odoo.com/apps/modules/@ODOO@/felcore_fel">Guatemala FEL Invoicing</a>
+        requires <a href="https://apps.odoo.com/apps/modules/@ODOO@/felcore_fel_sale">Guatemala FEL Sales</a> and eCommerce.
+        It installs automatically with the main app and shares its FELCORE connection.</p>
 </section>
 
 <section class="container bg-light border-left p-3" style="border-left-color: #0a8cff">
@@ -35,7 +38,11 @@
 <section class="container py-4 border-top">
     <h2 class="h4" style="color: #0a2e8f">Setup</h2>
     <ol class="mb-0">
-        <li>Install Guatemala FEL eCommerce. It requires Guatemala FEL Sales (felcore_fel_sale).</li>
+        <li>Place Guatemala FEL Invoicing (<code>felcore_fel</code>), Guatemala FEL Sales (<code>felcore_fel_sale</code>)
+            and Guatemala FEL eCommerce (<code>felcore_fel_website</code>) in the server's addons path.
+            Update the apps list. Install the required apps in any order.
+            The add-on installs automatically when you install the last one.
+            If all required apps were already installed, install the add-on from Apps.</li>
         <li>Open <strong>FEL Guatemala &gt; Configuration &gt; Connect to FELCORE</strong>.</li>
         <li>Accept the data notice, then sign in or use a free test token.</li>
         <li>Choose the issuer and turn on <strong>FEL invoicing active</strong>.</li>

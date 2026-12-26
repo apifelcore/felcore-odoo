@@ -48,7 +48,7 @@ def main():
                 continue
             d = salida / f.relative_to(modulo)
             d.parent.mkdir(parents=True, exist_ok=True)
-            if f.suffix in (".py", ".xml", ".js", ".csv", ".sql", ".scss"):
+            if f.suffix in (".py", ".xml", ".js", ".csv", ".sql", ".scss", ".html"):
                 try:
                     original = f.read_text()
                     texto = convertir(original, v, f.suffix)

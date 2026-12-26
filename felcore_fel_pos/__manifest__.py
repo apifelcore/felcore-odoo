@@ -1,7 +1,7 @@
 {
     "name": "Guatemala FEL POS",
     "version": "17.0.1.0.0",
-    "summary": "NIT/CUI at the register and FEL invoice for every sale",
+    "summary": "FEL Guatemala for Point of Sale: NIT/CUI at the register and an invoice for every sale",
     "description": """
 Requires FELCORE, an external paid service that certifies the documents with SAT (Guatemala's tax authority).
 Invoice, customer and issuer data is sent to FELCORE only after a user accepts it when connecting the company.

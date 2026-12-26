@@ -1,7 +1,7 @@
 {
     "name": "Guatemala FEL Invoicing",
     "version": "19.0.1.0.0",
-    "summary": "Certify invoices and credit notes with SAT Guatemala (FEL) through the FELCORE service",
+    "summary": "FEL Guatemala: certify invoices and credit notes with SAT Guatemala through the FELCORE service",
     "description": """
 Requires FELCORE, an external paid service that certifies the documents with SAT (Guatemala's tax authority).
 Invoice, customer and issuer data is sent to FELCORE only after a user accepts it when connecting the company.

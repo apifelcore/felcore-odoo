@@ -1,6 +1,7 @@
 <section class="container pt-4">
     <h1 class="h2" style="color: #0a2e8f">Guatemala FEL Invoicing</h1>
-    <p class="lead">Issue Guatemalan electronic invoices (FEL) and credit notes in GTQ from Odoo.</p>
+    <p class="lead">Issue Guatemalan electronic invoices (FEL) and credit notes in GTQ from Odoo Invoicing.
+        Free add-ons extend the same app to POS, sales orders and eCommerce.</p>
 </section>
 
 <section class="container bg-light border-left p-3" style="border-left-color: #0a8cff">
@@ -8,6 +9,20 @@
     <p>The module is free (LGPL-3). Live invoicing requires a free or paid FELCORE plan at apifelcore.com.
         FELCORE certifies documents with SAT, Guatemala's tax authority.</p>
     <p class="mb-0">Use a free test token to simulate invoices.</p>
+</section>
+
+<section class="container py-4">
+    <h2 class="h4" style="color: #0a2e8f">Add-ons</h2>
+    <p>The main app needs only Odoo Invoicing. All three add-ons share its FELCORE connection.</p>
+    <ul>
+        <li><a href="https://apps.odoo.com/apps/modules/19.0/felcore_fel_pos">Guatemala FEL POS</a>
+            (<code>felcore_fel_pos</code>) issues invoices at the register. Requires Point of Sale.</li>
+        <li><a href="https://apps.odoo.com/apps/modules/19.0/felcore_fel_sale">Guatemala FEL Sales</a>
+            (<code>felcore_fel_sale</code>) creates invoices from sales orders. Requires Sales and Inventory.</li>
+        <li><a href="https://apps.odoo.com/apps/modules/19.0/felcore_fel_website">Guatemala FEL eCommerce</a>
+            (<code>felcore_fel_website</code>) collects invoice details at checkout. Requires Guatemala FEL Sales and eCommerce.</li>
+    </ul>
+    <p class="mb-0">Each add-on has its own listing in Odoo Apps and may need a separate download.</p>
 </section>
 
 <section class="container py-4">
@@ -54,7 +69,10 @@
 <section class="container py-4 border-top">
     <h2 class="h4" style="color: #0a2e8f">Setup</h2>
     <ol class="mb-0">
-        <li>Install Guatemala FEL Invoicing.</li>
+        <li>Place Guatemala FEL Invoicing (<code>felcore_fel</code>) and the add-ons you need in the server's addons path.
+            Update the apps list, then install Guatemala FEL Invoicing.
+            Each add-on installs automatically when you install its last required app.
+            If all required apps were already installed when you added the folder, install the add-on from Apps.</li>
         <li>Open <strong>FEL Guatemala &gt; Configuration &gt; Connect to FELCORE</strong>.</li>
         <li>Accept the data notice, then sign in or use a free test token.</li>
         <li>Choose the issuer and turn on <strong>FEL invoicing active</strong>.</li>

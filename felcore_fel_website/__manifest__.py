@@ -1,7 +1,7 @@
 {
     "name": "Guatemala FEL eCommerce",
     "version": "20.0.1.0.0",
-    "summary": "NIT/CUI at checkout, SAT name validation and final consumer limit",
+    "summary": "FEL Guatemala for eCommerce: NIT/CUI at checkout, SAT name validation and final consumer limit",
     "description": """
 Requires FELCORE, an external paid service that certifies the documents with SAT (Guatemala's tax authority).
 Invoice, customer and issuer data is sent to FELCORE only after a user accepts it when connecting the company.

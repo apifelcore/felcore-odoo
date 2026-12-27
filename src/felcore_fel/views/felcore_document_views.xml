@@ -34,6 +34,7 @@
                     <button name="action_verificar" type="object" string="Verify with SAT" invisible="estado not in ('uncertain', 'annulling')" x16="[('estado', 'not in', ('uncertain', 'annulling'))]"/>
                     <button name="action_resolver" type="object" string="Resolve" groups="account.group_account_manager" invisible="estado != 'uncertain'" x16="[('estado', '!=', 'uncertain')]"/>
                     <button name="action_pdf" type="object" string="PDF" invisible="not autorizacion" x16="[('autorizacion', '=', False)]"/>
+                    <button name="action_xml" type="object" string="XML" invisible="not autorizacion" x16="[('autorizacion', '=', False)]"/>
                     <button name="action_correo" type="object" string="Send by email" invisible="estado != 'issued'" x16="[('estado', '!=', 'issued')]"/>
                     <button name="action_factura" type="object" string="View invoice"/>
                     <field name="estado" widget="statusbar" statusbar_visible="manual,pending,issued"/>

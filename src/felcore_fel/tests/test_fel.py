@@ -209,7 +209,10 @@ class TestFel(FelComun):
 
     def test_establecimiento_por_diario(self):
         self.company.fel_establecimiento = 1
-        otro = self.diario.copy({"name": "Zona 10", "code": "VZ10", "fel_establecimiento": 7})
+        otro = self.env["account.journal"].create({
+            "name": "Zona 10", "code": "VZ10", "type": "sale", "company_id": self.company.id,
+            "default_account_id": self.ingreso.id, "fel_establecimiento": 7,
+        })
         for diario, numero in ((self.diario, 1), (otro, 7)):
             self._factura(journal_id=diario.id)
             self._cron()

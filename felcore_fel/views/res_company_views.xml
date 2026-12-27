@@ -7,7 +7,7 @@
             <form create="0" delete="0" string="FEL configuration">
                 <header>
                     <button name="action_fel_conectar" type="object" string="Connect to FELCORE" class="oe_highlight" attrs="{'invisible': [('fel_conexion', '!=', False)]}"/>
-                    <button name="action_fel_actualizar" type="object" string="Refresh data" attrs="{'invisible': [('fel_conexion', '!=', 'cuenta')]}"/>
+                    <button name="action_fel_actualizar" type="object" string="Refresh data" attrs="{'invisible': [('fel_conexion', '=', False)]}"/>
                     <button name="action_fel_planes" type="object" string="Change plan" attrs="{'invisible': [('fel_url_planes', '=', False)]}"/>
                     <button name="action_fel_desconectar" type="object" string="Disconnect" confirm="The company will stop issuing FEL invoices. Disconnect?" attrs="{'invisible': [('fel_conexion', '=', False)]}"/>
                 </header>

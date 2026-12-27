@@ -60,7 +60,7 @@ def llamar(base, metodo, ruta, token=None, datos=None, clave=None, binario=False
         return cuerpo
     error = cuerpo.get("error") if isinstance(cuerpo.get("error"), dict) else {}
     mensaje = error.get("message") or cuerpo.get("message") or _("FELCORE error (%s).") % res.status_code
-    detalle = cuerpo.get("errors") or error.get("errors")
+    detalle = error.get("details") or cuerpo.get("errors") or error.get("errors")
     if isinstance(detalle, dict) and detalle:
         primero = next(iter(detalle.values()))
         mensaje = "%s %s" % (mensaje, primero[0] if isinstance(primero, list) and primero else primero)
@@ -87,6 +87,17 @@ def identificacion(valor):
     return None
 
 
+def digito_valido(valor):
+    """Dígito verificador del NIT (módulo 11); un CUI solo se revisa por longitud."""
+    if re.fullmatch(r"\d{13}", valor):
+        return True
+    if not re.fullmatch(r"\d{1,11}[\dK]", valor):
+        return False
+    cuerpo = valor[:-1]
+    digito = -sum(int(d) * (len(cuerpo) + 1 - i) for i, d in enumerate(cuerpo)) % 11
+    return valor[-1] == ("K" if digito == 10 else str(digito))
+
+
 def telefono(valor):
     d = re.sub(r"\D", "", valor or "")
     if len(d) == 8:
@@ -103,6 +114,12 @@ def xml_certificado(valor):
         return texto.encode() if texto.lstrip("\ufeff").startswith("<") else base64.b64decode(texto)
     except (ValueError, IndexError):
         return b""
+
+
+def tipo_certificado(xml):
+    """FACT, FPEQ, FCAM… según el XML certificado."""
+    tipo = re.search(rb'DatosGenerales\b[^>]*\bTipo="(\w+)"', xml or b"")
+    return tipo.group(1).decode() if tipo else False
 
 
 def total_items(items):

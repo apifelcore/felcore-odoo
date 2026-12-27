@@ -1,6 +1,7 @@
 id,name,model_id,group_id/id,operation,domain
 doc_readonly,felcore.document lectura,felcore.document,account.group_account_readonly,r,
 doc_invoice,felcore.document facturación,felcore.document,account.group_account_invoice,ru,
+establecimiento,felcore.establecimiento,felcore.establecimiento,base.group_user,r,
 consulta_admin,felcore.consulta,felcore.consulta,base.group_system,r,
 conectar,felcore.conectar,felcore.conectar,base.group_system,crud,
 conectar_emisor,felcore.conectar.emisor,felcore.conectar.emisor,base.group_system,crud,
@@ -8,4 +9,5 @@ conectar_plan,felcore.conectar.plan,felcore.conectar.plan,base.group_system,crud
 receptor_wizard,felcore.receptor.wizard,felcore.receptor.wizard,account.group_account_invoice,crud,
 anular,felcore.anular,felcore.anular,account.group_account_invoice,crud,
 enlazar,felcore.enlazar,felcore.enlazar,account.group_account_manager,crud,
+rule_establecimiento_company,Establecimiento SAT: multicompañía,felcore.establecimiento,,crud,"[('company_id', 'in', company_ids)]"
 rule_document_company,Documento FEL: multicompañía,felcore.document,,crud,"[('company_id', 'in', company_ids)]"

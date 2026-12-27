@@ -6,7 +6,9 @@ from odoo import fields
 from odoo.exceptions import UserError
 from odoo.tests import HttpCase, tagged
 
+from ..models import res_company
 from ..models.felcore_api import FelcoreError
+from ..wizard import felcore_conectar
 from .common import FelComun
 
 
@@ -204,6 +206,106 @@ class TestFel(FelComun):
         self.company.fel_funciones = "facturas,automatica,correo,otros_documentos,establecimientos,reportes"
         self.assertFalse(self.company.fel_no_incluye)
         self.assertEqual(self.env.ref("felcore_fel.action_reporte_plan").run()["res_model"], "felcore.document")
+
+    def test_establecimiento_por_diario(self):
+        self.company.fel_establecimiento = 1
+        otro = self.env["account.journal"].create({
+            "name": "Zona 10", "code": "VZ10", "type": "sale", "company_id": self.company.id,
+            "default_account_id": self.ingreso.id, "fel_establecimiento": 7,
+        })
+        for diario, numero in ((self.diario, 1), (otro, 7)):
+            self._factura(journal_id=diario.id)
+            self._cron()
+            self.assertEqual(self._emisiones()[-1][2]["establecimiento"], numero)
+
+    def test_lista_de_establecimientos(self):
+        def actualizar(*numeros):
+            self.respuestas["/v1/odoo/cuenta"] = {"data": {
+                "cliente": {"nit": "1234567", "nombre": "Tienda"}, "regimen": 3,
+                "establecimientos": [{"numero": n, "name": "Zona %s" % n} for n in numeros],
+            }}
+            self.company.action_fel_actualizar()
+
+        # Sin lista, el número escrito a mano se conserva aunque el formulario envíe la lista vacía.
+        self.diario.write({"fel_establecimiento": 7, "fel_establecimiento_id": False})
+        self.assertEqual((self.diario.fel_con_lista, self.diario.fel_establecimiento), (False, 7))
+        # Ya conectada y todavía sin lista (al actualizar el módulo): el principal tampoco cambia solo.
+        self.company.fel_establecimiento = 9
+        actualizar(1, 7)
+        self.assertEqual((self.company.fel_establecimiento, self.company.fel_con_lista), (9, True))
+        self.company.fel_establecimiento = 1
+        siete = self.diario.fel_establecimiento_id
+        self.assertEqual((siete.name, self.company.fel_establecimiento_id.numero), ("7 - Zona 7", 1))
+        uno = self.company.fel_establecimiento_ids[0]
+        # Como al guardar el formulario: sin nada calculado de antemano.
+        self.env.invalidate_all()
+        self.company.write({"fel_establecimiento_id": siete.id})
+        self.env.invalidate_all()
+        self.diario.write({"fel_establecimiento_id": uno.id})
+        self.assertEqual((self.company.fel_establecimiento, self.diario.fel_establecimiento), (7, 1))
+        self.diario.fel_establecimiento_id = False
+        self.assertEqual(self.diario.fel_establecimiento, 0)
+        self._factura()
+        self._cron()
+        self.assertEqual(self._emisiones()[-1][2]["establecimiento"], 7)
+        # La SAT ya no lo tiene: no se emite desde otro sin avisar.
+        self.diario.fel_establecimiento_id = siete
+        actualizar(1, 3)
+        self.assertEqual(self.company.fel_establecimiento_ids.mapped("numero"), [1, 3])
+        self.assertIn("establishment 7", self._factura().fel_error)
+        self.diario.fel_establecimiento_id = False
+        self.assertEqual((self.company.fel_establecimiento, self.company.fel_establecimiento_id.id), (7, False))
+        self.assertIn("establishment 7", self._factura().fel_error)
+        self.assertEqual(len(self._emisiones()), 1)
+        self.company.fel_establecimiento_id = self.company.fel_establecimiento_ids[1]
+        self._factura()
+        self._cron()
+        self.assertEqual(self._emisiones()[-1][2]["establecimiento"], 3)
+        ids = self.company.fel_establecimiento_ids.ids
+        actualizar()
+        self.assertEqual(self.company.fel_establecimiento_ids.ids, ids, "una respuesta vacía no borra la lista")
+        actualizar(1, 3)
+        self.assertEqual(self.company.fel_establecimiento_ids.ids, ids, "los que siguen no se recrean")
+        self.env["felcore.document"].search([("company_id", "=", self.company.id)]).write({"estado": "issued"})
+        with patch.object(type(self.company), "_fel_llamar"):
+            self.company.action_fel_desconectar()
+        self.assertFalse(self.company.fel_con_lista)
+
+    def test_otra_compania_con_otro_nit(self):
+        otra = self.env["res.company"].create({"name": "Segunda tienda"})
+        self.env.user.write({"company_ids": [(4, otra.id)]})
+        accion = self.env.ref("felcore_fel.action_configuracion").with_context(allowed_company_ids=[otra.id, self.company.id]).run()
+        self.assertEqual(accion["res_id"], otra.id)
+        w = self.env["felcore.conectar"].create({"company_id": otra.id, "token_cuenta": "cuenta"})
+        w.emisor_id = self.env["felcore.conectar.emisor"].create({"wizard_id": w.id, "cliente": 9, "name": "Segunda"})
+        self.respuestas["/v1/odoo/cuenta"] = {"data": {
+            "cliente": {"nit": "7654321", "nombre": "Segunda"}, "regimen": 3, "establecimientos": [{"numero": 3}],
+        }}
+        with patch.object(felcore_conectar, "llamar", return_value={"data": {"access_token": "otro"}}) as api:
+            w.action_conectar()
+        self.assertEqual(api.call_args_list[0].kwargs["datos"], {"company_id": otra.id, "cliente_id": 9})
+        self.assertEqual((otra.fel_nit, otra.sudo().fel_token, otra.fel_establecimiento), ("7654321", "otro", 3))
+        self.assertEqual((self.company.fel_nit, self.company.sudo().fel_token), ("1234567", "secreto"))
+        for company, token in ((self.company, "secreto"), (otra, "otro")):
+            with patch.object(res_company, "llamar") as api:
+                company._fel_llamar("GET", "/v1/odoo/cuenta")
+            self.assertEqual(api.call_args.kwargs["token"], token)
+
+    def test_registro_con_permisos_automaticos_o_manuales(self):
+        for permisos, codigo in ((None, "123 456"), (None, False), ("manual", "123 456")):
+            w = self.env["felcore.conectar"].create(dict({
+                "company_id": self.company.id, "token_cuenta": "cuenta", "alta_nit": "765432-1",
+                "alta_password_fel": "firma", "alta_password_sat": "agencia", "alta_codigo_2fa": codigo,
+            }, **({"alta_permisos": permisos} if permisos else {})))
+            w.plan_id = self.env["felcore.conectar.plan"].create({"wizard_id": w.id, "plan": 1, "name": "FREE"})
+            respuestas = [{"data": {"id": 9}}, {"data": {"clientes": [{"id": 9, "nombre": "Nueva", "nit": "7654321"}], "total": 1}}]
+            with patch.object(felcore_conectar, "llamar", side_effect=respuestas) as api:
+                w.action_registrar()
+            datos = api.call_args_list[0].kwargs["datos"]
+            self.assertEqual((datos["modo"], datos["permisos"]), ("delegado", permisos or "automatico"))
+            self.assertEqual(("password_sat" in datos, "codigo_2fa" in datos), (not permisos, bool(not permisos and codigo)))
+            self.assertEqual(w.emisor_id.cliente, 9)
+            self.assertFalse(w.alta_password_fel or w.alta_password_sat or w.alta_codigo_2fa)
 
     def test_cambiaria(self):
         self.company.fel_cambiaria = True

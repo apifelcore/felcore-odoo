@@ -32,6 +32,13 @@ class ResCompany(models.Model):
     fel_no_incluye = fields.Char("Not included in your plan", compute="_compute_fel_no_incluye")
     fel_url_planes = fields.Char(readonly=True, copy=False)
     fel_establecimiento = fields.Integer("Main establishment", default=1)
+    # Lista de la SAT. Con token de API no hay lista y el número se escribe a mano.
+    fel_establecimiento_ids = fields.One2many("felcore.establecimiento", "company_id", readonly=True)
+    fel_con_lista = fields.Boolean(compute="_compute_fel_establecimiento_id", compute_sudo=True)
+    fel_establecimiento_id = fields.Many2one(
+        "felcore.establecimiento", "Main SAT establishment", domain="[('company_id', '=', id)]",
+        compute="_compute_fel_establecimiento_id", inverse="_inverse_fel_establecimiento_id", compute_sudo=True,
+    )
     fel_activo = fields.Boolean("FEL invoicing active", copy=False)
     fel_momento = fields.Selection(
         [("publicar", "When the invoice is confirmed"), ("pago", "When it is paid"), ("manual", "Manually only")],
@@ -78,6 +85,31 @@ class ResCompany(models.Model):
     def _fel_lista(self):
         self.ensure_one()
         return bool(self.fel_activo and self.fel_conexion and self.fel_nit)
+
+    # --- Establecimientos -----------------------------------------------
+    @api.depends("fel_establecimiento", "fel_establecimiento_ids.numero")
+    def _compute_fel_establecimiento_id(self):
+        for company in self:
+            lista = company.fel_establecimiento_ids
+            company.fel_con_lista = bool(lista)
+            company.fel_establecimiento_id = lista.filtered(lambda e: e.numero == company.fel_establecimiento)[:1]
+
+    def _inverse_fel_establecimiento_id(self):
+        for company in self.filtered("fel_establecimiento_id"):
+            company.fel_establecimiento = company.fel_establecimiento_id.numero
+
+    def _fel_guardar_establecimientos(self, nombres):
+        """Iguala la lista a la de la SAT ({número: nombre}) sin recrear los que siguen."""
+        self.ensure_one()
+        actuales = self.sudo().fel_establecimiento_ids
+        actuales.filtered(lambda e: e.numero not in nombres).unlink()
+        previos = {e.numero: e for e in actuales.exists()}
+        for numero, nombre in nombres.items():
+            etiqueta = "%s - %s" % (numero, nombre) if nombre else str(numero)
+            if numero not in previos:
+                actuales.create({"company_id": self.id, "numero": numero, "name": etiqueta})
+            elif previos[numero].name != etiqueta:
+                previos[numero].name = etiqueta
 
     # --- Plan -----------------------------------------------------------
     def _fel_nombres_funciones(self):
@@ -146,9 +178,12 @@ class ResCompany(models.Model):
             "fel_funciones": ",".join(["facturas"] + plan["funciones"]) if "funciones" in plan else False,
             "fel_url_planes": d.get("url_planes"),
         }
-        numeros = [int(e["numero"]) for e in establecimientos if str(e.get("numero") or "").isdigit()]
-        if numeros and self.fel_establecimiento not in numeros:
-            valores["fel_establecimiento"] = numeros[0]
+        nombres = {int(e["numero"]): e.get("name") for e in establecimientos if str(e.get("numero") or "").isdigit()}
+        # Solo al conectar: si el principal desaparece después, se avisa y no se emite desde otro.
+        if nombres and not self.fel_nit and self.fel_establecimiento not in nombres:
+            valores["fel_establecimiento"] = next(iter(nombres))
+        if nombres:  # una respuesta sin establecimientos no borra la lista
+            self._fel_guardar_establecimientos(nombres)
         self.write(valores)
 
     def action_fel_desconectar(self):
@@ -164,6 +199,7 @@ class ResCompany(models.Model):
             except FelcoreError as e:
                 if e.status != 401:  # 401: el token ya estaba revocado
                     raise UserError(e.mensaje) from e
+        self._fel_guardar_establecimientos({})
         self.sudo().write({
             "fel_token": False, "fel_conexion": False, "fel_nit": False, "fel_emisor": False,
             "fel_sandbox": False, "fel_activo": False, "fel_plan": False, "fel_funciones": False, "fel_url_planes": False,
@@ -213,6 +249,16 @@ class ResCompany(models.Model):
             # La tienda web captura este error, así que ahí la caché negativa sí se guarda.
             raise UserError(_("SAT did not find this NIT or CUI. Check the number."))
         return nombre
+
+
+class FelcoreEstablecimiento(models.Model):
+    _name = "felcore.establecimiento"
+    _description = "SAT establishment"
+    _order = "numero"
+
+    company_id = fields.Many2one("res.company", required=True, ondelete="cascade", index=True)
+    numero = fields.Integer(required=True)
+    name = fields.Char(required=True)
 
 
 class FelcoreConsulta(models.Model):

@@ -5,7 +5,7 @@ from datetime import timedelta
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 
-from .felcore_api import URL, FelcoreError, identificacion, llamar, normalizar
+from .felcore_api import URL, FelcoreError, digito_valido, identificacion, llamar, normalizar
 
 _logger = logging.getLogger(__name__)
 INCOTERMS = ["DAP", "DDP", "EXW", "FCA", "CPT", "CIP", "FAS", "FOB", "CFR", "CIF", "DAT", "ZZZ"]
@@ -158,6 +158,8 @@ class ResCompany(models.Model):
 
     def action_fel_actualizar(self):
         self.ensure_one()
+        if self.fel_conexion == "token":
+            return self._fel_actualizar_token()
         if self.fel_conexion != "cuenta":
             return
         try:
@@ -189,7 +191,7 @@ class ResCompany(models.Model):
     def action_fel_desconectar(self):
         self.ensure_one()
         abiertos = self.env["felcore.document"].sudo().search_count(
-            [("company_id", "=", self.id), ("estado", "in", ("processing", "uncertain", "annulling"))]
+            [("company_id", "=", self.id), ("estado", "in", ("pending", "processing", "uncertain", "annulling"))]
         )
         if abiertos:
             raise UserError(_("Some documents are in progress or unverified. Wait for them to finish before disconnecting."))
@@ -205,6 +207,16 @@ class ResCompany(models.Model):
             "fel_sandbox": False, "fel_activo": False, "fel_plan": False, "fel_funciones": False, "fel_url_planes": False,
         })
 
+    def _fel_actualizar_token(self):
+        """Por token solo se conocen los establecimientos, no el plan."""
+        try:
+            d = self._fel_llamar("POST", "/fel/establecimientos", {"nit": self.fel_nit}, espera=30)["data"]
+        except FelcoreError as e:
+            raise UserError(e.mensaje) from e
+        nombres = {int(e["numero"]): e.get("nombre") for e in d.get("establecimientos") or [] if str(e.get("numero") or "").isdigit()}
+        if nombres:  # una respuesta sin establecimientos no borra la lista
+            self._fel_guardar_establecimientos(nombres)
+
     # --- Receptor -------------------------------------------------------
     def _fel_nombre_receptor(self, valor):
         """Nombre registrado en la SAT. UserError si el número no es válido o no hay servicio."""
@@ -213,7 +225,7 @@ class ResCompany(models.Model):
         if receptor == "CF":
             return "CONSUMIDOR FINAL"
         ident = identificacion(receptor)
-        if not ident:
+        if not ident or not digito_valido(receptor):
             raise UserError(_("Enter a valid NIT or a 13-digit CUI."))
         if not self.fel_conexion:
             raise UserError(_("NIT validation is not available. Connect the company to FELCORE."))

@@ -37,8 +37,8 @@ class TestTienda(FelComun):
         self.assertTrue(self._guardar(order, factura=True, receptor="CF")["requiere_nit"])
         self.assertIn("error", self._guardar(order, factura=True, receptor="ABC"))
         self.respuestas = {"/receptores/nombre": {"data": {"nombre": "ANA"}}}
-        r = self._guardar(order, factura=True, receptor="765432-1")
-        self.assertEqual((r["nombre"], r["requiere_nit"], order.fel_receptor), ("ANA", False, "7654321"))
+        r = self._guardar(order, factura=True, receptor="1669394-9")
+        self.assertEqual((r["nombre"], r["requiere_nit"], order.fel_receptor), ("ANA", False, "16693949"))
         self._guardar(order, factura=False)
         self.assertTrue(order.fel_omitir)
         self.assertIn("empty", self._guardar(self.env["sale.order"], factura=True)["error"])

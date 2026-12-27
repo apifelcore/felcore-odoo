@@ -12,7 +12,7 @@ import pytz
 from odoo import _, api, fields, models, modules
 from odoo.exceptions import UserError
 
-from .felcore_api import FelcoreError, total_items, xml_certificado
+from .felcore_api import FelcoreError, tipo_certificado, total_items, xml_certificado
 
 _logger = logging.getLogger(__name__)
 
@@ -238,11 +238,13 @@ class FelcoreDocument(models.Model):
             )
 
     def _emitida(self, d):
+        # Por token la emisión ya trae el XML (con él, el tipo certificado); por cuenta se pide al descargarlo.
+        contenido = xml_certificado(d.get("xml"))
         if not self._pasar(
             ["processing", "uncertain"], "issued",
             autorizacion=str(d["numero_autorizacion"]).upper(), serie=str(d.get("serie") or ""),
             numero=str(d.get("numero") or d.get("numero_documento") or ""), fecha_emision=str(d.get("fecha_emision") or ""),
-            nombre_receptor=d.get("nombre_receptor") or False, tipo_dte=d.get("tipo_dte") or d.get("tipo_documento") or self.tipo,
+            nombre_receptor=d.get("nombre_receptor") or False, tipo_dte=d.get("tipo_dte") or d.get("tipo_documento") or tipo_certificado(contenido) or self.tipo,
             emitida_el=fields.Datetime.now(), error=False,
         ):
             return
@@ -250,8 +252,6 @@ class FelcoreDocument(models.Model):
         self.move_id.message_post(body=_("FEL document issued: %(doc)s, authorization %(aut)s.", doc=self.name, aut=self.autorizacion))
         # El DTE ya existe: un fallo del PDF o del correo no cambia el estado.
         try:
-            # Por token la emisión ya trae el XML; por cuenta se pide al descargarlo.
-            contenido = xml_certificado(d.get("xml"))
             if b"GTDocumento" in contenido:
                 self.xml = base64.b64encode(contenido).decode()
             with self.env.cr.savepoint():
@@ -293,12 +293,15 @@ class FelcoreDocument(models.Model):
     def _verificar_sat(self):
         """Conexión por token: FELCORE no guarda la operación, así que se busca el DTE en la SAT."""
         ahora = fields.Datetime.now()
+        # La factura puede tener otra fecha que la del envío: sin cubrirla, parecería que no existe y se duplicaría.
+        fecha = fields.Date.to_date(self._datos().get("fecha_emision"))
         if self.estado_desde > ahora - timedelta(minutes=15):
             return  # La SAT puede tardar en mostrar un DTE recién certificado.
-        fmt = lambda f: pytz.utc.localize(f).astimezone(GT).strftime("%d-%m-%Y")
+        dia = lambda f: pytz.utc.localize(f).astimezone(GT).date()
         r = self.company_id._fel_llamar("POST", "/fel/consultar-documentos", {
             "nit": self.company_id.fel_nit, "nit_receptor": self.receptor, "tipo_operacion": "EMITIDOS",
-            "fecha_inicio": fmt(self.create_date), "fecha_fin": fmt(ahora), "estado_dte": "VIGENTE", "exigir_completo": True,
+            "fecha_inicio": min(dia(self.create_date), fecha or dia(ahora)).strftime("%d-%m-%Y"),
+            "fecha_fin": max(dia(ahora), fecha or dia(ahora)).strftime("%d-%m-%Y"), "estado_dte": "VIGENTE", "exigir_completo": True,
         })
         if r.get("completo") is not True:
             self.error = _("SAT did not confirm the full list of invoices. It will be checked again.")

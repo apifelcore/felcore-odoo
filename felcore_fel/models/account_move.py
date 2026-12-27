@@ -418,6 +418,10 @@ class AccountMove(models.Model):
         self.ensure_one()
         return self.fel_document_id.action_pdf()
 
+    def action_fel_xml(self):
+        self.ensure_one()
+        return self.fel_document_id.action_xml()
+
     def action_fel_correo(self):
         self.ensure_one()
         return self.fel_document_id.action_correo()

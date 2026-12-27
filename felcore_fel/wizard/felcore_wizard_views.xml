@@ -48,6 +48,9 @@
                                 <li>Open Delegated permissions &gt; Assign permissions and add the FELCORE SOLUTIONS NIT as a collaborator. You can find it in the FELCORE dashboard when registering a client in manual mode.</li>
                                 <li>In the FEL application, assign the OPERADOR-FEL and CONSULTA-FEL roles. Set the start date to today and the end date to 20 years from today.</li>
                             </ol>
+                            <p class="mb-1 fw-bold">How to delegate permissions to FELCORE SOLUTIONS in SAT</p>
+                            <video src="https://apifelcore.com/videos/tutoriales/delegar-permisos-felcore-1080p.mp4" controls="controls" playsinline="playsinline" preload="none" aria-label="How to delegate permissions to FELCORE SOLUTIONS in SAT" class="d-block w-100" style="max-width: 640px; aspect-ratio: 16/9;"></video>
+                            <a href="https://apifelcore.com/videos/tutoriales/delegar-permisos-felcore-1080p.mp4" target="_blank" rel="noopener">Open the video in another tab</a>
                         </div>
                         <field name="alta_password_sat" password="True" attrs="{'invisible': [('alta_permisos', '!=', 'automatico')], 'required': [('paso', '=', 'alta'), ('alta_permisos', '=', 'automatico')]}"/>
                         <field name="alta_codigo_2fa" placeholder="000 000" attrs="{'invisible': [('alta_permisos', '!=', 'automatico')]}"/>

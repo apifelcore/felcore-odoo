@@ -29,6 +29,7 @@
                     <button name="action_verificar" type="object" string="Verify with SAT" attrs="{'invisible': [('estado', 'not in', ('uncertain', 'annulling'))]}"/>
                     <button name="action_resolver" type="object" string="Resolve" groups="account.group_account_manager" attrs="{'invisible': [('estado', '!=', 'uncertain')]}"/>
                     <button name="action_pdf" type="object" string="PDF" attrs="{'invisible': [('autorizacion', '=', False)]}"/>
+                    <button name="action_xml" type="object" string="XML" attrs="{'invisible': [('autorizacion', '=', False)]}"/>
                     <button name="action_correo" type="object" string="Send by email" attrs="{'invisible': [('estado', '!=', 'issued')]}"/>
                     <button name="action_factura" type="object" string="View invoice"/>
                     <field name="estado" widget="statusbar" statusbar_visible="manual,pending,issued"/>

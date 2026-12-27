@@ -1,3 +1,4 @@
+import base64
 import json
 from datetime import timedelta
 from unittest.mock import patch
@@ -306,6 +307,31 @@ class TestFel(FelComun):
             self.assertEqual(("password_sat" in datos, "codigo_2fa" in datos), (not permisos, bool(not permisos and codigo)))
             self.assertEqual(w.emisor_id.cliente, 9)
             self.assertFalse(w.alta_password_fel or w.alta_password_sat or w.alta_codigo_2fa)
+
+    def test_xml_por_cuenta_y_por_token(self):
+        xml = b"<dte:GTDocumento>\xc3\xb1</dte:GTDocumento>"
+        for conexion, ruta, respuesta in (
+            ("cuenta", "/xml", xml),
+            ("token", "/descargar-xml", {"data": {"xml": xml.decode()}}),
+            ("token", "/descargar-xml", {"data": {"xml": base64.b64encode(xml).decode()}}),
+        ):
+            self.company.sudo().fel_conexion = "cuenta"
+            move = self._factura()
+            self._cron()
+            self.company.sudo().fel_conexion = conexion
+            self.respuestas = {ruta: respuesta}
+            antes = len(self.llamadas)
+            self.assertIn("/xml/", move.action_fel_xml()["url"])
+            move.action_fel_xml()
+            self.assertEqual(len(self.llamadas), antes + 1)
+            guardado = self.env["ir.attachment"].sudo().search([
+                ("res_model", "=", "felcore.document"), ("res_field", "=", "xml"), ("res_id", "=", move.fel_document_id.id),
+            ])
+            self.assertEqual(guardado.raw if isinstance(guardado.raw, bytes) else guardado.raw.content, xml)
+            self.respuestas = {}
+        move = self._factura()
+        with self.assertRaises(UserError):
+            move.fel_document_id.action_xml()
 
     def test_cambiaria(self):
         self.company.fel_cambiaria = True

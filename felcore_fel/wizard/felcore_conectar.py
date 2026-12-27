@@ -112,13 +112,23 @@ class FelcoreConectar(models.TransientModel):
         if not self.token or nit == "CF":
             raise UserError(_("Enter the token and the issuer NIT."))
         # Consulta de prueba: confirma el token y el NIT sin emitir nada.
-        self._llamar("POST", "/fel/nombre-receptor", {"nit": nit, "nit_receptor": nit if not self.token_prueba else "CF"}, token=self.token.strip(), espera=60)
+        r = self._llamar("POST", "/fel/nombre-receptor", {"nit": nit, "nit_receptor": nit if not self.token_prueba else "CF"}, token=self.token.strip(), espera=60)
+        # El modo de prueba lo decide el token: FELCORE marca toda respuesta simulada.
+        if (r.get("sandbox") is True) != self.token_prueba:
+            raise UserError(
+                _("This token issues real invoices at SAT. Uncheck the test token option.") if self.token_prueba
+                else _("This is a test token: invoices are simulated. Check the test token option.")
+            )
         self.company_id.sudo().write({
             "fel_conexion": "token", "fel_token": self.token.strip(), "fel_nit": nit,
             "fel_emisor": self.company_id.name, "fel_establecimiento": self.token_establecimiento or 1,
             "fel_sandbox": self.token_prueba, "fel_establecimientos": False, "fel_disponibles": 0,
         })
         self.token = False
+        try:
+            self.company_id._fel_actualizar_token()
+        except UserError:
+            pass  # La conexión ya es válida: sin la lista, el número se escribe a mano.
         return {"type": "ir.actions.act_window_close"}
 
     # --- Alta -----------------------------------------------------------

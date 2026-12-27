@@ -7,7 +7,7 @@ from odoo import fields
 from odoo.exceptions import UserError
 from odoo.tests import HttpCase, tagged
 
-from ..models import res_company
+from ..models import felcore_api, res_company
 from ..models.felcore_api import FelcoreError
 from ..wizard import felcore_conectar
 from .common import FelComun
@@ -378,6 +378,60 @@ class TestFel(FelComun):
         self._cron()
         self.assertEqual(move.fel_estado, "pending")
 
+    def test_verifica_desde_la_fecha_de_la_factura(self):
+        self.company.sudo().fel_conexion = "token"
+        fecha = fields.Date.today() - timedelta(days=3)
+        doc = self._factura(invoice_date=fecha).fel_document_id
+        self.respuestas = {"/fel/emitir-factura": [FelcoreError("tiempo", 504, True)]}
+        self._cron()
+        doc.estado_desde = fields.Datetime.now() - timedelta(minutes=16)
+        self.respuestas = {"/fel/consultar-documentos": {"data": [], "completo": False}}
+        self._cron()
+        self.assertEqual(self.llamadas[-1][2]["fecha_inicio"], fecha.strftime("%d-%m-%Y"))
+
+    def test_no_se_desconecta_con_facturas_en_cola(self):
+        move = self._factura()
+        self.assertEqual(move.fel_estado, "pending")
+        with self.assertRaises(UserError):
+            self.company.action_fel_desconectar()
+        self.assertTrue(self.company.fel_conexion)
+
+    def test_tipo_certificado_por_token(self):
+        self.company.sudo().fel_conexion = "token"
+        xml = b'<dte:GTDocumento><dte:DatosGenerales CodigoMoneda="GTQ" Tipo="FPEQ"/></dte:GTDocumento>'
+        emitida = {k: v for k, v in self._ok()["data"]["documento"].items() if k != "tipo_dte"}
+        self.respuestas = {
+            "/emitir-factura": {"data": dict(emitida, xml=base64.b64encode(xml).decode())}, "/descargar-pdf": FelcoreError("Sin PDF", 503),
+        }
+        move = self._factura()
+        self._cron()
+        self.assertEqual(move.fel_document_id.tipo_dte, "FPEQ")
+
+    def test_el_token_decide_el_modo_de_prueba(self):
+        otra = self.env["res.company"].create({"name": "Tercera tienda"})
+        self.respuestas = {"/fel/establecimientos": {"data": {"establecimientos": [{"numero": 1, "nombre": "Central"}]}}}
+        for marcada, simulada in ((True, False), (False, True), (True, True)):
+            w = self.env["felcore.conectar"].create({
+                "company_id": otra.id, "metodo": "token", "acepta": True, "token": "t", "token_nit": "16693949", "token_prueba": marcada,
+            })
+            r = {"data": {"nombre": "X"}, "sandbox": True} if simulada else {"data": {"nombre": "X"}}
+            with patch.object(felcore_conectar, "llamar", return_value=r):
+                if marcada != simulada:
+                    with self.assertRaises(UserError):
+                        w.action_continuar()
+                    self.assertFalse(otra.fel_conexion)
+                else:
+                    w.action_continuar()
+        self.assertEqual((otra.fel_conexion, otra.fel_sandbox, otra.fel_establecimiento_id.name), ("token", True, "1 - Central"))
+
+    def test_muestra_el_detalle_de_la_validacion(self):
+        with patch.object(felcore_api.requests, "request") as api:
+            api.return_value.ok, api.return_value.status_code, api.return_value.content = False, 422, b"x"
+            api.return_value.json.return_value = {"error": {"message": "Datos no válidos.", "details": {"items": ["Falta el precio."]}}}
+            with self.assertRaises(FelcoreError) as e:
+                felcore_api.llamar("https://example.com", "POST", "/x")
+        self.assertEqual(e.exception.mensaje, "Datos no válidos. Falta el precio.")
+
     def test_exportacion(self):
         self.company.sudo().write({"fel_conexion": "token", "fel_exportacion": True, "fel_lugar_expedicion": "Guatemala"})
         self.final.write({"country_id": self.env.ref("base.sv").id, "street": "Calle 1", "fel_identificacion": "A1234567"})
@@ -386,11 +440,13 @@ class TestFel(FelComun):
 
     def test_nombre_receptor_en_cache(self):
         self.respuestas = {"/receptores/nombre": [{"data": {"nombre": "ANA"}}]}
-        self.assertEqual(self.company._fel_nombre_receptor("7654321-k"), "ANA")
-        self.assertEqual(self.company._fel_nombre_receptor("7654321K"), "ANA")
+        self.assertEqual(self.company._fel_nombre_receptor("7654334-k"), "ANA")
+        self.assertEqual(self.company._fel_nombre_receptor("7654334K"), "ANA")
         self.assertEqual(len(self.llamadas), 1)
-        with self.assertRaises(UserError):
-            self.company._fel_nombre_receptor("ABC")
+        for numero in ("ABC", "16693948"):  # el segundo tiene mal el dígito verificador
+            with self.assertRaises(UserError):
+                self.company._fel_nombre_receptor(numero)
+        self.assertEqual(len(self.llamadas), 1)
 
     def test_token_solo_para_administradores(self):
         usuario = self.env["res.users"].create({

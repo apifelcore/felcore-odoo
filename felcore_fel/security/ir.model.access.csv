@@ -1,6 +1,7 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 doc_readonly,felcore.document lectura,model_felcore_document,account.group_account_readonly,1,0,0,0
 doc_invoice,felcore.document facturación,model_felcore_document,account.group_account_invoice,1,1,0,0
+establecimiento,felcore.establecimiento,model_felcore_establecimiento,base.group_user,1,0,0,0
 consulta_admin,felcore.consulta,model_felcore_consulta,base.group_system,1,0,0,0
 conectar,felcore.conectar,model_felcore_conectar,base.group_system,1,1,1,1
 conectar_emisor,felcore.conectar.emisor,model_felcore_conectar_emisor,base.group_system,1,1,1,1

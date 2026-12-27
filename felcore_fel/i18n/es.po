@@ -543,6 +543,12 @@ msgstr "FELCORE no devolvió el PDF."
 
 #. module: felcore_fel
 #. odoo-python
+#: code:addons/felcore_fel/models/felcore_document.py:0
+msgid "FELCORE did not return the XML."
+msgstr "FELCORE no devolvió el XML."
+
+#. module: felcore_fel
+#. odoo-python
 #: code:addons/felcore_fel/models/felcore_api.py:0
 msgid "FELCORE error (%s)."
 msgstr "Error de FELCORE (%s)."
@@ -573,6 +579,11 @@ msgstr "Factura cambiaria"
 #: code:addons/felcore_fel/models/felcore_document.py:0
 msgid "Factura cambiaria accepted by %s."
 msgstr "Factura cambiaria aceptada por %s."
+
+#. module: felcore_fel
+#: model_terms:ir.ui.view,arch_db:felcore_fel.view_conectar
+msgid "How to delegate permissions to FELCORE SOLUTIONS in SAT"
+msgstr "Cómo delegar permisos a FELCORE SOLUTIONS en SAT"
 
 #. module: felcore_fel
 #: model:ir.model.fields,field_description:felcore_fel.field_felcore_conectar__acepta
@@ -805,6 +816,11 @@ msgstr "Solo si la cuenta SAT tiene doble factor (2FA). Escríbalo justo antes d
 #: model_terms:ir.ui.view,arch_db:felcore_fel.view_conectar
 msgid "Open Delegated permissions &gt; Assign permissions and add the FELCORE SOLUTIONS NIT as a collaborator. You can find it in the FELCORE dashboard when registering a client in manual mode."
 msgstr "Abra Permisos delegados &gt; Asignar permisos y agregue como colaborador el NIT de FELCORE SOLUTIONS. Este aparece en el panel de FELCORE al registrar un cliente en modo manual."
+
+#. module: felcore_fel
+#: model_terms:ir.ui.view,arch_db:felcore_fel.view_conectar
+msgid "Open the video in another tab"
+msgstr "Abrir el video en otra pestaña"
 
 #. module: felcore_fel
 #: model:ir.model.fields.selection,name:felcore_fel.selection__res_company__fel_regimen__otro

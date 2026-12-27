@@ -333,6 +333,18 @@ class TestFel(FelComun):
         with self.assertRaises(UserError):
             move.fel_document_id.action_xml()
 
+    def test_xml_de_la_emision_por_token(self):
+        xml = b"<dte:GTDocumento>\xc3\xb1</dte:GTDocumento>"
+        self.company.sudo().fel_conexion = "token"
+        emitida = dict(self._ok()["data"]["documento"], xml=xml.decode())
+        self.respuestas = {"/emitir-factura": {"data": emitida}, "/descargar-pdf": FelcoreError("Sin PDF", 503)}
+        move = self._factura()
+        self._cron()
+        self.assertEqual(move.fel_document_id.estado, "issued")
+        self.assertTrue(move.fel_document_id.xml)
+        move.action_fel_xml()
+        self.assertFalse([x for x in self.llamadas if "/descargar-xml" in x[1]])
+
     def test_cambiaria(self):
         self.company.fel_cambiaria = True
         plazo = self.env.ref("account.account_payment_term_30days")

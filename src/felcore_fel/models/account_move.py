@@ -166,8 +166,12 @@ class AccountMove(models.Model):
         company = self.company_id
         items = self._fel_items()
         partner = self.partner_id
+        establecimiento = (company._fel_permite("establecimientos") and self.journal_id.fel_establecimiento) or company.fel_establecimiento
+        lista = company.sudo().fel_establecimiento_ids
+        if lista and establecimiento not in lista.mapped("numero"):
+            raise UserError(_("SAT establishment %(numero)s does not belong to this issuer. Choose another one in the journal %(diario)s or in the FEL configuration.", numero=establecimiento, diario=self.journal_id.name))
         datos = {
-            "establecimiento": (company._fel_permite("establecimientos") and self.journal_id.fel_establecimiento) or company.fel_establecimiento,
+            "establecimiento": establecimiento,
             "direccion_receptor": (", ".join(x for x in (partner.street, partner.city) if x) or "Ciudad")[:255],
             "items": items,
         }

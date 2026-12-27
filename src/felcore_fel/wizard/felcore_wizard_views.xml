@@ -29,14 +29,36 @@
                         <field name="alta_nit"/>
                         <field name="alta_correo"/>
                         <field name="alta_telefono"/>
+                    </group>
+                    <group>
                         <field name="alta_establecimiento" placeholder="Empty: the first one at SAT"/>
                         <field name="plan_id" options="{'no_create': True, 'no_open': True}"/>
                     </group>
-                    <group>
+                    <group colspan="2">
                         <field name="alta_password_fel" password="True"/>
-                        <field name="alta_permisos" widget="radio"/>
-                        <field name="alta_password_sat" password="True" invisible="alta_permisos != 'automatico'" x16="[('alta_permisos', '!=', 'automatico')]"/>
-                        <field name="alta_codigo_2fa" invisible="alta_permisos != 'automatico'" x16="[('alta_permisos', '!=', 'automatico')]"/>
+                        <field name="alta_permisos" widget="radio" options="{'horizontal': True}"/>
+                        <p colspan="2" invisible="alta_permisos != 'automatico'" x16="[('alta_permisos', '!=', 'automatico')]">
+                            FELCORE SOLUTIONS grants permissions in SAT using the Agencia Virtual password and, if the account has 2FA, the code from your Authenticator app. FELCORE does not store the Agencia Virtual password or the code.
+                        </p>
+                        <div colspan="2" invisible="alta_permisos != 'manual'" x16="[('alta_permisos', '!=', 'manual')]">
+                            <p>The issuer grants permissions in Agencia Virtual. Only the FEL signature password is requested, not the Agencia Virtual password.</p>
+                            <p class="mb-1 fw-bold">Before registering the issuer</p>
+                            <ol class="ps-3">
+                                <li>Sign in to SAT's Agencia Virtual with the issuer's NIT.</li>
+                                <li>Open Delegated permissions &gt; Assign permissions and add the FELCORE SOLUTIONS NIT as a collaborator. You can find it in the FELCORE dashboard when registering a client in manual mode.</li>
+                                <li>In the FEL application, assign the OPERADOR-FEL and CONSULTA-FEL roles. Set the start date to today and the end date to 20 years from today.</li>
+                            </ol>
+                        </div>
+                        <!-- [[==16]] -->
+                        <field name="alta_password_sat" password="True" attrs="{'invisible': [('alta_permisos', '!=', 'automatico')], 'required': [('paso', '=', 'alta'), ('alta_permisos', '=', 'automatico')]}"/>
+                        <!-- [[end]] -->
+                        <!-- [[>=17]] -->
+                        <field name="alta_password_sat" password="True" invisible="alta_permisos != 'automatico'" required="paso == 'alta' and alta_permisos == 'automatico'"/>
+                        <!-- [[end]] -->
+                        <field name="alta_codigo_2fa" placeholder="000 000" invisible="alta_permisos != 'automatico'" x16="[('alta_permisos', '!=', 'automatico')]"/>
+                        <p colspan="2" class="text-muted" invisible="alta_permisos != 'automatico'" x16="[('alta_permisos', '!=', 'automatico')]">
+                            Only if the SAT account uses two-factor authentication (2FA). Enter the code just before registering.
+                        </p>
                     </group>
                 </group>
                 <p class="text-muted" invisible="paso != 'alta'" x16="[('paso', '!=', 'alta')]">

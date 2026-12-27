@@ -36,11 +36,11 @@ class FelcoreConectar(models.TransientModel):
     alta_establecimiento = fields.Char("SAT establishment")
     alta_password_fel = fields.Char("FEL signature password")
     alta_permisos = fields.Selection(
-        [("manual", "I already granted the permissions in Agencia Virtual"), ("automatico", "Let FELCORE grant them for me")],
-        default="manual", string="SAT permissions",
+        [("automatico", "Automatic"), ("manual", "Manual")],
+        default="automatico", string="SAT permissions",
     )
     alta_password_sat = fields.Char("Agencia Virtual password")
-    alta_codigo_2fa = fields.Char("2FA code")
+    alta_codigo_2fa = fields.Char("Authenticator code (optional)")
 
     def _llamar(self, metodo, ruta, datos=None, token=None, **kw):
         try:

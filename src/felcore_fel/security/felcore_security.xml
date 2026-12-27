@@ -5,5 +5,10 @@
         <field name="model_id" ref="model_felcore_document"/>
         <field name="domain_force">[('company_id', 'in', company_ids)]</field>
     </record>
+    <record id="rule_establecimiento_company" model="ir.rule">
+        <field name="name">SAT establishment: multi-company</field>
+        <field name="model_id" ref="model_felcore_establecimiento"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
 </odoo>
 <!-- [[end]] -->

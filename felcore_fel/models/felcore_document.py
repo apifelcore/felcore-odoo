@@ -12,7 +12,7 @@ import pytz
 from odoo import _, api, fields, models, modules
 from odoo.exceptions import UserError
 
-from .felcore_api import FelcoreError, total_items
+from .felcore_api import FelcoreError, total_items, xml_certificado
 
 _logger = logging.getLogger(__name__)
 
@@ -69,6 +69,7 @@ class FelcoreDocument(models.Model):
     sandbox = fields.Boolean("Test", readonly=True)
     enviada_el = fields.Datetime("Email sent", readonly=True)
     pdf = fields.Binary("PDF", attachment=True, readonly=True)
+    xml = fields.Binary("XML", attachment=True, readonly=True)
     motivo_anulacion = fields.Char("Cancellation reason", readonly=True)
     clave_anulacion = fields.Char(readonly=True)
     anulacion_enviada = fields.Boolean(readonly=True)
@@ -414,6 +415,36 @@ class FelcoreDocument(models.Model):
         return {
             "type": "ir.actions.act_url", "target": "new",
             "url": "/web/content/felcore.document/%s/pdf/%s.pdf?download=true" % (self.id, self.autorizacion),
+        }
+
+    def _guardar_xml(self):
+        """XML certificado. No cambia: se guarda para no gastar otra solicitud."""
+        self.ensure_one()
+        if self.xml:
+            return
+        company = self.company_id
+        if company.fel_conexion == "cuenta":
+            contenido = company._fel_llamar("GET", "/v1/odoo/documentos/%s/xml" % self.autorizacion, binario=True, espera=60)
+        else:
+            r = company._fel_llamar("POST", "/fel/descargar-xml", {
+                "nit": company.fel_nit, "nit_receptor": self.receptor, "numero_autorizacion": self.autorizacion,
+            }, espera=60)
+            contenido = xml_certificado((r.get("data") or {}).get("xml"))
+        if b"GTDocumento" not in contenido:
+            raise FelcoreError(_("FELCORE did not return the XML."))
+        self.xml = base64.b64encode(contenido).decode()
+
+    def action_xml(self):
+        self.ensure_one()
+        if not self.autorizacion:
+            raise UserError(_("The document has not been issued yet."))
+        try:
+            self._guardar_xml()
+        except FelcoreError as e:
+            raise UserError(e.mensaje) from e
+        return {
+            "type": "ir.actions.act_url", "target": "new",
+            "url": "/web/content/felcore.document/%s/xml/%s.xml?download=true" % (self.id, self.autorizacion),
         }
 
     def _enviar_correo(self):

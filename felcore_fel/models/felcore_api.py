@@ -1,4 +1,6 @@
 """Cliente HTTP de FELCORE y reglas fiscales sin dependencias de modelos."""
+import base64
+import json
 import logging
 import re
 
@@ -90,6 +92,17 @@ def telefono(valor):
     if len(d) == 8:
         return "502" + d
     return d if 10 <= len(d) <= 15 else None
+
+
+def xml_certificado(valor):
+    """Bytes del XML. Por token llega como texto, en base64 o como una lista JSON con un elemento."""
+    texto = str(valor or "").strip()
+    try:
+        if texto.startswith("["):
+            texto = str(json.loads(texto)[0]).strip()
+        return texto.encode() if texto.lstrip("\ufeff").startswith("<") else base64.b64decode(texto)
+    except (ValueError, IndexError):
+        return b""
 
 
 def total_items(items):

@@ -1,6 +1,6 @@
 {
     "name": "Guatemala FEL eCommerce",
-    "version": "@ODOO@.1.0.0",
+    "version": "@ODOO@.1.0.1",
     "summary": "FEL Guatemala for eCommerce: NIT/CUI at checkout, SAT name validation and final consumer limit",
     "description": """
 Requires FELCORE, an external paid service that certifies the documents with SAT (Guatemala's tax authority).

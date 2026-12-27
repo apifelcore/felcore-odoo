@@ -250,6 +250,10 @@ class FelcoreDocument(models.Model):
         self.move_id.message_post(body=_("FEL document issued: %(doc)s, authorization %(aut)s.", doc=self.name, aut=self.autorizacion))
         # El DTE ya existe: un fallo del PDF o del correo no cambia el estado.
         try:
+            # Por token la emisión ya trae el XML; por cuenta se pide al descargarlo.
+            contenido = xml_certificado(d.get("xml"))
+            if b"GTDocumento" in contenido:
+                self.xml = base64.b64encode(contenido).decode()
             with self.env.cr.savepoint():
                 self._guardar_pdf()
                 if self.company_id.fel_correo and self.partner_id.email and self.company_id._fel_permite("correo"):

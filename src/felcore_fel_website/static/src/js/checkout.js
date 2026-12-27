@@ -27,8 +27,8 @@ function iniciarCheckout() {
     async function guardar() {
         const params = { factura: factura.checked, receptor: receptor.value.trim() };
         if (guardando) {
-            // La casilla puede cambiar mientras se valida el campo al perder el foco.
-            pendiente = params.factura !== guardando.factura || params.receptor !== guardando.receptor;
+            pendiente = params.factura !== guardando.factura || params.receptor !== guardando.receptor
+                ? params : false;
             return;
         }
         guardando = params;
@@ -58,8 +58,14 @@ function iniciarCheckout() {
         }
         guardando = null;
         if (pendiente) {
+            // Una validación pendiente no autoriza consultar otro número.
+            const valor = receptor.value.trim();
+            const repetir = !factura.checked || !valor ||
+                (pendiente.factura && pendiente.receptor === valor);
             pendiente = false;
-            return guardar();
+            if (repetir) {
+                return guardar();
+            }
         }
         validar.disabled = false;
         if (error) {
@@ -77,14 +83,22 @@ function iniciarCheckout() {
 
     factura.addEventListener("change", () => {
         datos.hidden = !factura.checked;
-        guardar();
+        if (!factura.checked || !receptor.value.trim()) {
+            guardar();
+        } else {
+            pendiente = false;
+            if (!guardando && hayCambios()) {
+                estado.classList.remove("text-danger");
+                estado.textContent = _t("Validate your NIT or CUI before paying.");
+            }
+        }
     });
     validar.addEventListener("click", guardar);
     receptor.addEventListener("input", () => {
         estado.textContent = "";
     });
     receptor.addEventListener("blur", () => {
-        if (hayCambios() || guardando || error) {
+        if (!receptor.value.trim() && (hayCambios() || guardando || error)) {
             guardar();
         }
     });
@@ -99,7 +113,8 @@ function iniciarCheckout() {
             && (guardando || error || hayCambios() || requiereNit)) {
             evento.preventDefault();
             evento.stopImmediatePropagation();
-            if (!guardando && !error) {
+            if (!guardando && (!error || !estado.textContent)) {
+                estado.classList.remove("text-danger");
                 estado.textContent = _t("Validate your NIT or CUI before paying.");
                 receptor.focus();
             }

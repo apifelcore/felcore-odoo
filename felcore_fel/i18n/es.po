@@ -1348,3 +1348,15 @@ msgstr "resumen mensual"
 #: code:addons/felcore_fel/models/res_company.py:0
 msgid "multiple establishments"
 msgstr "varios establecimientos"
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/wizard/felcore_conectar.py:0
+msgid "This token issues real invoices at SAT. Uncheck the test token option."
+msgstr "Este token emite facturas reales en la SAT. Desmarque la opción de token de pruebas."
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/wizard/felcore_conectar.py:0
+msgid "This is a test token: invoices are simulated. Check the test token option."
+msgstr "Es un token de pruebas: las facturas son simuladas. Marque la opción de token de pruebas."

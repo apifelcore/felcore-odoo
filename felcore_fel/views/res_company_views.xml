@@ -23,8 +23,11 @@
                             <field name="fel_plan" attrs="{'invisible': [('fel_plan', '=', False)]}"/>
                             <field name="fel_disponibles" attrs="{'invisible': [('fel_conexion', '!=', 'cuenta')]}"/>
                             <field name="fel_no_incluye" attrs="{'invisible': [('fel_no_incluye', '=', False)]}"/>
-                            <field name="fel_establecimientos"/>
-                            <field name="fel_establecimiento"/>
+                            <field name="fel_con_lista" invisible="1"/>
+                            <field name="fel_establecimientos" attrs="{'invisible': [('fel_con_lista', '=', True)]}"/>
+                            <field name="fel_establecimiento" attrs="{'invisible': [('fel_con_lista', '=', True)]}"/>
+                            <field name="fel_establecimiento_id" options="{'no_create': True, 'no_open': True}" attrs="{'invisible': [('fel_con_lista', '=', False)]}"/>
+                            <div colspan="2" class="text-warning" role="status" attrs="{'invisible': ['|', ('fel_con_lista', '=', False), ('fel_establecimiento_id', '!=', False)]}">The saved establishment is no longer registered with SAT. Choose another one.</div>
                             <field name="fel_sandbox" invisible="1"/>
                             <field name="fel_url_planes" invisible="1"/>
                         </group>

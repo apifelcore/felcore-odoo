@@ -65,7 +65,11 @@
         <field name="arch" type="xml">
             <xpath expr="//field[@name='type']" position="after">
                 <field name="fel_excluir" invisible="type != 'sale'"/>
-                <field name="fel_establecimiento" invisible="type != 'sale' or fel_excluir"/>
+                <field name="company_id" invisible="1"/>
+                <field name="fel_con_lista" invisible="1"/>
+                <field name="fel_establecimiento" invisible="type != 'sale' or fel_excluir or fel_con_lista"/>
+                <field name="fel_establecimiento_id" options="{'no_create': True, 'no_open': True}" placeholder="Empty: the company's main one" invisible="type != 'sale' or fel_excluir or not fel_con_lista"/>
+                <div colspan="2" class="text-warning" role="status" invisible="type != 'sale' or fel_excluir or not fel_con_lista or fel_establecimiento == 0 or fel_establecimiento_id">The saved establishment is no longer registered with SAT. Choose another one.</div>
             </xpath>
         </field>
     </record>

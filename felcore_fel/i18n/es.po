@@ -33,9 +33,9 @@ msgid "%s has a FEL document issued or in progress. Cancel it at SAT before chan
 msgstr "%s tiene un documento FEL vigente o en proceso. Anúlelo en la SAT antes de modificar la factura."
 
 #. module: felcore_fel
-#: model:ir.model.fields,field_description:felcore_fel.field_felcore_conectar__alta_codigo_2fa
-msgid "2FA code"
-msgstr "Código 2FA"
+#: model_terms:ir.ui.view,arch_db:felcore_fel.view_conectar
+msgid "000 000"
+msgstr "000 000"
 
 #. module: felcore_fel
 #: model_terms:ir.ui.view,arch_db:felcore_fel.view_move_form
@@ -106,9 +106,24 @@ msgid "Applies when the payment terms have a future due date."
 msgstr "Aplica cuando los términos de pago tienen un vencimiento futuro."
 
 #. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_felcore_conectar__alta_codigo_2fa
+msgid "Authenticator code (optional)"
+msgstr "Código Authenticator (opcional)"
+
+#. module: felcore_fel
 #: model:ir.model.fields,field_description:felcore_fel.field_felcore_document__autorizacion model:ir.model.fields,field_description:felcore_fel.field_felcore_enlazar__autorizacion
 msgid "Authorization"
 msgstr "Autorización"
+
+#. module: felcore_fel
+#: model:ir.model.fields.selection,name:felcore_fel.selection__felcore_conectar__alta_permisos__automatico
+msgid "Automatic"
+msgstr "Automática"
+
+#. module: felcore_fel
+#: model_terms:ir.ui.view,arch_db:felcore_fel.view_conectar
+msgid "Before registering the issuer"
+msgstr "Antes de registrar al emisor"
 
 #. module: felcore_fel
 #: model:ir.model.fields,help:felcore_fel.field_account_bank_statement_line__fel_receptor model:ir.model.fields,help:felcore_fel.field_account_move__fel_receptor model:ir.model.fields,help:felcore_fel.field_account_payment__fel_receptor
@@ -185,7 +200,7 @@ msgid "Choose the issuer."
 msgstr "Elija el emisor."
 
 #. module: felcore_fel
-#: model:ir.model,name:felcore_fel.model_res_company model:ir.model.fields,field_description:felcore_fel.field_felcore_conectar__company_id model:ir.model.fields,field_description:felcore_fel.field_felcore_consulta__company_id model:ir.model.fields,field_description:felcore_fel.field_felcore_document__company_id
+#: model:ir.model,name:felcore_fel.model_res_company model:ir.model.fields,field_description:felcore_fel.field_felcore_conectar__company_id model:ir.model.fields,field_description:felcore_fel.field_felcore_consulta__company_id model:ir.model.fields,field_description:felcore_fel.field_felcore_document__company_id model:ir.model.fields,field_description:felcore_fel.field_felcore_establecimiento__company_id
 msgid "Company"
 msgstr "Compañía"
 
@@ -301,6 +316,11 @@ msgstr "Correo enviado"
 #: model:ir.model.fields,field_description:felcore_fel.field_res_company__fel_correo
 msgid "Email the invoice once issued"
 msgstr "Enviar la factura por correo al emitirla"
+
+#. module: felcore_fel
+#: model_terms:ir.ui.view,arch_db:felcore_fel.view_journal_form
+msgid "Empty: the company's main one"
+msgstr "Vacío: el principal de la compañía"
 
 #. module: felcore_fel
 #: model:ir.model.fields,help:felcore_fel.field_res_partner__fel_identificacion model:ir.model.fields,help:felcore_fel.field_res_users__fel_identificacion
@@ -486,21 +506,17 @@ msgstr "FEL: actualizar el plan de FELCORE"
 #. module: felcore_fel
 #: model_terms:ir.ui.view,arch_db:felcore_fel.view_conectar
 msgid ""
-"FELCORE (apifelcore.com) is an external service: your invoice and customer data is sent to it to be certified with SAT.\n"
-"                    No account yet? Sign up free on its website and get a test token instantly. Live invoicing requires a FELCORE plan."
-msgstr ""
-"¿No tiene cuenta? Regístrese gratis en apifelcore.com: recibe un token de prueba al instante.\n"
-"                    La emisión real requiere un plan de FELCORE."
-
-#. module: felcore_fel
-#: model_terms:ir.ui.view,arch_db:felcore_fel.view_conectar
-msgid ""
 "FELCORE (apifelcore.com) is an external service: your invoice and customer data is sent to it to be certified with SAT. Privacy policy: apifelcore.com/privacidad.\n"
 "                    No account yet? Sign up free on its website and get a test token instantly. Live invoicing requires a FELCORE plan."
 msgstr ""
 "FELCORE (apifelcore.com) es un servicio externo: recibe los datos de sus facturas y clientes para certificarlos en la SAT. Política de privacidad: apifelcore.com/privacidad.\n"
 "                    ¿No tiene cuenta? Regístrese gratis en su sitio web: recibe un token de prueba al instante.\n"
 "                    La emisión real requiere un plan de FELCORE."
+
+#. module: felcore_fel
+#: model_terms:ir.ui.view,arch_db:felcore_fel.view_conectar
+msgid "FELCORE SOLUTIONS grants permissions in SAT using the Agencia Virtual password and, if the account has 2FA, the code from your Authenticator app. FELCORE does not store the Agencia Virtual password or the code."
+msgstr "FELCORE SOLUTIONS asigna los permisos en SAT con la contraseña de Agencia Virtual y, si la cuenta tiene 2FA, el código de su Authenticator. FELCORE no guarda la contraseña de Agencia Virtual ni el código."
 
 #. module: felcore_fel
 #: model:ir.model.fields.selection,name:felcore_fel.selection__res_company__fel_conexion__cuenta
@@ -564,14 +580,14 @@ msgid "I agree to send my invoice and customer data to FELCORE so it can be cert
 msgstr "Acepto enviar los datos de mis facturas y clientes a FELCORE para certificarlas en la SAT"
 
 #. module: felcore_fel
-#: model:ir.model.fields.selection,name:felcore_fel.selection__felcore_conectar__alta_permisos__manual
-msgid "I already granted the permissions in Agencia Virtual"
-msgstr "Ya asigné los permisos en Agencia Virtual"
-
-#. module: felcore_fel
 #: model:ir.model.fields.selection,name:felcore_fel.selection__felcore_document__estado__processing
 msgid "In progress"
 msgstr "En proceso"
+
+#. module: felcore_fel
+#: model_terms:ir.ui.view,arch_db:felcore_fel.view_conectar
+msgid "In the FEL application, assign the OPERADOR-FEL and CONSULTA-FEL roles. Set the start date to today and the end date to 20 years from today."
+msgstr "En la aplicación FEL, asigne los roles OPERADOR-FEL y CONSULTA-FEL. Establezca la vigencia desde hoy y la fecha de fin dentro de 20 años."
 
 #. module: felcore_fel
 #: model:ir.model.fields,field_description:felcore_fel.field_felcore_document__move_id model:ir.model.fields.selection,name:felcore_fel.selection__felcore_document__tipo__fact
@@ -588,6 +604,11 @@ msgstr "Facturar con NIT"
 #: model:ir.model,name:felcore_fel.model_felcore_receptor_wizard
 msgid "Invoice with NIT or CUI"
 msgstr "Facturar con NIT o CUI"
+
+#. module: felcore_fel
+#: model:ir.model.fields,help:felcore_fel.field_account_journal__fel_establecimiento_id
+msgid "Invoices in this journal are issued from this establishment. Empty: the company's main one."
+msgstr "Las facturas de este diario se emiten desde este establecimiento. Si deja el campo vacío, se usa el principal de la compañía."
 
 #. module: felcore_fel
 #: model:ir.model.fields,help:felcore_fel.field_account_journal__fel_excluir
@@ -692,20 +713,25 @@ msgid "Issuing was interrupted. It will be verified with SAT."
 msgstr "Emisión interrumpida. Se verificará en la SAT."
 
 #. module: felcore_fel
-#: model:ir.model.fields.selection,name:felcore_fel.selection__felcore_conectar__alta_permisos__automatico
-msgid "Let FELCORE grant them for me"
-msgstr "Que FELCORE los asigne por mí"
-
-#. module: felcore_fel
 #. odoo-python
 #: code:addons/felcore_fel/models/account_move.py:0
 msgid "Line \"%s\" has no 12%% VAT (IVA). Fix the tax before issuing."
 msgstr "La línea «%s» no tiene IVA del 12%%. Corrija el impuesto antes de emitir."
 
 #. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_res_company__fel_establecimiento_id
+msgid "Main SAT establishment"
+msgstr "Establecimiento SAT principal"
+
+#. module: felcore_fel
 #: model:ir.model.fields,field_description:felcore_fel.field_res_company__fel_establecimiento
 msgid "Main establishment"
 msgstr "Establecimiento principal"
+
+#. module: felcore_fel
+#: model:ir.model.fields.selection,name:felcore_fel.selection__felcore_conectar__alta_permisos__manual
+msgid "Manual"
+msgstr "Manual"
 
 #. module: felcore_fel
 #: model:ir.model.fields.selection,name:felcore_fel.selection__res_company__fel_momento__manual
@@ -769,6 +795,16 @@ msgstr "No incluido en su plan"
 #: model:ir.model.fields,field_description:felcore_fel.field_felcore_document__numero model:ir.model.fields,field_description:felcore_fel.field_felcore_enlazar__numero
 msgid "Number"
 msgstr "Número"
+
+#. module: felcore_fel
+#: model_terms:ir.ui.view,arch_db:felcore_fel.view_conectar
+msgid "Only if the SAT account uses two-factor authentication (2FA). Enter the code just before registering."
+msgstr "Solo si la cuenta SAT tiene doble factor (2FA). Escríbalo justo antes de registrar."
+
+#. module: felcore_fel
+#: model_terms:ir.ui.view,arch_db:felcore_fel.view_conectar
+msgid "Open Delegated permissions &gt; Assign permissions and add the FELCORE SOLUTIONS NIT as a collaborator. You can find it in the FELCORE dashboard when registering a client in manual mode."
+msgstr "Abra Permisos delegados &gt; Asignar permisos y agregue como colaborador el NIT de FELCORE SOLUTIONS. Este aparece en el panel de FELCORE al registrar un cliente en modo manual."
 
 #. module: felcore_fel
 #: model:ir.model.fields.selection,name:felcore_fel.selection__res_company__fel_regimen__otro
@@ -902,8 +938,19 @@ msgid "SAT does not allow final consumer (CF) from Q2,500.00. Enter the buyer's 
 msgstr "La SAT no permite consumidor final (CF) desde Q2,500.00. Ingrese el NIT o CUI del comprador."
 
 #. module: felcore_fel
-#: model:ir.model.fields,field_description:felcore_fel.field_account_journal__fel_establecimiento model:ir.model.fields,field_description:felcore_fel.field_felcore_conectar__alta_establecimiento
+#: model:ir.model,name:felcore_fel.model_felcore_establecimiento model:ir.model.fields,field_description:felcore_fel.field_account_journal__fel_establecimiento model:ir.model.fields,field_description:felcore_fel.field_felcore_conectar__alta_establecimiento
 msgid "SAT establishment"
+msgstr "Establecimiento SAT"
+
+#. module: felcore_fel
+#. odoo-python
+#: code:addons/felcore_fel/models/account_move.py:0
+msgid "SAT establishment %(numero)s does not belong to this issuer. Choose another one in the journal %(diario)s or in the FEL configuration."
+msgstr "El establecimiento SAT %(numero)s no pertenece a este emisor. Elija otro en el diario %(diario)s o en la configuración FEL."
+
+#. module: felcore_fel
+#: model:ir.model.fields,field_description:felcore_fel.field_account_journal__fel_establecimiento_id
+msgid "SAT establishment to issue from"
 msgstr "Establecimiento SAT"
 
 #. module: felcore_fel
@@ -920,7 +967,7 @@ msgstr "Caché de nombres de la SAT"
 #. module: felcore_fel
 #: model:ir.model.fields,field_description:felcore_fel.field_felcore_conectar__alta_permisos
 msgid "SAT permissions"
-msgstr "Permisos en la SAT"
+msgstr "Asignación de permisos"
 
 #. module: felcore_fel
 #. odoo-python
@@ -958,6 +1005,11 @@ msgstr "Serie"
 #: code:addons/felcore_fel/models/account_move.py:0
 msgid "Set the place of dispatch to issue export invoices."
 msgstr "Configure el lugar de expedición para emitir facturas de exportación."
+
+#. module: felcore_fel
+#: model_terms:ir.ui.view,arch_db:felcore_fel.view_conectar
+msgid "Sign in to SAT's Agencia Virtual with the issuer's NIT."
+msgstr "Ingrese a la Agencia Virtual de la SAT con el NIT del emisor."
 
 #. module: felcore_fel
 #: model:ir.model.fields.selection,name:felcore_fel.selection__res_company__fel_regimen__pequeno
@@ -1097,6 +1149,11 @@ msgid "The invoice has no billable lines."
 msgstr "La factura no tiene líneas facturables."
 
 #. module: felcore_fel
+#: model_terms:ir.ui.view,arch_db:felcore_fel.view_conectar
+msgid "The issuer grants permissions in Agencia Virtual. Only the FEL signature password is requested, not the Agencia Virtual password."
+msgstr "El emisor asigna los permisos desde su Agencia Virtual. No se pide la contraseña de Agencia Virtual, solo la de firma FEL."
+
+#. module: felcore_fel
 #. odoo-python
 #: code:addons/felcore_fel/models/account_move.py:0
 msgid "The lines (Q%(detalle).2f) do not match the invoice total (Q%(total).2f)."
@@ -1131,6 +1188,11 @@ msgstr "La devolución supera el total de la factura certificada."
 #: code:addons/felcore_fel/models/account_move.py:0
 msgid "The refund of \"%s\" exceeds the invoiced amount."
 msgstr "La devolución de «%s» supera lo facturado."
+
+#. module: felcore_fel
+#: model_terms:ir.ui.view,arch_db:felcore_fel.view_company_fel model_terms:ir.ui.view,arch_db:felcore_fel.view_journal_form
+msgid "The saved establishment is no longer registered with SAT. Choose another one."
+msgstr "El establecimiento guardado ya no está registrado en la SAT. Elija otro."
 
 #. module: felcore_fel
 #. odoo-python

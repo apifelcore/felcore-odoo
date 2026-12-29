@@ -8,7 +8,7 @@ Invoice, customer and issuer data is sent to FELCORE only after a user accepts i
 """,
     "category": "Accounting/Localizations",
     "author": "FELCORE",
-    "website": "https://apifelcore.com",
+    "website": "https://apifelcore.com/plugin/odoo",
     "support": "info@apifelcore.com",
     "images": ["static/description/cover_screenshot.png"],
     "license": "LGPL-3",
